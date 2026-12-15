@@ -134,7 +134,10 @@ img,svg,canvas{display:block;max-width:100%}
 .loy-f{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1.5px dashed rgba(43,26,16,.28);padding-top:14px}
 .loy-f p{margin:0;font-weight:600;font-size:14.5px;flex:1 1 180px}
 .loy-f .btn{padding:11px 18px;font-size:14.5px}
-.loy-rule{margin:14px 4px 0;color:#C9B494;font-size:13.5px;line-height:1.45}
+.loy-rule{margin:16px 4px 0;color:#C9B494;font-size:13.5px;line-height:1.45}
+.loy-rule b{display:block;color:#F4E7CF;font-size:14px;margin-bottom:6px}
+.loy-rule ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.loy-rule li::marker{color:var(--mustard);font-weight:700}
 .loy.ready .loy-big{color:var(--ketchup-d)}
 
 /* ---------- marquee ---------- */
@@ -398,7 +401,7 @@ footer a:hover{color:var(--mustard)}
     </div>
     <div class="loy-wrap" id="loyWrap" hidden>
       <div class="loy" id="loy" aria-live="polite"></div>
-      <p class="loy-rule" id="loyRule"></p>
+      <div class="loy-rule" id="loyRule"></div>
     </div>
   </div>
 </section>
@@ -492,7 +495,7 @@ var TX = {
   openUntil:"Hozir ochiq · {t} gacha",closedOpens:"Hozir yopiq · {t} da ochiladi",
   tag:"Issiq. Sersuv. Hozir.",lede:"Burger, hot-dog, lavash va non burger. Taomni tanlang, keraksiz tarkibini olib tashlang — buyurtmani Telegram bot yakunlaydi.",
   seeMenu:"Menyuni ko‘rish",callUs:"Filiallar va telefonlar",fHours:"Har kuni {t}",fBr:"{n} ta filial",fCash:"Naqd to‘lov",
-  loyT:"Sodiqlik kartasi",loyOff:"chegirma",loyStamps:"{n} ta muhr to‘plang",loyRule:"Har bir {m} va undan qimmat yakunlangan buyurtma uchun 1 muhr. Kuniga ko‘pi bilan 1 muhr.",
+  loyT:"Sodiqlik kartasi",loyOff:"chegirma",loyStamps:"{n} ta muhr to‘plang va shu chegirmani oling",loyHow:"Qanday ishlaydi",loyR:["Telegram botimiz orqali buyurtma bering (saytdan yoki botning o‘zidan). Muhrlar Telegram hisobingizga yoziladi.","{m} va undan qimmat har bir buyurtma yetkazib berilganda yoki topshirilganda 1 muhr olasiz. Kuniga ko‘pi bilan 1 muhr.","{n} ta muhr to‘plang va keyingi {rm} dan buyurtmangizdan {d} chegirma oling.","Chegirmani bot o‘zi qo‘llaydi, kod kerak emas. Bekor qilingan buyurtmaga muhr berilmaydi, ishlatilmagan chegirma esa saqlanib qoladi. Muhrlarning muddati tugamaydi."],
   loyLogin:"Muhrlaringizni ko‘rish uchun kiring.",loyLoginB:"Kirish",loyLeft:"Chegirmagacha yana {x} ta muhr.",loyReady:"Chegirma tayyor!",
   loyReadyD:"Keyingi buyurtmangizda bot {d} chegirma beradi.",loyReadyDm:"Keyingi {m} dan buyurtmangizda bot {d} chegirma beradi.",loyMine:"Mening kartam",
   loyCartOn:"Sodiqlik chegirmasi tayyor: bot jami summadan {d} ayiradi.",loyCartMin:"Sodiqlik chegirmangiz {m} dan buyurtmalarda ishlaydi.",
@@ -517,7 +520,7 @@ var TX = {
   openUntil:"Сейчас открыто · до {t}",closedOpens:"Сейчас закрыто · откроется в {t}",
   tag:"Горячо. Сочно. Сейчас.",lede:"Бургеры, хот-доги, лаваш и нон бургер. Выберите блюдо, уберите лишнее — заказ оформит Telegram-бот.",
   seeMenu:"Смотреть меню",callUs:"Филиалы и телефоны",fHours:"Ежедневно {t}",fBr:"Филиалов: {n}",fCash:"Оплата наличными",
-  loyT:"Карта лояльности",loyOff:"скидка",loyStamps:"Соберите {n} штампов",loyRule:"1 штамп за каждый выполненный заказ от {m}. Не больше одного штампа в день.",
+  loyT:"Карта лояльности",loyOff:"скидка",loyStamps:"Соберите {n} штампов и получите эту скидку",loyHow:"Как это работает",loyR:["Заказывайте через наш Telegram-бот (с сайта или прямо в боте). Штампы привязаны к вашему Telegram-аккаунту.","За каждый заказ от {m} вы получаете 1 штамп, когда заказ доставлен или выдан. Не больше одного штампа в день.","Соберите {n} штампов и получите скидку {d} на следующий заказ от {rm}.","Скидку применяет сам бот, код не нужен. За отменённый заказ штамп не даётся, а неиспользованная скидка сохраняется. Штампы не сгорают."],
   loyLogin:"Войдите, чтобы видеть свои штампы.",loyLoginB:"Войти",loyLeft:"До скидки осталось штампов: {x}.",loyReady:"Скидка готова!",
   loyReadyD:"Бот даст скидку {d} на следующий заказ.",loyReadyDm:"Бот даст скидку {d} на следующий заказ от {m}.",loyMine:"Моя карта",
   loyCartOn:"Скидка по карте готова: бот вычтет {d} из суммы.",loyCartMin:"Скидка по карте действует на заказ от {m}.",
@@ -542,7 +545,7 @@ var TX = {
   openUntil:"Open now · until {t}",closedOpens:"Closed now · opens at {t}",
   tag:"Hot. Juicy. Right now.",lede:"Burgers, hot dogs, lavash and non burgers. Pick a dish, take out what you don’t want, and the Telegram bot finishes your order.",
   seeMenu:"See the menu",callUs:"Branches and phones",fHours:"Daily {t}",fBr:"{n} branches",fCash:"Cash payment",
-  loyT:"Loyalty card",loyOff:"off",loyStamps:"Collect {n} stamps",loyRule:"1 stamp for every completed order of {m} or more. Up to one stamp a day.",
+  loyT:"Loyalty card",loyOff:"off",loyStamps:"Collect {n} stamps to get this discount",loyHow:"How it works",loyR:["Order through our Telegram bot (from this site or in the bot itself). Stamps are saved to your Telegram account.","Each order of {m} or more earns 1 stamp once it is delivered or picked up. Up to one stamp a day.","Collect {n} stamps to get {d} off your next order of {rm} or more.","The bot applies the discount for you, no code needed. Cancelled orders earn no stamp, and an unused discount is kept. Stamps never expire."],
   loyLogin:"Log in to see your stamps.",loyLoginB:"Log in",loyLeft:"{x} more stamps to your discount.",loyReady:"Your discount is ready!",
   loyReadyD:"The bot takes {d} off your next order.",loyReadyDm:"The bot takes {d} off your next order of {m} or more.",loyMine:"My card",
   loyCartOn:"Loyalty discount ready: the bot takes {d} off the total.",loyCartMin:"Your loyalty discount works on orders of {m} or more.",
@@ -901,10 +904,10 @@ function renderLoy(){
   var el=$("loy");el.className="loy"+(ME&&st.ready?" ready":"");
   el.innerHTML='<div class="loy-h"><span>'+t("loyT")+"</span><b><i></i>"+esc(SHOP.name)+"</b></div>"+
     '<div class="loy-big">−'+money(LOYCFG.discount||0)+"<small>"+t("sum")+"</small></div>"+
-    '<p class="loy-sub">'+fill(t("loyStamps"),{n:st.need})+" · "+t("loyOff")+(ME?" · "+on+"/"+st.need:"")+"</p>"+
+    '<p class="loy-sub">'+fill(t("loyStamps"),{n:st.need})+(ME?" · "+on+"/"+st.need:"")+"</p>"+
     '<div class="stamps" role="img" aria-label="'+(ME?on:0)+" / "+st.need+'">'+s+"</div>"+
     '<div class="loy-f">'+foot+"</div>";
-  $("loyRule").textContent=fill(t("loyRule"),{m:st.m});
+  var v={m:st.m,n:st.need,d:st.d,rm:sum(st.rm||LOYCFG.min_order||0)};$("loyRule").innerHTML="<b>"+esc(t("loyHow"))+"</b><ol>"+t("loyR").map(function(x){return"<li>"+esc(fill(x,v))+"</li>"}).join("")+"</ol>";
 }
 (function tilt(){
   var w=$("loyWrap");if(!w||reduceMQ.matches||!window.matchMedia("(hover:hover)").matches)return;
