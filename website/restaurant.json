@@ -13,6 +13,7 @@
     "title": "Cho‘g‘ Burger — burger, hot-dog va lavash",
     "description": "Cho‘g‘ Burger menyusi va narxlari. Piyozpaya va 2-mikrorayon filiallari. Ish vaqti 10:00–03:00. Telegram orqali buyurtma bering."
   },
+  "bot_v9": false,
   "remove_ingredients": true,
   "loyalty": {"min_order": 50000, "stamps": 5, "discount": 30000, "redeem_min": 50000},
   "branches": [

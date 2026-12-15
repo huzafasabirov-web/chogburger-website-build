@@ -33,8 +33,10 @@ Old bots skip the tail, so nothing breaks, but they ignore the removed ingredien
 2. **Website** (Hostinger, `public_html`): upload `index.html`, `api/_lib.php`, `api/me.php`, `api/bot.php`.
    Do not overwrite `api/config.php`.
 
-If bot v9 cannot be installed yet, set `"remove_ingredients": false` and remove the `"loyalty"` block in
-`restaurant.json`, then rebuild. The site then works as before, without those two features.
+## Current state (2026-12-15)
+The new website is **live on chogburger.com** with `"bot_v9": false` in `restaurant.json`: ingredient picking and
+the loyalty card are hidden until bot v9 runs. The files it replaced are in `backups/live-2026-12-15/`.
+After step 1 above passes, set `"bot_v9": true`, rebuild, and upload `index.html` again.
 
 ## Owner decisions still open
 - `loyalty.redeem_min` (now 50 000): minimum order for using the 30 000 discount. Set 0 for no minimum.

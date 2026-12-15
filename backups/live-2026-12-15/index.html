@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cho‘g‘ Burger — burger, hot-dog va lavash</title>
+<meta name="description" content="Cho‘g‘ Burger menyusi va narxlari. Piyozpaya va 2-mikrorayon filiallari. Ish vaqti 10:00–03:00. Telegram orqali buyurtma bering.">
+<meta name="theme-color" content="#F5C72C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cho‘g‘ Burger">
+<meta property="og:description" content="Menyu, narxlar, filiallar va Telegram orqali buyurtma.">
+<meta property="og:locale" content="uz_UZ">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C4271C'/%3E%3Ccircle cx='32' cy='34' r='13' fill='%23F5C72C'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FastFoodRestaurant","name":"Cho‘g‘ Burger — Piyozpaya","telephone":"+998948500660","geo":{"@type":"GeoCoordinates","latitude":40.783173,"longitude":72.296673},"openingHours":"Mo-Su 10:00-03:00","servesCuisine":"Fast food","sameAs":["https://www.instagram.com/chogburger/"]},{"@type":"FastFoodRestaurant","name":"Cho‘g‘ Burger — 2-mikrorayon","telephone":"+998771507878","geo":{"@type":"GeoCoordinates","latitude":40.749646,"longitude":72.345873},"openingHours":"Mo-Su 10:00-03:00","servesCuisine":"Fast food","sameAs":["https://www.instagram.com/chogburger/"]}]}</script>
+<style>
+:root{
+  --mustard:#F5C72C; --ketchup:#C4271C; --ketchup-d:#A11E15; --ink:#2B1A10; --ink-2:#6B5544;
+  --paper:#FFFFFF; --line:#EDE4CF; --ember:#FF7A1A; --soft:#FBF4DF; --ok:#1E8A44;
+  --disp:"Unbounded",system-ui,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ketchup);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:var(--mustard);border-bottom:2px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand{font:800 17px/1 var(--disp);letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.langs{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;padding:6px 10px;font-weight:600;font-size:13px;cursor:pointer;min-width:40px}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--mustard)}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--mustard);border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer}
+@media (max-width:520px){.top .wrap{gap:10px}.brand{font-size:15px}.cartbtn .lbl{display:none}.cartbtn{padding:8px 12px}.langs button{min-width:34px;padding:6px 7px}
+ .dish{grid-template-columns:1fr}.dish .pr{grid-row:auto;grid-column:1;justify-content:space-between;margin-top:8px}}
+.cartbtn svg{width:18px;height:18px}
+.acct{display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:7px 12px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.acct svg{width:18px;height:18px}
+@media (max-width:520px){.acct .lbl{display:none}.acct{padding:7px 9px}.brand{font-size:13px}}
+.acc-p{font:800 1.3rem var(--disp);letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.ord{padding:12px 0;border-bottom:1px solid var(--line)}
+.ord .h{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.ord .st{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.ord .st.done{background:#E3F3E8;color:#155F31}.ord .st.rejected,.ord .st.failed{background:#FBE3E1;color:var(--ketchup-d)}
+.ord .it{color:var(--ink-2);font-size:14px;margin-top:4px}
+.wait{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:14px;margin:12px 0}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid #E6D9B8;border-top-color:var(--ketchup);animation:sp 1s linear infinite;flex:0 0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.cartbtn .n{background:var(--mustard);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+
+/* hero */
+.hero{background:var(--mustard);padding:44px 0 56px;border-bottom:2px solid var(--ink)}
+.hero h1{font:800 clamp(3rem,11vw,8.4rem)/.92 var(--disp);letter-spacing:-.045em;margin:0;text-wrap:balance}
+.hero h1 .l2{display:block;color:var(--ketchup)}
+.status{display:inline-flex;align-items:center;gap:12px;margin-top:28px;font-weight:600;font-size:18px}
+.coal{position:relative;width:18px;height:18px;border-radius:50%;background:#9C8B72;flex:0 0 auto}
+.status.open .coal{background:var(--ember);box-shadow:0 0 0 4px #ff7a1a33,0 0 22px 6px #ff7a1a88;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px #ff7a1a22,0 0 34px 12px #ff7a1aaa}}
+@media (prefers-reduced-motion:reduce){.status.open .coal{animation:none}html{scroll-behavior:auto}}
+.lede{max-width:34em;margin:14px 0 0;font-size:19px;color:#3d2a1c}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 24px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:var(--paper)}
+.btn.red{background:var(--ketchup);border-color:var(--ketchup);color:#fff}
+.btn.red:hover{background:var(--ketchup-d);border-color:var(--ketchup-d)}
+.btn.ink{background:var(--ink);color:var(--mustard)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+
+/* category bar */
+.catbar{position:sticky;top:60px;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.catbar .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.catbar .wrap::-webkit-scrollbar{display:none}
+.catbar a{flex:0 0 auto;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.catbar a.on{background:var(--ink);color:var(--mustard)}
+
+/* menu */
+#menu{padding:28px 0 64px}
+.sec{padding-top:28px}
+.sec h2{font:800 clamp(1.7rem,4vw,2.4rem)/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+.sec h2 .e{font-size:.8em}
+.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.dish{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.dish:hover .nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.dish .nm{font-weight:700;font-size:18px;line-height:1.3}
+.dish .ing{grid-column:1;color:var(--ink-2);font-size:14.5px;line-height:1.4}
+.dish .pr{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:10px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dish .pr small{font-weight:500;color:var(--ink-2);font-size:13px}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--ketchup);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1;flex:0 0 auto}
+.dish.in .plus{background:var(--ink);color:var(--mustard);font-size:14px;font-weight:700}
+.dish.off{opacity:.45;cursor:default}
+
+/* how to order: a real sequence */
+.how{background:var(--soft);padding:64px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.how h2,.branches h2{font:800 clamp(1.8rem,4.5vw,2.8rem)/1.05 var(--disp);letter-spacing:-.035em;margin:0 0 28px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;padding-top:14px;border-top:3px solid var(--ink)}
+.steps li::before{content:counter(s);font:800 2.4rem/1 var(--disp);color:var(--ketchup);display:block;margin-bottom:10px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps p{margin:0;color:var(--ink-2)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.pay{margin-top:30px;color:var(--ink-2);max-width:40em}
+
+/* branches */
+.branches{padding:64px 0}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.br{grid-template-columns:1fr}}
+.b{border:2px solid var(--ink);border-radius:22px;padding:26px 26px 22px}
+.b h3{font:800 1.6rem/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 12px}
+.b .tel{display:inline-block;font-size:1.5rem;font-weight:700;color:var(--ketchup);text-decoration:none;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.b dl{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0 0 18px;font-size:15.5px}
+.b dt{color:var(--ink-2)} .b dd{margin:0;font-weight:600}
+.b .links{display:flex;flex-wrap:wrap;gap:10px}
+.b .links a{font-size:15px;padding:10px 16px}
+
+footer{background:var(--ink);color:#E9DCC2;padding:40px 0 110px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}
+footer b{display:block;color:var(--mustard);font:800 1.2rem var(--disp);margin-bottom:6px}
+footer a{color:#fff}
+footer p{margin:3px 0}
+
+/* floating cart bar (mobile) */
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ketchup);color:#fff;border:0;border-radius:18px;padding:14px 18px;font-weight:700;box-shadow:0 10px 30px #2b1a1040;cursor:pointer;width:calc(100% - 24px)}
+.bar[hidden]{display:none}
+
+/* sheets */
+.scrim{position:fixed;inset:0;background:#2b1a1066;z-index:40}
+.sheet{position:fixed;z-index:41;background:var(--paper);display:flex;flex-direction:column;max-height:92vh;right:0;bottom:0;left:0;border-radius:24px 24px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px #2b1a1033}
+@media (min-width:900px){.sheet.cart{left:auto;top:0;bottom:0;width:440px;max-height:none;border-radius:0;border-left:2px solid var(--ink)}
+ .sheet.dish-s{left:50%;bottom:auto;top:50%;transform:translate(-50%,-50%);width:480px;border-radius:24px;border:2px solid var(--ink)}}
+.sheet[hidden],.scrim[hidden]{display:none}
+.sh-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sh-h h3{font:800 1.45rem/1.15 var(--disp);letter-spacing:-.03em;margin:0}
+.x{background:var(--soft);border:0;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer;flex:0 0 auto}
+.body{overflow-y:auto;flex:1 1 auto}
+.big-pr{font:700 1.3rem var(--body);margin:2px 0 12px}
+.ings{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px;padding:0;list-style:none}
+.ings li{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:14.5px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.qty output{min-width:34px;text-align:center;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.add{margin-top:18px;width:100%}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .nm{font-weight:600}
+.line .sub{color:var(--ink-2);font-size:14px;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;font:800 1.25rem var(--disp);margin:0 0 4px}
+.body .note:first-of-type{margin-top:12px}
+.note{font-size:14px;color:var(--ink-2);margin:4px 0}
+.warn{background:#FFF0D6;border-left:4px solid var(--ember);padding:10px 12px;border-radius:8px;font-size:14.5px;margin:12px 0}
+.foot{padding-top:14px;display:grid;gap:10px;border-top:2px solid var(--ink)}
+.foot .btn{width:100%}
+.linkbtn{background:none;border:0;padding:8px 0;margin-top:6px;color:var(--ketchup);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.empty{padding:28px 0;color:var(--ink-2)}
+.calls{display:flex;gap:10px}
+.calls a{flex:1;font-size:15px;padding:11px 10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Cho‘g‘ Burger</a>
+    <div class="langs" role="group" aria-label="Til / Язык / Language">
+      <button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button>
+    </div>
+    <button class="acct" type="button" id="acctBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl" id="acctLbl">Kirish</span></button>
+    <button class="cartbtn" type="button" id="openCart" aria-label="Savat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl" data-t="cart">Savat</span><span class="n" id="cnt">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Cho‘g‘<span class="l2">Burger</span></h1>
+    <p class="status" id="status"><span class="coal" aria-hidden="true"></span><span id="statusTxt"></span></p>
+    <p class="lede" data-t="lede">Burger, hot-dog, lavash va non burger. Piyozpaya va 2-mikrorayonda, har kuni 10:00 dan 03:00 gacha.</p>
+    <div class="ctas">
+      <a class="btn red" href="#menu" data-t="seeMenu">Menyuni ko‘rish</a>
+      <a class="btn" href="#branches" data-t="callUs">Filiallar va telefonlar</a>
+    </div>
+  </div>
+</section>
+
+<nav class="catbar" aria-label="Menyu bo‘limlari"><div class="wrap" id="cats"></div></nav>
+
+<section id="menu" aria-label="Menyu"><div class="wrap" id="menuBody"></div></section>
+
+<section class="how">
+  <div class="wrap">
+    <h2 data-t="howT">Qanday buyurtma beriladi</h2>
+    <ol class="steps">
+      <li><b data-t="s1t">Taom tanlang</b><p data-t="s1d">Menyudan taomni bosing, tarkibini ko‘ring va savatga qo‘shing.</p></li>
+      <li><b data-t="s2t">Telegramda davom eting</b><p data-t="s2d">Savatingiz @chogburgerbot ga o‘tadi. Bot filial, telefon va manzilni so‘raydi.</p></li>
+      <li><b data-t="s3t">Holatni kuzating</b><p data-t="s3d">Filial buyurtmani qabul qilgach, tayyor bo‘lganda va yo‘lga chiqqanda botda xabar olasiz.</p></li>
+    </ol>
+    <p class="pay" data-t="payNote">To‘lov naqd pulda: yetkazib beruvchiga yoki filialda. Yetkazib berish pullik, narxini filial aytadi.</p>
+  </div>
+</section>
+
+<section class="branches" id="branches">
+  <div class="wrap">
+    <h2 data-t="brT">Filiallar</h2>
+    <div class="br" id="brList"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Cho‘g‘ Burger</b><p data-t="footHours">Har kuni 10:00 – 03:00. Yetkazib berish 12:00 – 02:00.</p></div>
+    <div><p><a href="https://t.me/chogburgerbot" rel="noopener">Telegram · @chogburgerbot</a></p><p><a href="https://www.instagram.com/chogburger/" rel="noopener">Instagram · @chogburger</a></p></div>
+  </div>
+</footer>
+
+<button class="bar" type="button" id="bar" hidden><span id="barN"></span><span id="barT"></span></button>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="sheet dish-s" id="dishSheet" role="dialog" aria-modal="true" aria-labelledby="dName" hidden>
+  <div class="sh-h"><h3 id="dName"></h3><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
+  <div class="body">
+    <p class="big-pr" id="dPrice"></p>
+    <p class="note" data-t="ingT">Tarkibi</p>
+    <ul class="ings" id="dIngs"></ul>
+    <div class="row"><span data-t="qtyT">Miqdori</span>
+      <div class="qty"><button type="button" id="qMinus" aria-label="−">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="+">+</button></div>
+    </div>
+  </div>
+  <button class="btn red add" type="button" id="dAdd"></button>
+</div>
+
+<div class="sheet cart" id="acctSheet" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden>
+  <div class="sh-h"><h3 id="aTitle"></h3><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
+  <div class="body" id="acctBody"></div>
+  <div class="foot" id="acctFoot"></div>
+</div>
+
+<div class="sheet cart" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+  <div class="sh-h"><h3 id="cTitle" data-t="cart">Savat</h3><button class="x" type="button" data-close aria-label="Yopish">×</button></div>
+  <div class="body" id="cartBody"></div>
+  <div class="foot" id="cartFoot"></div>
+</div>
+
+<script>
+var MENU = [{"names":{"uz":"Hot Dog","ru":"Хот-дог","en":"Hot Dog"},"emoji":"🌭","items":[{"name":"Hot Dog","price":13000,"ing":["bun","sausage","sauce"]},{"name":"Hot Dog 2x","price":15000,"ing":["bun","sausage2","sauce"]},{"name":"Hot Dog Kanada","price":15000,"ing":["bun","sausage","cheese","sauce"]},{"name":"Hot Dog Kanada 2x","price":18000,"ing":["bun","sausage2","cheese","sauce"]},{"name":"Hot Dog qazili","price":40000,"ing":["bun","qazi","onion","sauce"]},{"name":"Hot Dog achchiq","price":38000,"ing":["bun","sausage","chili","onion"]},{"name":"Cho‘g‘ Hot dog","price":38000,"ing":["bun","sausage","cheese","pickle","sauce"]}]},{"names":{"uz":"Burger","ru":"Бургер","en":"Burger"},"emoji":"🍔","items":[{"name":"Cho‘g‘ burger","price":33000,"ing":["bun","patty","cheese","pickle","lettuce","sauce"]},{"name":"Cho‘g‘ burger chiz","price":35000,"ing":["bun","patty","cheese2","pickle","sauce"]},{"name":"Cho‘g‘ burger tovuq","price":33000,"ing":["bun","chicken","lettuce","tomato","sauce"]},{"name":"Cho‘g‘ burger mix","price":38000,"ing":["bun","patty","chicken","cheese","lettuce","sauce"]},{"name":"Cho‘g‘ burger big","price":43000,"ing":["bun","patty2","cheese","pickle","lettuce","tomato","sauce"]},{"name":"Qazili burger","price":43000,"ing":["bun","qazi","cheese","onion","sauce"]},{"name":"Kulcha burger","price":33000,"ing":["kulcha","patty","lettuce","tomato","sauce"]}]},{"names":{"uz":"Non Burger","ru":"Нон Бургер","en":"Non Burger"},"emoji":"🥖","items":[{"name":"Non Burger kichik","price":28000,"ing":["non","patty","lettuce","sauce"]},{"name":"Non Burger katta","price":33000,"ing":["non","patty","cheese","lettuce","tomato","sauce"]},{"name":"Non Burger tovuq","price":33000,"ing":["non","chicken","lettuce","tomato","sauce"]},{"name":"Non Burger cho‘g‘","price":38000,"ing":["non","patty","cheese","pickle","lettuce","sauce"]},{"name":"Non Burger cho‘g‘ mix","price":43000,"ing":["non","patty","chicken","cheese","lettuce","sauce"]},{"name":"Non Burger cho‘g‘ tovuq","price":43000,"ing":["non","chicken","cheese","pickle","lettuce","sauce"]},{"name":"Non Burger qazi","price":43000,"ing":["non","qazi","cheese","onion","sauce"]}]},{"names":{"uz":"Lavash","ru":"Лаваш","en":"Lavash"},"emoji":"🌯","items":[{"name":"Lavash","price":35000,"ing":["lavash","patty","lettuce","tomato","sauce"]},{"name":"Lavash chiz","price":38000,"ing":["lavash","patty","cheese","lettuce","sauce"]},{"name":"Lavash tovuqli","price":35000,"ing":["lavash","chicken","lettuce","tomato","sauce"]},{"name":"Lavash Janob Tom","price":43000,"ing":["lavash","patty","chicken","cheese","pickle","sauce"]}]},{"names":{"uz":"Haggi","ru":"Haggi","en":"Haggi"},"emoji":"🥙","items":[{"name":"Haggi kichik","price":27000,"ing":["bun","sausage","cheese","onion","sauce"]},{"name":"Haggi katta","price":33000,"ing":["bun","sausage2","cheese","onion","sauce"]}]},{"names":{"uz":"Maxsus","ru":"Специальное","en":"Specials"},"emoji":"⭐","items":[{"name":"Janob Tom burger","price":55000,"ing":["bun","patty2","chicken","cheese","pickle","lettuce","sauce"]},{"name":"Americano","price":40000,"ing":["bun","patty","cheese","lettuce","tomato","onion","sauce"]},{"name":"Kofte Turkiya sohillari","price":43000,"ing":["kofte","lavash","tomato","onion","sauce"]},{"name":"Sportsmen Set","price":80000,"ing":["patty","chicken","fries","lettuce","tomato","sauce"]}]},{"names":{"uz":"Ichimliklar","ru":"Напитки","en":"Drinks"},"emoji":"☕","items":[{"name":"Shokoladli kofe","price":0,"ing":["coffee","choc","milk"]},{"name":"Kofe","price":0,"ing":["coffee"]},{"name":"Choy","price":0,"ing":["tea"]},{"name":"Malina choy","price":0,"ing":["tea","rasp"]},{"name":"Assorti choy","price":0,"ing":["mix"]}]}];
+var ING = {"bun":{"uz":"Bulka","ru":"Булочка","en":"Bun"},"patty":{"uz":"Mol go‘shti kotleti","ru":"Говяжья котлета","en":"Beef patty"},"patty2":{"uz":"2 ta kotlet","ru":"2 котлеты","en":"2 patties"},"chicken":{"uz":"Tovuq go‘shti","ru":"Курица","en":"Chicken"},"cheese":{"uz":"Pishloq","ru":"Сыр","en":"Cheese"},"cheese2":{"uz":"Qo‘sh pishloq","ru":"Двойной сыр","en":"Double cheese"},"pickle":{"uz":"Tuzlangan bodring","ru":"Маринованные огурчики","en":"Pickles"},"sauce":{"uz":"Maxsus sous","ru":"Фирменный соус","en":"House sauce"},"lettuce":{"uz":"Salat bargi","ru":"Салат","en":"Lettuce"},"tomato":{"uz":"Pomidor","ru":"Помидор","en":"Tomato"},"onion":{"uz":"Piyoz","ru":"Лук","en":"Onion"},"sausage":{"uz":"Sosiska","ru":"Сосиска","en":"Sausage"},"sausage2":{"uz":"2 ta sosiska","ru":"2 сосиски","en":"2 sausages"},"qazi":{"uz":"Qazi","ru":"Казы","en":"Qazi (horse sausage)"},"chili":{"uz":"Achchiq sous","ru":"Острый соус","en":"Spicy sauce"},"kulcha":{"uz":"Kulcha non","ru":"Кулча","en":"Kulcha bread"},"non":{"uz":"Non","ru":"Лепёшка","en":"Flatbread"},"lavash":{"uz":"Lavash","ru":"Лаваш","en":"Lavash"},"kofte":{"uz":"Kofte","ru":"Кофте","en":"Kofte meatballs"},"fries":{"uz":"Kartoshka fri","ru":"Картофель фри","en":"Fries"},"coffee":{"uz":"Kofe","ru":"Кофе","en":"Coffee"},"choc":{"uz":"Shokolad","ru":"Шоколад","en":"Chocolate"},"milk":{"uz":"Sut","ru":"Молоко","en":"Milk"},"tea":{"uz":"Choy","ru":"Чай","en":"Tea"},"rasp":{"uz":"Malina","ru":"Малина","en":"Raspberry"},"mix":{"uz":"Turli xil choylar","ru":"Ассорти чаёв","en":"Assorted teas"}};
+var BRANCHES = [
+  {name:{uz:"Piyozpaya",ru:"Пиёзпая",en:"Piyozpaya"}, tel:"+998948500660", telShow:"+998 94 850 06 60", lat:40.783173, lon:72.296673},
+  {name:{uz:"2-mikrorayon",ru:"2-микрорайон",en:"2nd Microdistrict"}, tel:"+998771507878", telShow:"+998 77 150 78 78", lat:40.749646, lon:72.345873}
+];
+var BOT = "chogburgerbot", OPEN = [600, 180], DELIV = [720, 120], MAXQ = 99;
+
+var TX = {
+ uz:{cart:"Savat",lede:"Burger, hot-dog, lavash va non burger. Piyozpaya va 2-mikrorayonda, har kuni 10:00 dan 03:00 gacha.",seeMenu:"Menyuni ko‘rish",callUs:"Filiallar va telefonlar",
+  open:"Hozir ochiq, 03:00 gacha",closed:"Hozir yopiq, 10:00 da ochiladi",
+  howT:"Qanday buyurtma beriladi",s1t:"Taom tanlang",s1d:"Menyudan taomni bosing, tarkibini ko‘ring va savatga qo‘shing.",s2t:"Telegramda davom eting",s2d:"Savatingiz @chogburgerbot ga o‘tadi. Bot filial, telefon va manzilni so‘raydi.",s3t:"Holatni kuzating",s3d:"Filial buyurtmani qabul qilgach, tayyor bo‘lganda va yo‘lga chiqqanda botda xabar olasiz.",
+  payNote:"To‘lov naqd pulda: yetkazib beruvchiga yoki filialda. Yetkazib berish pullik, narxini filial aytadi.",
+  brT:"Filiallar",hours:"Ish vaqti",deliv:"Yetkazib berish",route:"Yandex xaritada yo‘l",map:"Xaritada ko‘rish",call:"Qo‘ng‘iroq",
+  footHours:"Har kuni 10:00 – 03:00. Yetkazib berish 12:00 – 02:00.",
+  ingT:"Tarkibi",qtyT:"Miqdori",addN:"Savatga qo‘shish",update:"Savatni yangilash",remove:"Savatdan olib tashlash",priceBranch:"Narxi filialda",
+  empty:"Savat bo‘sh. Menyudan taom tanlang.",total:"Jami",drinksNote:"Ichimliklar narxi filialda qo‘shiladi.",feeNote:"Yetkazib berish narxi alohida, uni filial aytadi.",
+  order:"Telegram orqali buyurtma berish",orderHint:"Telegram ochiladi va savatingiz botga o‘tadi. Bot filial, telefon va manzilni so‘raydi.",orCall:"Yoki qo‘ng‘iroq qiling",
+  closedWarn:"Filiallar hozir yopiq. Bot buyurtmani ish vaqtida qabul qiladi (10:00 – 03:00).",tooBig:"Savat havolaga to‘liq sig‘madi. Botda savatni tekshiring.",
+  items:"ta",payCash:"To‘lov naqd pulda: yetkazib beruvchiga yoki filialda.",inCart:"Savatda",sum:"so‘m",clear:"Savatni tozalash",cats:"Menyu bo‘limlari",
+  login:"Kirish",account:"Akkaunt",loginT:"Akkauntga kirish",loginD:"Telefon raqamingiz bilan kiring. Telegram raqamingizni tasdiqlaydi — SMS kerak emas. Akkauntda buyurtmalaringiz tarixi saqlanadi.",
+  loginBtn:"Telegram orqali kirish",waitT:"Telegramda «Raqamni yuborish» tugmasini bosing, so‘ng shu sahifaga qayting.",retry:"Boshqa havola olish",expiredT:"Havola muddati o‘tdi. Qaytadan urinib ko‘ring.",netErr:"Sayt bilan aloqa yo‘q. Internetni tekshiring va qayta urinib ko‘ring.",
+  myOrders:"Buyurtmalarim",noOrders:"Hali buyurtma yo‘q. Saytdan yoki botdan buyurtma bersangiz, shu yerda ko‘rinadi.",logout:"Chiqish",orderN:"Buyurtma №",
+  st:{"new":"Yuborildi",accepted:"Qabul qilindi",delivering:"Yo‘lda",ready:"Tayyor",done:"Yakunlandi",rejected:"Qabul qilinmadi",failed:"Yuborilmadi"},pickup:"Olib ketish",delivery:"Yetkazib berish"},
+ ru:{cart:"Корзина",lede:"Бургеры, хот-доги, лаваш и нон бургер. Пиёзпая и 2-микрорайон, каждый день с 10:00 до 03:00.",seeMenu:"Смотреть меню",callUs:"Филиалы и телефоны",
+  open:"Сейчас открыто, до 03:00",closed:"Сейчас закрыто, откроется в 10:00",
+  howT:"Как заказать",s1t:"Выберите блюдо",s1d:"Нажмите на блюдо, посмотрите состав и добавьте в корзину.",s2t:"Продолжите в Telegram",s2d:"Корзина перейдёт в @chogburgerbot. Бот спросит филиал, телефон и адрес.",s3t:"Следите за статусом",s3d:"Бот сообщит, когда филиал примет заказ, когда он будет готов и когда курьер выедет.",
+  payNote:"Оплата наличными: курьеру или в филиале. Доставка платная, стоимость сообщит филиал.",
+  brT:"Филиалы",hours:"Часы работы",deliv:"Доставка",route:"Маршрут в Яндекс Картах",map:"Показать на карте",call:"Позвонить",
+  footHours:"Каждый день 10:00 – 03:00. Доставка 12:00 – 02:00.",
+  ingT:"Состав",qtyT:"Количество",addN:"Добавить в корзину",update:"Обновить корзину",remove:"Убрать из корзины",priceBranch:"Цена в филиале",
+  empty:"Корзина пуста. Выберите блюда в меню.",total:"Итого",drinksNote:"Цена напитков добавится в филиале.",feeNote:"Стоимость доставки отдельно, её сообщит филиал.",
+  order:"Заказать через Telegram",orderHint:"Откроется Telegram, и корзина перейдёт в бота. Бот спросит филиал, телефон и адрес.",orCall:"Или позвоните",
+  closedWarn:"Филиалы сейчас закрыты. Бот примет заказ в часы работы (10:00 – 03:00).",tooBig:"Корзина не поместилась в ссылку полностью. Проверьте корзину в боте.",
+  items:"шт.",payCash:"Оплата наличными: курьеру или в филиале.",inCart:"В корзине",sum:"сум",clear:"Очистить корзину",cats:"Разделы меню",
+  login:"Войти",account:"Аккаунт",loginT:"Вход в аккаунт",loginD:"Войдите по номеру телефона. Telegram подтвердит ваш номер — SMS не нужна. В аккаунте сохраняется история заказов.",
+  loginBtn:"Войти через Telegram",waitT:"В Telegram нажмите «Отправить номер», затем вернитесь на эту страницу.",retry:"Получить новую ссылку",expiredT:"Ссылка устарела. Попробуйте ещё раз.",netErr:"Нет связи с сайтом. Проверьте интернет и попробуйте ещё раз.",
+  myOrders:"Мои заказы",noOrders:"Заказов пока нет. Когда вы закажете на сайте или в боте, заказ появится здесь.",logout:"Выйти",orderN:"Заказ №",
+  st:{"new":"Отправлен",accepted:"Принят",delivering:"В пути",ready:"Готов",done:"Завершён",rejected:"Не принят",failed:"Не отправлен"},pickup:"Самовывоз",delivery:"Доставка"},
+ en:{cart:"Cart",lede:"Burgers, hot dogs, lavash and non burgers. In Piyozpaya and 2nd Microdistrict, every day from 10:00 to 03:00.",seeMenu:"See the menu",callUs:"Branches and phones",
+  open:"Open now, until 03:00",closed:"Closed now, opens at 10:00",
+  howT:"How to order",s1t:"Pick your food",s1d:"Tap a dish, check what’s in it and add it to your cart.",s2t:"Finish in Telegram",s2d:"Your cart moves to @chogburgerbot. The bot asks for the branch, your phone and address.",s3t:"Follow your order",s3d:"The bot tells you when the branch accepts your order, when it’s ready and when it’s on the way.",
+  payNote:"Pay in cash: to the courier or at the branch. Delivery has a fee, which the branch tells you.",
+  brT:"Branches",hours:"Opening hours",deliv:"Delivery",route:"Directions in Yandex Maps",map:"Show on map",call:"Call",
+  footHours:"Every day 10:00 – 03:00. Delivery 12:00 – 02:00.",
+  ingT:"Ingredients",qtyT:"Quantity",addN:"Add to cart",update:"Update cart",remove:"Remove from cart",priceBranch:"Price at the branch",
+  empty:"Your cart is empty. Pick something from the menu.",total:"Total",drinksNote:"Drink prices are added at the branch.",feeNote:"The delivery fee is extra; the branch tells you the amount.",
+  order:"Order through Telegram",orderHint:"Telegram opens and your cart moves to the bot. It asks for the branch, your phone and address.",orCall:"Or give us a call",
+  closedWarn:"Both branches are closed right now. The bot takes orders during opening hours (10:00 – 03:00).",tooBig:"Your cart didn’t fully fit in the link. Please check it in the bot.",
+  items:"pcs",payCash:"Pay in cash: to the courier or at the branch.",inCart:"In cart",sum:"UZS",clear:"Clear cart",cats:"Menu sections",
+  login:"Log in",account:"Account",loginT:"Log in to your account",loginD:"Log in with your phone number. Telegram confirms your number, so no SMS is needed. Your account keeps your order history.",
+  loginBtn:"Log in with Telegram",waitT:"In Telegram, tap “Share number”, then come back to this page.",retry:"Get a new link",expiredT:"The link expired. Please try again.",netErr:"Can’t reach the website. Check your internet and try again.",
+  myOrders:"My orders",noOrders:"No orders yet. When you order on the website or in the bot, it shows up here.",logout:"Log out",orderN:"Order #",
+  st:{"new":"Sent",accepted:"Accepted",delivering:"On the way",ready:"Ready",done:"Completed",rejected:"Not accepted",failed:"Not sent"},pickup:"Pickup",delivery:"Delivery"}
+};
+
+var L = "uz", cart = {}, cur = null, q = 1;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function t(k){return TX[L][k]}
+function loc(v){return typeof v==="string"?v:(v[L]||v.uz)}
+function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function item(id){var a=id.split("-");var c=MENU[+a[0]];return c&&c.items[+a[1]]}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function nowMin(){var p=new Date().toLocaleTimeString("en-GB",{timeZone:"Asia/Tashkent",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).split(":");return (+p[0]%24)*60+(+p[1])}
+function inWin(m,w){return w[0]<w[1]?(m>=w[0]&&m<w[1]):(m>=w[0]||m<w[1])}
+function isOpen(){return inWin(nowMin(),OPEN)}
+
+function ingText(it){return (it.ing||[]).map(function(k){return ING[k]?loc(ING[k]):k}).join(", ")}
+
+function renderStatic(){
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-t]").forEach(function(el){var v=t(el.getAttribute("data-t"));if(v)el.textContent=v});
+  document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===L?"true":"false")});
+  document.querySelector(".catbar").setAttribute("aria-label",t("cats"));$("openCart").setAttribute("aria-label",t("cart"));
+  var s=$("status"),o=isOpen();s.className="status "+(o?"open":"shut");$("statusTxt").textContent=o?t("open"):t("closed");
+}
+
+function renderMenu(){
+  var cats="",body="";
+  MENU.forEach(function(c,ci){
+    var id="c"+ci;
+    cats+='<a href="#'+id+'" data-c="'+id+'">'+esc(loc(c.names))+'</a>';
+    body+='<div class="sec" id="'+id+'"><h2><span class="e" aria-hidden="true">'+c.emoji+'</span>'+esc(loc(c.names))+'</h2><div class="grid">';
+    c.items.forEach(function(it,ii){
+      var k=ci+"-"+ii,n=cart[k]||0;
+      body+='<button type="button" class="dish'+(n?" in":"")+'" data-k="'+k+'"><span class="nm">'+esc(it.name)+'</span><span class="ing">'+esc(ingText(it))+'</span>'+
+        '<span class="pr">'+(it.price?money(it.price)+' <small>'+t("sum")+'</small>':'<small>'+t("priceBranch")+'</small>')+
+        '<span class="plus" aria-hidden="true">'+(n?"×"+n:"+")+'</span></span></button>';
+    });
+    body+='</div></div>';
+  });
+  $("cats").innerHTML=cats;$("menuBody").innerHTML=body;
+}
+
+function renderBranches(){
+  var h="";
+  BRANCHES.forEach(function(b){
+    var route="https://yandex.com/maps/?rtext=~"+b.lat+","+b.lon+"&rtt=auto";
+    var map="https://yandex.com/maps/?pt="+b.lon+","+b.lat+"&z=17&l=map";
+    h+='<div class="b"><h3>'+esc(loc(b.name))+'</h3><a class="tel" href="tel:'+b.tel+'">'+b.telShow+'</a>'+
+      '<dl><dt>'+t("hours")+'</dt><dd>10:00 – 03:00</dd><dt>'+t("deliv")+'</dt><dd>12:00 – 02:00</dd></dl>'+
+      '<div class="links"><a class="btn ink" href="'+route+'" target="_blank" rel="noopener">'+t("route")+'</a><a class="btn" href="'+map+'" target="_blank" rel="noopener">'+t("map")+'</a></div></div>';
+  });
+  $("brList").innerHTML=h;
+}
+
+function lines(){var r=[];Object.keys(cart).forEach(function(k){var it=item(k);if(it&&cart[k]>0)r.push([k,it,cart[k]])});return r}
+function totals(){var n=0,s=0,un=false;lines().forEach(function(l){n+=l[2];if(l[1].price)s+=l[1].price*l[2];else un=true});return {n:n,s:s,un:un}}
+function save(){store("cg_cart",JSON.stringify(cart))}
+function setQty(k,n){n=Math.max(0,Math.min(MAXQ,n));if(n)cart[k]=n;else delete cart[k];save();refresh()}
+
+function botLink(){
+  var B="0123456789abcdefghijklmnopqrstuvwxyz",p="c",cut=false;
+  lines().forEach(function(l){var a=l[0].split("-"),rem=l[2];while(rem>0){var x=Math.min(9,rem),c=B[+a[0]]+B[+a[1]]+x;if(!cut&&p.length+c.length<=64)p+=c;else cut=true;rem-=x}});
+  return {url:"https://t.me/"+BOT+(p.length>1?"?start="+p:""),cut:cut};
+}
+
+function refresh(){
+  var tt=totals();
+  $("cnt").textContent=tt.n;
+  var bar=$("bar");bar.hidden=!tt.n||!$("cartSheet").hidden;
+  $("barN").textContent=t("cart")+" · "+tt.n+" "+t("items");
+  $("barT").textContent=money(tt.s)+" "+t("sum");
+  document.querySelectorAll(".dish").forEach(function(d){var n=cart[d.dataset.k]||0;d.classList.toggle("in",!!n);d.querySelector(".plus").textContent=n?"×"+n:"+"});
+  if(!$("cartSheet").hidden)renderCart();
+}
+
+function renderCart(){
+  var ls=lines(),tt=totals(),b="",f="";
+  if(!ls.length){b='<p class="empty">'+t("empty")+'</p>';f='<a class="btn red" href="#menu" data-close>'+t("seeMenu")+'</a>'}
+  else{
+    ls.forEach(function(l){
+      b+='<div class="line"><div><div class="nm">'+esc(l[1].name)+'</div><div class="sub">'+(l[1].price?money(l[1].price*l[2])+" "+t("sum"):t("priceBranch"))+'</div></div>'+
+        '<div class="qty"><button type="button" data-q="'+l[0]+'" data-d="-1" aria-label="−">−</button><output>'+l[2]+'</output><button type="button" data-q="'+l[0]+'" data-d="1" aria-label="+">+</button></div></div>';
+    });
+    if(tt.un)b+='<p class="note">'+t("drinksNote")+'</p>';
+    b+='<p class="note">'+t("feeNote")+'</p>';
+    if(!isOpen())b+='<p class="warn">'+t("closedWarn")+'</p>';
+    var bl=botLink();
+    if(bl.cut)b+='<p class="warn">'+t("tooBig")+'</p>';
+    b+='<p class="note">'+t("payCash")+'</p><button type="button" class="linkbtn" id="clearCart">'+t("clear")+'</button>';
+    f='<div class="tot"><span>'+t("total")+'</span><span>'+money(tt.s)+" "+t("sum")+'</span></div><a class="btn red" href="'+bl.url+'" target="_blank" rel="noopener">'+t("order")+'</a><p class="note">'+t("orderHint")+'</p>'+
+      '<p class="note" style="margin-top:6px">'+t("orCall")+'</p><div class="calls">'+BRANCHES.map(function(br){return '<a class="btn" href="tel:'+br.tel+'">'+esc(loc(br.name))+'</a>'}).join("")+'</div>';
+  }
+  $("cartBody").innerHTML=b;$("cartFoot").innerHTML=f;
+}
+
+// ----- accounts (phone confirmed through the Telegram bot) -----
+var ME=null, ORDERS=[], LOGIN=null, pollT=null;
+function api(path,opt){opt=opt||{};opt.headers={"X-CG":"1"};opt.credentials="same-origin";return fetch("api/"+path,opt).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function loadMe(){return api("me.php").then(function(r){ME=r.user;ORDERS=r.orders||[];drawAcctBtn();if(!$("acctSheet").hidden)renderAcct()}).catch(function(){})}
+function drawAcctBtn(){$("acctLbl").textContent=ME?t("account"):t("login");$("acctBtn").setAttribute("aria-label",ME?t("account")+" "+ME.phone:t("login"))}
+function startLogin(){LOGIN={state:"loading"};renderAcct();api("login_start.php",{method:"POST"}).then(function(r){LOGIN={state:"ready",nonce:r.nonce,url:r.bot_url};renderAcct()}).catch(function(){LOGIN={state:"error"};renderAcct()})}
+function poll(){if(!LOGIN||!LOGIN.nonce)return;api("login_poll.php?n="+LOGIN.nonce).then(function(r){
+  if(r.state==="ok"){stopPoll();LOGIN=null;ME=r.user;loadMe();renderAcct();drawAcctBtn()}
+  else if(r.state==="expired"){stopPoll();LOGIN={state:"expired"};renderAcct()}}).catch(function(){})}
+function startPoll(){stopPoll();var n=0;pollT=setInterval(function(){if(++n>360){stopPoll();LOGIN={state:"expired"};renderAcct();return}poll()},2500)}
+function stopPoll(){if(pollT){clearInterval(pollT);pollT=null}}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollT)poll()});
+function when(ts){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(ts*1000)),v={};p.forEach(function(x){v[x.type]=x.value});return v.day+"."+v.month+", "+v.hour+":"+v.minute}
+function fmtPhone(p){var m=/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/.exec(p);return m?"+998 "+m[1]+" "+m[2]+" "+m[3]+" "+m[4]:p}
+function renderAcct(){
+  var b="",f="";
+  if(ME){
+    $("aTitle").textContent=t("account");
+    b='<p class="acc-p">'+esc(fmtPhone(ME.phone))+'</p>'+(ME.name?'<p class="note">'+esc(ME.name)+'</p>':'')+'<h4 style="margin:22px 0 4px;font:800 1.1rem var(--disp)">'+t("myOrders")+'</h4>';
+    if(!ORDERS.length)b+='<p class="note">'+t("noOrders")+'</p>';
+    ORDERS.forEach(function(o){
+      var items=(o.lines||[]).map(function(l){return esc(l[0])+" ×"+l[1]}).join(", ");
+      b+='<div class="ord"><div class="h"><span>'+t("orderN")+o.id+'</span><span>'+(o.total?money(o.total)+" "+t("sum"):"")+'</span></div>'+
+        '<div class="it">'+when(o.created)+" · "+esc(o.branch)+" · "+(o.type==="d"?t("delivery"):t("pickup"))+'</div>'+
+        (items?'<div class="it">'+items+'</div>':'')+'<span class="st '+esc(o.status)+'">'+esc((t("st")||{})[o.status]||o.status)+'</span></div>';
+    });
+    f='<button type="button" class="btn" id="logout">'+t("logout")+'</button>';
+  }else{
+    $("aTitle").textContent=t("loginT");
+    b='<p>'+t("loginD")+'</p>';
+    var st=LOGIN&&LOGIN.state;
+    if(st==="waiting")b+='<div class="wait"><span class="spin" aria-hidden="true"></span><span>'+t("waitT")+'</span></div>';
+    if(st==="expired")b+='<p class="warn">'+t("expiredT")+'</p>';
+    if(st==="error")b+='<p class="warn">'+t("netErr")+'</p>';
+    if(st==="ready"||st==="waiting")f='<a class="btn red" id="tgLogin" href="'+esc(LOGIN.url)+'" target="_blank" rel="noopener">'+t("loginBtn")+'</a>'+(st==="waiting"?'<button type="button" class="linkbtn" id="newLink">'+t("retry")+'</button>':'');
+    else if(st==="loading")f='<button type="button" class="btn red" disabled>'+t("loginBtn")+'</button>';
+    else f='<button type="button" class="btn red" id="newLink">'+t("retry")+'</button>';
+  }
+  $("acctBody").innerHTML=b;$("acctFoot").innerHTML=f;
+}
+
+var lastFocus=null;
+function open(id){lastFocus=document.activeElement;$("scrim").hidden=false;$(id).hidden=false;$("bar").hidden=true;var x=$(id).querySelector(".x");if(x)x.focus()}
+function closeAll(){$("scrim").hidden=true;$("dishSheet").hidden=true;$("cartSheet").hidden=true;$("acctSheet").hidden=true;cur=null;refresh();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+
+function openDish(k){
+  var it=item(k);if(!it)return;cur=k;q=cart[k]||1;
+  $("dName").textContent=it.name;
+  $("dPrice").textContent=it.price?money(it.price)+" "+t("sum"):t("priceBranch");
+  $("dIngs").innerHTML=(it.ing||[]).map(function(x){return "<li>"+esc(ING[x]?loc(ING[x]):x)+"</li>"}).join("");
+  drawQ();open("dishSheet");
+}
+function drawQ(){$("qVal").textContent=q;var had=cart[cur]||0;$("dAdd").textContent=(q===0?t("remove"):had?t("update"):t("addN"))+(q&&item(cur).price?" · "+money(item(cur).price*q)+" "+t("sum"):"")}
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-k],[data-close],[data-q],[data-l],#openCart,#bar,#qMinus,#qPlus,#dAdd,#clearCart,#scrim,#acctBtn,#tgLogin,#newLink,#logout");
+  if(!el)return;
+  if(el.id==="acctBtn"){if(!ME&&(!LOGIN||LOGIN.state==="expired"||LOGIN.state==="error"))startLogin();else renderAcct();open("acctSheet");if(ME)loadMe();return}
+  if(el.id==="tgLogin"){LOGIN.state="waiting";setTimeout(renderAcct,50);startPoll();return}
+  if(el.id==="newLink"){stopPoll();startLogin();return}
+  if(el.id==="logout"){api("logout.php",{method:"POST"}).finally(function(){ME=null;ORDERS=[];LOGIN=null;drawAcctBtn();startLogin()});return}
+  if(el.dataset.k){openDish(el.dataset.k);return}
+  if(el.id==="scrim"||el.hasAttribute("data-close")){closeAll();return}
+  if(el.dataset.q){setQty(el.dataset.q,(cart[el.dataset.q]||0)+(+el.dataset.d));return}
+  if(el.dataset.l){L=el.dataset.l;store("cg_lang",L);renderStatic();renderMenu();watch();renderBranches();refresh();drawAcctBtn();if(!$("acctSheet").hidden)renderAcct();if(cur)openDish(cur);return}
+  if(el.id==="openCart"||el.id==="bar"){renderCart();open("cartSheet");return}
+  if(el.id==="qMinus"){q=Math.max(cart[cur]?0:1,q-1);drawQ();return}
+  if(el.id==="qPlus"){q=Math.min(MAXQ,q+1);drawQ();return}
+  if(el.id==="dAdd"){setQty(cur,q);closeAll();return}
+  if(el.id==="clearCart"){cart={};save();refresh();renderCart();return}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("scrim").hidden===false)closeAll()});
+
+// highlight the section in view
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){document.querySelectorAll(".catbar a").forEach(function(a){a.classList.toggle("on",a.dataset.c===en.target.id)})}})},{rootMargin:"-130px 0px -60% 0px"}):null;
+
+function watch(){if(!io)return;io.disconnect();document.querySelectorAll(".sec").forEach(function(s){io.observe(s)})}
+(function init(){
+  var sl=load("cg_lang");if(sl&&TX[sl])L=sl;
+  try{var c=JSON.parse(load("cg_cart")||"{}");Object.keys(c).forEach(function(k){if(item(k)&&c[k]>0)cart[k]=Math.min(MAXQ,c[k]|0)})}catch(e){}
+  renderStatic();renderMenu();renderBranches();refresh();drawAcctBtn();loadMe();
+  watch();
+  setInterval(renderStatic,60000);
+})();
+</script>
+</body>
+</html>
