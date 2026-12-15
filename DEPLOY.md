@@ -34,9 +34,8 @@ Old bots skip the tail, so nothing breaks, but they ignore the removed ingredien
    Do not overwrite `api/config.php`.
 
 ## Current state (2026-12-15)
-The new website is **live on chogburger.com** with `"bot_v9": false` in `restaurant.json`: ingredient picking and
-the loyalty card are hidden until bot v9 runs. The files it replaced are in `backups/live-2026-12-15/`.
-After step 1 above passes, set `"bot_v9": true`, rebuild, and upload `index.html` again.
+Bot v9 is installed and the website is **live on chogburger.com with `"bot_v9": true`**: ingredient picking and
+the loyalty card are on. The files replaced at launch are in `backups/live-2026-12-15/`.
 
 ## Owner decisions still open
 - `loyalty.redeem_min` (now 50 000): minimum order for using the 30 000 discount. Set 0 for no minimum.
