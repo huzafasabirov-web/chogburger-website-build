@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const crypto = require('crypto');
-const OUT = process.argv[2], BASE = 'http://127.0.0.1:8099/';
+const OUT = process.argv[2] || require('fs').mkdtempSync(require('os').tmpdir() + '/cg-shots-'), BASE = 'http://127.0.0.1:8099/';
 const SECRET = 'test-secret-test-secret-test-secret-123';
 const fails = []; const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? 'PASS ' : 'FAIL ') + m); };
 async function botPost(msg) {
