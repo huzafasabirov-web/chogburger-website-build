@@ -1,0 +1,24 @@
+{
+  "name": "Cho‘g‘ Burger",
+  "emoji": "🍔",
+  "languages": ["uz", "ru", "en"],
+  "staff_language": "uz",
+  "timezone": "Asia/Tashkent",
+  "country_code": "998",
+  "delivery_fee": null,
+  "bot_username": "chogburgerbot",
+  "instagram": "chogburger",
+  "site_url": "https://chogburger.com",
+  "seo": {
+    "title": "Cho‘g‘ Burger — burger, hot-dog va lavash",
+    "description": "Cho‘g‘ Burger menyusi va narxlari. Piyozpaya va 2-mikrorayon filiallari. Ish vaqti 10:00–03:00. Telegram orqali buyurtma bering."
+  },
+  "remove_ingredients": true,
+  "loyalty": {"min_order": 50000, "stamps": 5, "discount": 30000, "redeem_min": 50000},
+  "branches": [
+    {"key": "piyozpaya", "name": {"uz": "Piyozpaya", "ru": "Пиёзпая", "en": "Piyozpaya"}, "phone": "+998 94 850 06 60",
+     "hours": "10:00-03:00", "delivery_hours": "12:00-02:00", "lat": 40.783173, "lon": 72.296673},
+    {"key": "mikro", "name": {"uz": "2-mikrorayon", "ru": "2-микрорайон", "en": "2nd Microdistrict"}, "phone": "+998 77 150 78 78",
+     "hours": "10:00-03:00", "delivery_hours": "12:00-02:00", "lat": 40.749646, "lon": 72.345873}
+  ]
+}

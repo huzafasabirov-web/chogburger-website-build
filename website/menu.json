@@ -1,0 +1,640 @@
+{
+ "categories": [
+  {
+   "key": "cHot",
+   "emoji": "🌭",
+   "names": {
+    "uz": "Hot Dog",
+    "ru": "Хот-дог",
+    "en": "Hot Dog"
+   },
+   "items": [
+    {
+     "name": "Hot Dog",
+     "price": 13000,
+     "emoji": "🌭",
+     "ing": [
+      "bun",
+      "sausage",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Hot Dog 2x",
+     "price": 15000,
+     "emoji": "🌭",
+     "ing": [
+      "bun",
+      "sausage2",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Hot Dog Kanada",
+     "price": 15000,
+     "emoji": "🌭",
+     "ing": [
+      "bun",
+      "sausage",
+      "cheese",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Hot Dog Kanada 2x",
+     "price": 18000,
+     "emoji": "🌭",
+     "ing": [
+      "bun",
+      "sausage2",
+      "cheese",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Hot Dog qazili",
+     "price": 40000,
+     "emoji": "🌭",
+     "ing": [
+      "bun",
+      "qazi",
+      "onion",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Hot Dog achchiq",
+     "price": 38000,
+     "emoji": "🌭",
+     "ing": [
+      "bun",
+      "sausage",
+      "chili",
+      "onion"
+     ]
+    },
+    {
+     "name": "Cho‘g‘ Hot dog",
+     "price": 38000,
+     "emoji": "🌭",
+     "ing": [
+      "bun",
+      "sausage",
+      "cheese",
+      "pickle",
+      "sauce"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cBurger",
+   "emoji": "🍔",
+   "names": {
+    "uz": "Burger",
+    "ru": "Бургер",
+    "en": "Burger"
+   },
+   "items": [
+    {
+     "name": "Cho‘g‘ burger",
+     "price": 33000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "patty",
+      "cheese",
+      "pickle",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Cho‘g‘ burger chiz",
+     "price": 35000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "patty",
+      "cheese2",
+      "pickle",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Cho‘g‘ burger tovuq",
+     "price": 33000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "chicken",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Cho‘g‘ burger mix",
+     "price": 38000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "patty",
+      "chicken",
+      "cheese",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Cho‘g‘ burger big",
+     "price": 43000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "patty2",
+      "cheese",
+      "pickle",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Qazili burger",
+     "price": 43000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "qazi",
+      "cheese",
+      "onion",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Kulcha burger",
+     "price": 33000,
+     "emoji": "🍔",
+     "ing": [
+      "kulcha",
+      "patty",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cNon",
+   "emoji": "🥖",
+   "names": {
+    "uz": "Non Burger",
+    "ru": "Нон Бургер",
+    "en": "Non Burger"
+   },
+   "items": [
+    {
+     "name": "Non Burger kichik",
+     "price": 28000,
+     "emoji": "🥖",
+     "ing": [
+      "non",
+      "patty",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Non Burger katta",
+     "price": 33000,
+     "emoji": "🥖",
+     "ing": [
+      "non",
+      "patty",
+      "cheese",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Non Burger tovuq",
+     "price": 33000,
+     "emoji": "🥖",
+     "ing": [
+      "non",
+      "chicken",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Non Burger cho‘g‘",
+     "price": 38000,
+     "emoji": "🥖",
+     "ing": [
+      "non",
+      "patty",
+      "cheese",
+      "pickle",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Non Burger cho‘g‘ mix",
+     "price": 43000,
+     "emoji": "🥖",
+     "ing": [
+      "non",
+      "patty",
+      "chicken",
+      "cheese",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Non Burger cho‘g‘ tovuq",
+     "price": 43000,
+     "emoji": "🥖",
+     "ing": [
+      "non",
+      "chicken",
+      "cheese",
+      "pickle",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Non Burger qazi",
+     "price": 43000,
+     "emoji": "🥖",
+     "ing": [
+      "non",
+      "qazi",
+      "cheese",
+      "onion",
+      "sauce"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cLavash",
+   "emoji": "🌯",
+   "names": {
+    "uz": "Lavash",
+    "ru": "Лаваш",
+    "en": "Lavash"
+   },
+   "items": [
+    {
+     "name": "Lavash",
+     "price": 35000,
+     "emoji": "🌯",
+     "ing": [
+      "lavash",
+      "patty",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Lavash chiz",
+     "price": 38000,
+     "emoji": "🌯",
+     "ing": [
+      "lavash",
+      "patty",
+      "cheese",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Lavash tovuqli",
+     "price": 35000,
+     "emoji": "🌯",
+     "ing": [
+      "lavash",
+      "chicken",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Lavash Janob Tom",
+     "price": 43000,
+     "emoji": "🌯",
+     "ing": [
+      "lavash",
+      "patty",
+      "chicken",
+      "cheese",
+      "pickle",
+      "sauce"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cHaggi",
+   "emoji": "🥙",
+   "names": {
+    "uz": "Haggi",
+    "ru": "Haggi",
+    "en": "Haggi"
+   },
+   "items": [
+    {
+     "name": "Haggi kichik",
+     "price": 27000,
+     "emoji": "🥙",
+     "ing": [
+      "bun",
+      "sausage",
+      "cheese",
+      "onion",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Haggi katta",
+     "price": 33000,
+     "emoji": "🥙",
+     "ing": [
+      "bun",
+      "sausage2",
+      "cheese",
+      "onion",
+      "sauce"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cSpecial",
+   "emoji": "⭐",
+   "names": {
+    "uz": "Maxsus",
+    "ru": "Специальное",
+    "en": "Specials"
+   },
+   "items": [
+    {
+     "name": "Janob Tom burger",
+     "price": 55000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "patty2",
+      "chicken",
+      "cheese",
+      "pickle",
+      "lettuce",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Americano",
+     "price": 40000,
+     "emoji": "🍔",
+     "ing": [
+      "bun",
+      "patty",
+      "cheese",
+      "lettuce",
+      "tomato",
+      "onion",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Kofte Turkiya sohillari",
+     "price": 43000,
+     "emoji": "🥙",
+     "ing": [
+      "kofte",
+      "lavash",
+      "tomato",
+      "onion",
+      "sauce"
+     ]
+    },
+    {
+     "name": "Sportsmen Set",
+     "price": 80000,
+     "emoji": "🏅",
+     "ing": [
+      "patty",
+      "chicken",
+      "fries",
+      "lettuce",
+      "tomato",
+      "sauce"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "cDrinks",
+   "emoji": "☕",
+   "names": {
+    "uz": "Ichimliklar",
+    "ru": "Напитки",
+    "en": "Drinks"
+   },
+   "items": [
+    {
+     "name": "Shokoladli kofe",
+     "price": 0,
+     "emoji": "☕",
+     "ing": [
+      "coffee",
+      "choc",
+      "milk"
+     ]
+    },
+    {
+     "name": "Kofe",
+     "price": 0,
+     "emoji": "☕",
+     "ing": [
+      "coffee"
+     ]
+    },
+    {
+     "name": "Choy",
+     "price": 0,
+     "emoji": "🍵",
+     "ing": [
+      "tea"
+     ]
+    },
+    {
+     "name": "Malina choy",
+     "price": 0,
+     "emoji": "🍵",
+     "ing": [
+      "tea",
+      "rasp"
+     ]
+    },
+    {
+     "name": "Assorti choy",
+     "price": 0,
+     "emoji": "🍵",
+     "ing": [
+      "mix"
+     ]
+    }
+   ]
+  }
+ ],
+ "ingredients": {
+  "bun": {
+   "uz": "Bulka",
+   "ru": "Булочка",
+   "en": "Bun",
+   "fixed": true
+  },
+  "patty": {
+   "uz": "Mol go‘shti kotleti",
+   "ru": "Говяжья котлета",
+   "en": "Beef patty"
+  },
+  "patty2": {
+   "uz": "2 ta kotlet",
+   "ru": "2 котлеты",
+   "en": "2 patties"
+  },
+  "chicken": {
+   "uz": "Tovuq go‘shti",
+   "ru": "Курица",
+   "en": "Chicken"
+  },
+  "cheese": {
+   "uz": "Pishloq",
+   "ru": "Сыр",
+   "en": "Cheese"
+  },
+  "cheese2": {
+   "uz": "Qo‘sh pishloq",
+   "ru": "Двойной сыр",
+   "en": "Double cheese"
+  },
+  "pickle": {
+   "uz": "Tuzlangan bodring",
+   "ru": "Маринованные огурчики",
+   "en": "Pickles"
+  },
+  "sauce": {
+   "uz": "Maxsus sous",
+   "ru": "Фирменный соус",
+   "en": "House sauce"
+  },
+  "lettuce": {
+   "uz": "Salat bargi",
+   "ru": "Салат",
+   "en": "Lettuce"
+  },
+  "tomato": {
+   "uz": "Pomidor",
+   "ru": "Помидор",
+   "en": "Tomato"
+  },
+  "onion": {
+   "uz": "Piyoz",
+   "ru": "Лук",
+   "en": "Onion"
+  },
+  "sausage": {
+   "uz": "Sosiska",
+   "ru": "Сосиска",
+   "en": "Sausage"
+  },
+  "sausage2": {
+   "uz": "2 ta sosiska",
+   "ru": "2 сосиски",
+   "en": "2 sausages"
+  },
+  "qazi": {
+   "uz": "Qazi",
+   "ru": "Казы",
+   "en": "Qazi (horse sausage)"
+  },
+  "chili": {
+   "uz": "Achchiq sous",
+   "ru": "Острый соус",
+   "en": "Spicy sauce"
+  },
+  "kulcha": {
+   "uz": "Kulcha non",
+   "ru": "Кулча",
+   "en": "Kulcha bread",
+   "fixed": true
+  },
+  "non": {
+   "uz": "Non",
+   "ru": "Лепёшка",
+   "en": "Flatbread",
+   "fixed": true
+  },
+  "lavash": {
+   "uz": "Lavash",
+   "ru": "Лаваш",
+   "en": "Lavash",
+   "fixed": true
+  },
+  "kofte": {
+   "uz": "Kofte",
+   "ru": "Кофте",
+   "en": "Kofte meatballs"
+  },
+  "fries": {
+   "uz": "Kartoshka fri",
+   "ru": "Картофель фри",
+   "en": "Fries"
+  },
+  "coffee": {
+   "uz": "Kofe",
+   "ru": "Кофе",
+   "en": "Coffee",
+   "fixed": true
+  },
+  "choc": {
+   "uz": "Shokolad",
+   "ru": "Шоколад",
+   "en": "Chocolate"
+  },
+  "milk": {
+   "uz": "Sut",
+   "ru": "Молоко",
+   "en": "Milk"
+  },
+  "tea": {
+   "uz": "Choy",
+   "ru": "Чай",
+   "en": "Tea",
+   "fixed": true
+  },
+  "rasp": {
+   "uz": "Malina",
+   "ru": "Малина",
+   "en": "Raspberry"
+  },
+  "mix": {
+   "uz": "Turli xil choylar",
+   "ru": "Ассорти чаёв",
+   "en": "Assorted teas",
+   "fixed": true
+  }
+ }
+}
