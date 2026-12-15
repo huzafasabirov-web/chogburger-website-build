@@ -9,10 +9,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') out(405, ['error' => 'method'
 $raw = file_get_contents('php://input') ?: '';
 $sig = $_SERVER['HTTP_X_SIGNATURE'] ?? '';
 $secret = cfg()['bot_secret'] ?? '';
-if (strlen($secret) < 32 || !hash_equals(hash_hmac('sha256', $raw, $secret), $sig)) out(403, ['error' => 'signature']);
+// Refusals go to the website's error log (no personal data), so a failing bot link can be diagnosed.
+if (strlen($secret) < 32) { error_log('cg bot.php: bot_secret in config.php is missing or shorter than 32 characters'); out(403, ['error' => 'signature']); }
+if (!hash_equals(hash_hmac('sha256', $raw, $secret), $sig)) { error_log('cg bot.php: bad signature: SITE_SECRET in the bot config.env differs from bot_secret in config.php'); out(403, ['error' => 'signature']); }
 
 $m = json_decode($raw, true);
-if (!is_array($m) || abs(time() - (int)($m['ts'] ?? 0)) > BOT_CLOCK_SKEW) out(400, ['error' => 'stale']);
+if (!is_array($m)) { error_log('cg bot.php: body is not JSON'); out(400, ['error' => 'stale']); }
+if (abs(time() - (int)($m['ts'] ?? 0)) > BOT_CLOCK_SKEW) { error_log('cg bot.php: request time is ' . (time() - (int)($m['ts'] ?? 0)) . ' s off: fix the bot server clock'); out(400, ['error' => 'stale']); }
+error_log('cg bot.php: accepted ' . preg_replace('/[^a-z]/', '', (string)($m['kind'] ?? '')) . ' request');
 
 $pdo = db();
 $now = time();
@@ -28,7 +32,7 @@ if (($m['kind'] ?? '') === 'login') {
     $st = $pdo->prepare('SELECT status, created FROM cg_logins WHERE nonce = ?');
     $st->execute([$nonce]);
     $row = $st->fetch();
-    if (!$row || $row['created'] < $now - LOGIN_TTL) out(200, ['ok' => false, 'reason' => 'expired']);
+    if (!$row || $row['created'] < $now - LOGIN_TTL) { error_log('cg bot.php: login code unknown or older than 15 minutes'); out(200, ['ok' => false, 'reason' => 'expired']); }
 
     // MySQL reports 0 changed rows when nothing changed, so check for the user separately.
     $ex = $pdo->prepare('SELECT 1 FROM cg_users WHERE tg_id = ?');
