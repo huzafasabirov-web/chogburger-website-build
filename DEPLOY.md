@@ -33,9 +33,17 @@ Old bots skip the tail, so nothing breaks, but they ignore the removed ingredien
 2. **Website** (Hostinger, `public_html`): upload `index.html`, `api/_lib.php`, `api/me.php`, `api/bot.php`.
    Do not overwrite `api/config.php`.
 
-## Current state (2026-12-15)
-Bot v9 is installed and the website is **live on chogburger.com with `"bot_v9": true`**: ingredient picking and
-the loyalty card are on. The files replaced at launch are in `backups/live-2026-12-15/`.
+## Current state (2026-12-16)
+- **Website: the redesign and the admin panel are live on chogburger.com** (uploaded 2026-12-16 around 19:52 UTC,
+  00:52 in Andijan). Uploaded: `index.html`, `admin/index.html`, `api/_lib.php`, `api/bot.php`, `api/.htaccess`, and new
+  `api/_site.php`, `api/content.php`, `api/site/` (`.htaccess`, `template.html`, `menu.json`, `restaurant.json`).
+  `api/config.php` was not touched. Byte-exact copies of the replaced live files are in `backups/live-2026-12-16/`
+  (PHP and `.htaccess` saved as `.txt`); the live menu and prices were identical to `menu.json` before the upload.
+  Each file was uploaded beside the site in `api/site/` and renamed into place, so no visitor saw a half-written file
+  (only `api/.htaccess` was written in place: the file server refuses renames onto `.htaccess`).
+- **Bot: still v9** (not updated yet). Until the new bot from "Admin panel" below is installed, menu, price and hours
+  changes made in the admin panel reach the website only, and the panel says so.
+- Earlier launch (2026-12-15): bot v9 and the first new website, `"bot_v9": true`; replaced files in `backups/live-2026-12-15/`.
 
 ## Owner decisions still open
 - `loyalty.redeem_min` (now 50 000): minimum order for using the 30 000 discount. Set 0 for no minimum.
@@ -44,7 +52,7 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Prices changed with `/setprice` in the bot still don't update the website: fixed by the admin panel below,
   once the bot update from that section is installed.
 
-## Redesign (2026-12-16, not live yet)
+## Redesign (live since 2026-12-16)
 `website/template.html`, plus `slogan` and `pitch` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
 - Logo: the owner's outline burger (white lines, yellow cheese, no background) next to the red "Cho‘g‘ Burger" wordmark
   with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Everything else is one
@@ -109,7 +117,7 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   keyboard focus is yellow on dark surfaces.
 - To go live: see "Admin panel" below. The API files changed with the admin panel.
 
-## Admin panel (2026-12-16, not live yet)
+## Admin panel (website live since 2026-12-16; bot update still to install)
 chogburger.com/admin/ now edits the site as well as showing orders and sales. Same Telegram login: the owner
 (`ADMIN_CHAT_ID`) and the admins of the branch staff groups get in. Three new tabs:
 - **Menyu tahriri**: sections (rename in 3 languages, hide), dishes (name, price, "Bor / Tugagan" for sold out,
@@ -145,7 +153,7 @@ How it fits together:
   reach the website, not Telegram orders.
 
 Deploy (needs the owner's go-ahead; back up `public_html/index.html` and `public_html/admin/index.html` first):
-1. **Website**, Hostinger `public_html` (do not touch `api/config.php`):
+1. **Website**, Hostinger `public_html` (do not touch `api/config.php`). Done on 2026-12-16, see "Current state":
    - upload `api/_lib.php`, `api/_site.php`, `api/content.php`, `api/bot.php`, `api/.htaccess`
    - create `api/site/` and upload `api/site/.htaccess`, plus `template.html`, `menu.json`, `restaurant.json`
      (copies of `website/template.html`, `website/menu.json`, `website/restaurant.json`)
