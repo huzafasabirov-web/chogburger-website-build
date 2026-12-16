@@ -83,4 +83,9 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   steps come into view (vertical on phones). Branches: the brick wall and lamps again, one lamp over each branch,
   switching on when the section comes into view; "open now" is a small green light; the route button is yellow.
   With reduced motion the fuse and lamps are simply on.
+- Day and night mode: a sun/moon button in the header (next to the languages). Night is the dark look above. Day: the
+  top section and the branches show a red brick wall in daylight at full strength (lamps off, embers softer, the main
+  button turns yellow), and the menu and steps sit on off-white cream with cream cards. The choice is remembered on
+  the device; until someone picks, the page follows the phone or computer's light/dark setting. The header stays dark
+  in both. On screens under 375 px the small header wordmark hides (the burger icon stays) to make room for the button.
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.

@@ -6,6 +6,7 @@
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <meta name="theme-color" content="#15171B">
+<script>(function(){var t;try{t=localStorage.getItem("cg_theme")}catch(e){}if(t!=="day"&&t!=="night")t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"day":"night";document.documentElement.setAttribute("data-theme",t)})()</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESC__">
@@ -81,6 +82,12 @@ img,svg{display:block;max-width:100%}
 .pill{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:0 16px;height:42px;font-weight:600;font-size:14.5px;white-space:nowrap;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
 .pill:active{transform:scale(.96)}
 .acct{background:rgba(255,255,255,.07);color:var(--on-dark)}
+.thm{background:rgba(255,255,255,.07);color:var(--on-dark);width:42px;padding:0;justify-content:center;flex:0 0 auto}
+.thm:hover{background:rgba(255,255,255,.13)}
+.thm .ic{width:19px;height:19px;animation:thmIn .5s var(--ease-out)}
+.thm .sun,[data-theme=day] .thm .moon{display:none}
+[data-theme=day] .thm .sun{display:block;color:var(--cheese)}
+@keyframes thmIn{from{transform:rotate(-70deg) scale(.6);opacity:0}}
 .acct:hover{background:rgba(255,255,255,.13)}
 .cartbtn{background:var(--red);color:#fff}
 .cartbtn:hover{background:var(--red-d)}
@@ -88,7 +95,9 @@ img,svg{display:block;max-width:100%}
 .cartbtn.bump{animation:bump .45s var(--ease)}
 @keyframes bump{40%{transform:scale(1.1)}}
 @media (max-width:640px){.acct .lbl,.cartbtn .lbl{display:none}.pill{padding:0 12px;height:40px}.brand .wm{font-size:16px;-webkit-text-stroke:3.4px #fff}.brand .burger{width:32px;height:32px}}
-@media (max-width:400px){.langs button{min-width:30px;padding:0 6px}.top .wrap{gap:7px}.brand .wm{font-size:14.5px}}
+@media (max-width:640px){.thm{width:40px}}
+@media (max-width:400px){.langs button{min-width:28px;padding:0 5px}.top .wrap{gap:6px}.brand .wm{font-size:14.5px}.thm{width:36px}.acct{padding:0 10px}.cartbtn{padding:0 10px}}
+@media (max-width:374px){.brand .wm{display:none}}
 
 /* ---------- intro ---------- */
 .intro{position:relative;overflow:hidden;isolation:isolate;background:var(--dark);color:var(--on-dark);padding:64px 0 0}
@@ -394,6 +403,55 @@ img,svg{display:block;max-width:100%}
 .b .btn.ink{background:var(--cheese);color:var(--ink)}.b .btn.ink:hover{background:#FFD866}
 .b .btn.line{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1px var(--hair-2)}.b .btn.line:hover{box-shadow:inset 0 0 0 1px var(--bone)}
 
+/* ---------- day mode: red brick in daylight, cream counter ---------- */
+[data-theme=day]{--night:#F4EDE2;--night-2:#FBF7F0;--night-3:#E7DCCC;--bone:#191B1F;--smoke:#5F5A54;--hair:rgba(72,40,20,.11);--hair-2:rgba(72,40,20,.2)}
+[data-theme=day] .intro,[data-theme=day] .branches{--brick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='208'%3E%3Crect width='512' height='208' fill='%23C7B39C'/%3E%3Crect x='1.5' y='1.5' width='61' height='23' rx='1.5' fill='%2386301F'/%3E%3Crect x='65.5' y='1.5' width='61' height='23' rx='1.5' fill='%238F3626'/%3E%3Crect x='129.5' y='1.5' width='61' height='23' rx='1.5' fill='%23AE4A33'/%3E%3Crect x='193.5' y='1.5' width='61' height='23' rx='1.5' fill='%23A84A35'/%3E%3Crect x='257.5' y='1.5' width='61' height='23' rx='1.5' fill='%23A9452F'/%3E%3Crect x='321.5' y='1.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='385.5' y='1.5' width='61' height='23' rx='1.5' fill='%23B95A40'/%3E%3Crect x='449.5' y='1.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='-30.5' y='27.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='33.5' y='27.5' width='61' height='23' rx='1.5' fill='%23A9452F'/%3E%3Crect x='97.5' y='27.5' width='61' height='23' rx='1.5' fill='%23B95A40'/%3E%3Crect x='161.5' y='27.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='225.5' y='27.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='289.5' y='27.5' width='61' height='23' rx='1.5' fill='%23AE4A33'/%3E%3Crect x='353.5' y='27.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='417.5' y='27.5' width='61' height='23' rx='1.5' fill='%23AE4A33'/%3E%3Crect x='481.5' y='27.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='1.5' y='53.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='65.5' y='53.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='129.5' y='53.5' width='61' height='23' rx='1.5' fill='%23A84A35'/%3E%3Crect x='193.5' y='53.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='257.5' y='53.5' width='61' height='23' rx='1.5' fill='%23A9452F'/%3E%3Crect x='321.5' y='53.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='385.5' y='53.5' width='61' height='23' rx='1.5' fill='%23A9452F'/%3E%3Crect x='449.5' y='53.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='-30.5' y='79.5' width='61' height='23' rx='1.5' fill='%23A9452F'/%3E%3Crect x='33.5' y='79.5' width='61' height='23' rx='1.5' fill='%23B95A40'/%3E%3Crect x='97.5' y='79.5' width='61' height='23' rx='1.5' fill='%238F3626'/%3E%3Crect x='161.5' y='79.5' width='61' height='23' rx='1.5' fill='%23983A29'/%3E%3Crect x='225.5' y='79.5' width='61' height='23' rx='1.5' fill='%23AE4A33'/%3E%3Crect x='289.5' y='79.5' width='61' height='23' rx='1.5' fill='%238F3626'/%3E%3Crect x='353.5' y='79.5' width='61' height='23' rx='1.5' fill='%23B95A40'/%3E%3Crect x='417.5' y='79.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='481.5' y='79.5' width='61' height='23' rx='1.5' fill='%23A9452F'/%3E%3Crect x='1.5' y='105.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='65.5' y='105.5' width='61' height='23' rx='1.5' fill='%23983A29'/%3E%3Crect x='129.5' y='105.5' width='61' height='23' rx='1.5' fill='%23B95A40'/%3E%3Crect x='193.5' y='105.5' width='61' height='23' rx='1.5' fill='%23A84A35'/%3E%3Crect x='257.5' y='105.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='321.5' y='105.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='385.5' y='105.5' width='61' height='23' rx='1.5' fill='%23A84A35'/%3E%3Crect x='449.5' y='105.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='-30.5' y='131.5' width='61' height='23' rx='1.5' fill='%2386301F'/%3E%3Crect x='33.5' y='131.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='97.5' y='131.5' width='61' height='23' rx='1.5' fill='%238A3324'/%3E%3Crect x='161.5' y='131.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='225.5' y='131.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='289.5' y='131.5' width='61' height='23' rx='1.5' fill='%23A9452F'/%3E%3Crect x='353.5' y='131.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='417.5' y='131.5' width='61' height='23' rx='1.5' fill='%239C3C2A'/%3E%3Crect x='481.5' y='131.5' width='61' height='23' rx='1.5' fill='%2386301F'/%3E%3Crect x='1.5' y='157.5' width='61' height='23' rx='1.5' fill='%23A84A35'/%3E%3Crect x='65.5' y='157.5' width='61' height='23' rx='1.5' fill='%23B95A40'/%3E%3Crect x='129.5' y='157.5' width='61' height='23' rx='1.5' fill='%23AE4A33'/%3E%3Crect x='193.5' y='157.5' width='61' height='23' rx='1.5' fill='%2386301F'/%3E%3Crect x='257.5' y='157.5' width='61' height='23' rx='1.5' fill='%239C3C2A'/%3E%3Crect x='321.5' y='157.5' width='61' height='23' rx='1.5' fill='%2393372A'/%3E%3Crect x='385.5' y='157.5' width='61' height='23' rx='1.5' fill='%2386301F'/%3E%3Crect x='449.5' y='157.5' width='61' height='23' rx='1.5' fill='%23983A29'/%3E%3Crect x='-30.5' y='183.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='33.5' y='183.5' width='61' height='23' rx='1.5' fill='%238F3626'/%3E%3Crect x='97.5' y='183.5' width='61' height='23' rx='1.5' fill='%238A3324'/%3E%3Crect x='161.5' y='183.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3Crect x='225.5' y='183.5' width='61' height='23' rx='1.5' fill='%23B4503A'/%3E%3Crect x='289.5' y='183.5' width='61' height='23' rx='1.5' fill='%23983A29'/%3E%3Crect x='353.5' y='183.5' width='61' height='23' rx='1.5' fill='%23B95A40'/%3E%3Crect x='417.5' y='183.5' width='61' height='23' rx='1.5' fill='%239C3C2A'/%3E%3Crect x='481.5' y='183.5' width='61' height='23' rx='1.5' fill='%23A03F2B'/%3E%3C/svg%3E");background-color:#97402D}
+[data-theme=day] .intro{--on-dark-2:#F3E6D8;--rule-d:rgba(255,240,225,.26);--rule-d2:rgba(255,240,225,.36)}
+[data-theme=day] .wall::before{opacity:1;background-size:512px 208px}
+[data-theme=day] .wall::after{background:linear-gradient(90deg,rgba(52,16,10,.5),rgba(52,16,10,.16) 58%,rgba(52,16,10,0) 85%),linear-gradient(to bottom,rgba(255,236,214,.08),rgba(52,16,10,0) 35%,rgba(52,16,10,.32))}
+@media (max-width:700px){[data-theme=day] .intro .wall::after{background:linear-gradient(rgba(52,16,10,.36),rgba(52,16,10,.3) 60%,rgba(52,16,10,.45))}}
+[data-theme=day] .lamp::before,[data-theme=day] .lamp i,[data-theme=day] .lamp b::after{display:none}
+[data-theme=day] .heat{opacity:.5}
+[data-theme=day] .embers{opacity:.75}
+[data-theme=day] .intro .btn.y{background:var(--cheese);color:var(--ink)}
+[data-theme=day] .intro .btn.y:hover{background:#FFD866}
+[data-theme=day] .intro .btn.ghost{background:rgba(40,12,8,.32);box-shadow:inset 0 0 0 1px rgba(255,240,225,.5)}
+[data-theme=day] .intro .btn.ghost:hover{background:rgba(40,12,8,.46)}
+[data-theme=day] .status{background:rgba(40,12,8,.34)}
+[data-theme=day] .lockup .wm{filter:drop-shadow(0 8px 18px rgba(40,10,5,.35))}
+
+[data-theme=day] #menu{background:linear-gradient(rgba(122,38,24,.1),transparent 180px),radial-gradient(1000px 460px at 12% 0,rgba(255,190,120,.14),transparent 70%),var(--night)}
+[data-theme=day] #menu :focus-visible,[data-theme=day] .how :focus-visible,[data-theme=day] .branches :focus-visible{outline-color:var(--red)}
+[data-theme=day] .catbar.stuck{background:rgba(244,237,226,.9)}
+[data-theme=day] .search input{background:var(--night-2)}
+[data-theme=day] .search input:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(212,42,37,.12)}
+[data-theme=day] .search button{background:rgba(25,27,31,.07)}
+[data-theme=day] .catbar a{background:var(--night-2)}
+[data-theme=day] .catbar a.on{background:var(--cheese)}
+@media (hover:hover){[data-theme=day] .catbar a:not(.on):hover{box-shadow:inset 0 0 0 1px rgba(25,27,31,.45)}[data-theme=day] .cb-arr:hover{background:var(--ink);color:#fff}}
+[data-theme=day] .cb-arr{background:var(--night-2);box-shadow:inset 0 0 0 1px var(--hair-2),0 6px 16px -8px rgba(72,40,20,.45)}
+[data-theme=day] .arrows button:hover:not([disabled]){background:var(--ink);color:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+[data-theme=day] .sec-h .meta span+span{color:var(--ink)}
+[data-theme=day] .sec-h .cnt{color:var(--cheese-d);background:#F8E7B0}
+[data-theme=day] .dish{background:var(--night-2)}
+[data-theme=day] .dish:hover{box-shadow:inset 0 0 0 1px rgba(72,40,20,.24),0 18px 36px -22px rgba(72,40,20,.5)}
+[data-theme=day] .dish::before{background:radial-gradient(260px circle at var(--x,50%) var(--y,-60%),rgba(229,72,40,.75),rgba(242,150,60,.28) 42%,transparent 72%)}
+[data-theme=day] .dish::after{background:radial-gradient(320px circle at var(--x,50%) var(--y,-60%),rgba(242,170,80,.1),transparent 65%)}
+[data-theme=day] .dish .price{color:var(--ink)}
+[data-theme=day] .dish.in .plus{background:var(--ink);color:#fff}
+[data-theme=day] .rail{scrollbar-color:rgba(72,40,20,.22) transparent}
+[data-theme=day] .how{background:radial-gradient(760px 300px at 30% 115%,rgba(214,42,37,.08),transparent 70%),#EFE6D8}
+[data-theme=day] .paynote .ic{color:var(--cheese-d)}
+[data-theme=day] .branches{color:var(--ink)}
+[data-theme=day] .branches .h2{color:#FFF6EA;text-shadow:0 2px 14px rgba(40,10,5,.35)}
+[data-theme=day] .b{background:rgba(251,247,240,.95);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 24px 50px -28px rgba(40,10,5,.65)}
+@media (hover:hover){[data-theme=day] .b:hover{box-shadow:0 30px 60px -28px rgba(40,10,5,.75)}}
+[data-theme=day] .b .tel:hover{color:var(--red)}
+[data-theme=day] .chip{background:rgba(25,27,31,.06)}
+[data-theme=day] .chip.on{background:#E2F1E6;color:#185C31}
+[data-theme=day] .chip.on i{background:var(--ok);box-shadow:0 0 0 3px rgba(46,139,78,.2);animation:none}
+[data-theme=day] .b .btn.line:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+
 /* ---------- footer ---------- */
 footer{background:#121317;color:var(--on-dark-2);padding:64px 0 128px;font-size:15px;border-top:1px solid var(--hair)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:36px}
@@ -540,6 +598,8 @@ footer a:hover{color:var(--cheese)}
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></g></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M13.1 1.6a.9.9 0 0 0-1.4.8c.2 2.5-1 3.8-2.5 5.4C7.6 9.5 5.6 11.6 5.6 15.2 5.6 19 8.5 22 12.2 22c3.6 0 6.3-2.9 6.3-6.6 0-5.7-3-10.6-5.4-13.8zm-.9 18.2c-1.8 0-3.1-1.3-3.1-3.1 0-1.7 1-2.7 2-3.8.6-.6 1.2-1.3 1.6-2.1.9 1.3 2.6 3.4 2.6 5.8 0 1.8-1.3 3.2-3.1 3.2z"/></symbol>
   <symbol id="i-seal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8"/></g></symbol>
@@ -551,6 +611,7 @@ footer a:hover{color:var(--cheese)}
     <a class="brand" href="#top" aria-label="__NAME__"><svg class="burger" aria-hidden="true"><use href="#logo-burger"/></svg><span class="wm" id="brandTxt" aria-hidden="true"></span></a>
     <nav class="nav" aria-label="Menu"><a href="#menu" data-t="navMenu"></a><a href="#club" data-t="navClub"></a><a href="#how" data-t="navHow"></a><a href="#branches" data-t="navBr"></a></nav>
     <div class="langs" role="group" aria-label="Til / Язык / Language"></div>
+    <button class="pill thm" type="button" id="thmBtn"><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
     <button class="pill acct" type="button" id="acctBtn"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl" id="acctLbl"></span></button>
     <button class="pill cartbtn" type="button" id="openCart"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl" data-t="cart"></span><span class="n" id="cnt">0</span></button>
   </div>
@@ -691,7 +752,7 @@ var TX = {
   order:"Telegram orqali buyurtma berish",orderHint:"Telegram ochiladi va savatingiz botga o‘tadi.",orCall:"Yoki qo‘ng‘iroq qiling",
   closedWarn:"Filiallar hozir yopiq. Bot buyurtmani ish vaqtida qabul qiladi ({t}).",delivWarn:"Hozir yetkazib berish ishlamaydi ({t}). Olib ketish mumkin.",
   tooBig:"Savat havolaga to‘liq sig‘madi. Botda savatni tekshiring.",modsCut:"Ba’zi tarkib o‘zgarishlari havolaga sig‘madi. Ularni botda izohga yozing.",
-  items:"ta",payCash:"To‘lov naqd pulda: yetkazib beruvchiga yoki filialda.",sum:"so‘m",clear:"Savatni tozalash",remove:"O‘chirish",rmCart:"Savatdan olib tashlash",rmDone:"Savatdan olib tashlandi",close:"Yopish",cats:"Menyu bo‘limlari",
+  items:"ta",payCash:"To‘lov naqd pulda: yetkazib beruvchiga yoki filialda.",sum:"so‘m",clear:"Savatni tozalash",remove:"O‘chirish",rmCart:"Savatdan olib tashlash",thmDay:"Kunduzgi ko‘rinish",thmNight:"Tungi ko‘rinish",rmDone:"Savatdan olib tashlandi",close:"Yopish",cats:"Menyu bo‘limlari",
   login:"Kirish",account:"Akkaunt",loginT:"Akkauntga kirish",loginD:"Telefon raqamingiz bilan kiring. Telegram raqamingizni tasdiqlaydi — SMS kerak emas. Akkauntda buyurtmalar tarixi va sodiqlik muhrlari saqlanadi.",
   loginBtn:"Telegram orqali kirish",waitT:"Telegramda «Raqamni yuborish» tugmasini bosing, so‘ng shu sahifaga qayting.",retry:"Boshqa havola olish",expiredT:"Havola muddati o‘tdi. Qaytadan urinib ko‘ring.",netErr:"Sayt bilan aloqa yo‘q. Internetni tekshiring va qayta urinib ko‘ring.",
   myOrders:"Buyurtmalarim",noOrders:"Hali buyurtma yo‘q. Saytdan yoki botdan buyurtma bersangiz, shu yerda ko‘rinadi.",logout:"Chiqish",orderN:"Buyurtma №",disc:"chegirma",
@@ -716,7 +777,7 @@ var TX = {
   order:"Заказать через Telegram",orderHint:"Откроется Telegram, и корзина перейдёт в бота.",orCall:"Или позвоните",
   closedWarn:"Филиалы сейчас закрыты. Бот примет заказ в часы работы ({t}).",delivWarn:"Доставка сейчас не работает ({t}). Можно забрать самому.",
   tooBig:"Корзина не поместилась в ссылку полностью. Проверьте корзину в боте.",modsCut:"Часть изменений состава не поместилась в ссылку. Напишите их в боте в комментарии.",
-  items:"шт.",payCash:"Оплата наличными: курьеру или в филиале.",sum:"сум",clear:"Очистить корзину",remove:"Удалить",rmCart:"Убрать из корзины",rmDone:"Убрано из корзины",close:"Закрыть",cats:"Разделы меню",
+  items:"шт.",payCash:"Оплата наличными: курьеру или в филиале.",sum:"сум",clear:"Очистить корзину",remove:"Удалить",rmCart:"Убрать из корзины",thmDay:"Дневной режим",thmNight:"Ночной режим",rmDone:"Убрано из корзины",close:"Закрыть",cats:"Разделы меню",
   login:"Войти",account:"Аккаунт",loginT:"Вход в аккаунт",loginD:"Войдите по номеру телефона. Telegram подтвердит номер — SMS не нужна. В аккаунте хранятся история заказов и штампы.",
   loginBtn:"Войти через Telegram",waitT:"В Telegram нажмите «Отправить номер», затем вернитесь на эту страницу.",retry:"Получить новую ссылку",expiredT:"Ссылка устарела. Попробуйте ещё раз.",netErr:"Нет связи с сайтом. Проверьте интернет и попробуйте ещё раз.",
   myOrders:"Мои заказы",noOrders:"Заказов пока нет. Когда вы закажете на сайте или в боте, заказ появится здесь.",logout:"Выйти",orderN:"Заказ №",disc:"скидка",
@@ -741,7 +802,7 @@ var TX = {
   order:"Order through Telegram",orderHint:"Telegram opens and your cart moves to the bot.",orCall:"Or give us a call",
   closedWarn:"All branches are closed right now. The bot takes orders during opening hours ({t}).",delivWarn:"Delivery isn’t running right now ({t}). Pickup is available.",
   tooBig:"Your cart didn’t fully fit in the link. Please check it in the bot.",modsCut:"Some ingredient changes didn’t fit in the link. Add them as a note in the bot.",
-  items:"pcs",payCash:"Pay in cash: to the courier or at the branch.",sum:"UZS",clear:"Clear cart",remove:"Remove",rmCart:"Remove from cart",rmDone:"Removed from cart",close:"Close",cats:"Menu sections",
+  items:"pcs",payCash:"Pay in cash: to the courier or at the branch.",sum:"UZS",clear:"Clear cart",remove:"Remove",rmCart:"Remove from cart",thmDay:"Day mode",thmNight:"Night mode",rmDone:"Removed from cart",close:"Close",cats:"Menu sections",
   login:"Log in",account:"Account",loginT:"Log in to your account",loginD:"Log in with your phone number. Telegram confirms it, so no SMS is needed. Your account keeps your order history and loyalty stamps.",
   loginBtn:"Log in with Telegram",waitT:"In Telegram, tap “Share number”, then come back to this page.",retry:"Get a new link",expiredT:"The link expired. Please try again.",netErr:"Can’t reach the website. Check your internet and try again.",
   myOrders:"My orders",noOrders:"No orders yet. When you order on the website or in the bot, it shows up here.",logout:"Log out",orderN:"Order #",disc:"discount",
@@ -821,8 +882,14 @@ function wordmark(){var n=String(SHOP.name),i=n.lastIndexOf(" "),w=function(x){r
 function firstOpenTime(){var m=nowMin(),best=null;BR.forEach(function(b){if(!b.open)return;var d=(b.open[0]-m+1440)%1440;if(best===null||d<best.d)best={d:d,s:b.hours.split("-")[0]}});return best?best.s:""}
 function closeTime(){var m=nowMin(),c="";BR.forEach(function(b){if(brOpen(b))c=c||b.hours.split("-")[1]});return c}
 
+function theme(){return document.documentElement.getAttribute("data-theme")==="day"?"day":"night"}
+function drawThm(){var b=$("thmBtn");if(!b)return;var d=theme()==="day";b.setAttribute("aria-label",t(d?"thmNight":"thmDay"));b.title=t(d?"thmNight":"thmDay")}
+function setTheme(v,anim){var go=function(){document.documentElement.setAttribute("data-theme",v);drawThm()};
+  if(anim&&document.startViewTransition&&!reduceMQ.matches)document.startViewTransition(go);else go()}
+if(window.matchMedia){var lightMQ=matchMedia("(prefers-color-scheme: light)");var onSys=function(){if(!load("cg_theme"))setTheme(lightMQ.matches?"day":"night",true)};
+  if(lightMQ.addEventListener)lightMQ.addEventListener("change",onSys);else if(lightMQ.addListener)lightMQ.addListener(onSys)}
 function renderStatic(){
-  document.documentElement.lang=L;
+  document.documentElement.lang=L;drawThm();
   document.querySelectorAll("[data-t]").forEach(function(el){var v=t(el.getAttribute("data-t"));if(typeof v==="string")el.textContent=fill(v,{bot:SHOP.bot})});
   document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===L?"true":"false")});
   $("catbar").setAttribute("aria-label",t("cats"));$("cbPrev").setAttribute("aria-label",t("prev"));$("cbNext").setAttribute("aria-label",t("next"));$("openCart").setAttribute("aria-label",t("cart"));
@@ -1099,8 +1166,9 @@ function toast(msg){$("toastT").textContent=msg;var el=$("toast");el.classList.a
 
 /* ===== Events ===== */
 document.addEventListener("click",function(e){
-  var el=e.target.closest("[data-k],[data-close],[data-q],[data-rm],[data-edit],[data-l],[data-ing],[data-act],#openCart,#bar,#qMinus,#qPlus,#dAdd,#clearCart,#scrim,#acctBtn,#tgLogin,#newLink,#logout,#qClear,.catbar a,[data-scroll],[data-cb]");
+  var el=e.target.closest("[data-k],[data-close],[data-q],[data-rm],[data-edit],[data-l],[data-ing],[data-act],#openCart,#bar,#qMinus,#qPlus,#dAdd,#clearCart,#scrim,#acctBtn,#tgLogin,#newLink,#logout,#qClear,.catbar a,[data-scroll],[data-cb],#thmBtn");
   if(!el)return;
+  if(el.id==="thmBtn"){var nv=theme()==="day"?"night":"day";store("cg_theme",nv);setTheme(nv,true);return}
   if(el.dataset.cb){var c=$("cats");c.scrollBy({left:(+el.dataset.cb)*c.clientWidth*.7,behavior:reduceMQ.matches?"auto":"smooth"});return}
   if(el.dataset.scroll){var r=$(el.dataset.scroll);if(r)r.scrollBy({left:(+el.dataset.dir)*r.clientWidth*.9,behavior:reduceMQ.matches?"auto":"smooth"});return}
   if(el.matches(".catbar a")){e.preventDefault();var sec=$(el.dataset.c);if(sec){pickCat(el,true);sec.scrollIntoView({behavior:reduceMQ.matches?"auto":"smooth"})}return}
