@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171B'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 28a22 18 0 0 1 44 0z'/%3E%3Crect x='10' y='43' width='44' height='6' rx='3'/%3E%3Crect x='10' y='52' width='44' height='6' rx='3'/%3E%3C/g%3E%3Cpath d='M9 31h46v4l-5.75 5-5.75-5-5.75 5-5.75-5-5.75 5-5.75-5-5.75 5L9 35z' fill='%23F2C94C' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lilita+One&family=Unbounded:wght@600;700&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Unbounded:wght@500&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
 <script type="application/ld+json">__LDJSON__</script>
 <style>
 /* Brand: the Cho‘g‘ Burger logo. Red wordmark with a white outline (Lilita One), white outline burger with yellow cheese.
@@ -23,7 +23,7 @@
   --bg:#F5F3EF; --bg-2:#ECE8E1; --card:#FFFFFF; --line:#E2DED6; --line-2:#CFCAC0;
   --ink:#191B1F; --ink-2:#585C63; --ink-3:#6A6E75;
   --red:#D42A25; --red-d:#B5211D; --logo-red:#E5372E; --cheese:#F2C94C; --cheese-d:#8A6A0E; --ok:#2E8B4E;
-  --font:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --logo:"Lilita One","Rubik",system-ui,sans-serif; --neon:"Caveat","Rubik",cursive; --head:"Unbounded","Rubik",system-ui,sans-serif;
+  --font:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --logo:"Lilita One","Rubik",system-ui,sans-serif; --head:"Unbounded","Rubik",system-ui,sans-serif;
   --r-lg:22px; --r-md:16px; --top:70px;
   --shadow:0 1px 2px rgba(25,27,31,.06),0 12px 28px -16px rgba(25,27,31,.28);
   --ease:cubic-bezier(.2,.8,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
@@ -126,14 +126,11 @@ img,svg{display:block;max-width:100%}
 .lockup{display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,2.4vw,26px);margin:0}
 .lockup .burger{width:clamp(84px,13vw,132px);height:auto}
 .lockup .wm{font-size:clamp(2.9rem,8vw,5.2rem);text-align:left;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2.2px 2.2px #fff,-2.2px 2.2px #fff,2.2px -2.2px #fff,-2.2px -2.2px #fff,0 10px 30px rgba(0,0,0,.45)}
-/* slogan as a warm neon sign on the brick wall; it flickers on once after the lamps */
-.slogan{font:700 clamp(2rem,4.2vw,3rem)/1.05 var(--neon);margin:18px 0 0;max-width:22em;text-wrap:balance;color:#FFF1D2;letter-spacing:.005em;
-  text-shadow:0 0 2px rgba(255,236,200,.9),0 0 10px rgba(255,196,96,.75),0 0 26px rgba(255,150,60,.5),0 0 54px rgba(255,120,40,.28);animation:neonOn 1.8s 1.1s both}
-.js .slogan.en{animation:enter .9s var(--ease-out) .19s both,neonOn 1.8s 1.1s both}
-@keyframes neonOn{0%{opacity:.18;text-shadow:none}6%{opacity:1}9%{opacity:.3;text-shadow:none}14%{opacity:1}18%{opacity:.45}26%,100%{opacity:1}}
+/* slogan: one face, no glow; quiet weight and tight tracking */
+.slogan{font:500 clamp(1.35rem,2.5vw,1.85rem)/1.2 var(--head);letter-spacing:-.02em;margin:22px 0 0;max-width:22em;text-wrap:balance;color:#F4EADB}
 .slogan[hidden]{display:none}
 .pitch{margin:22px 0 0;max-width:34em;font-size:clamp(1rem,1.35vw,1.08rem);line-height:1.62;color:var(--on-dark-2);text-wrap:pretty}
-.pitch b{display:block;max-width:22em;margin:0 0 10px;font:700 clamp(1.25rem,2.1vw,1.6rem)/1.22 var(--head);letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.pitch b{display:block;max-width:24em;margin:0 0 8px;font-size:clamp(1.2rem,1.8vw,1.42rem);line-height:1.3;font-weight:600;letter-spacing:-.012em;color:#fff;text-wrap:balance}
 .pitch u{text-decoration:none;color:var(--on-dark);background:linear-gradient(var(--cheese),var(--cheese)) no-repeat 0 100%/0 2px;padding-bottom:2px}
 .js .pitch u{animation:ink 1.1s 1.1s var(--ease-out) forwards}
 .pitch u.done{background-size:100% 2px}

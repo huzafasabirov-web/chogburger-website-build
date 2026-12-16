@@ -46,8 +46,8 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 ## Redesign (2026-12-16, not live yet)
 `website/template.html`, plus `slogan` and `pitch` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
 - Logo: the owner's outline burger (white lines, yellow cheese, no background) next to the red "Cho‘g‘ Burger" wordmark
-  with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Slogan: Caveat as a warm neon sign that flickers on once.
-  First sentence of the owner's line: Unbounded. Everything else: Rubik. All four cover Latin and Cyrillic.
+  with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Slogan: Unbounded, plain (no glow).
+  Everything else, including the owner's line, is Rubik. All three cover Latin and Cyrillic.
 - Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", the owner's line "4 yildan beri Andijonni to‘ydirib
   kelyapmiz…" (`pitch`, one list of sentences per language; the last sentence gets a yellow underline), open/closed status,
   two buttons (all left-aligned at every width; full-width buttons on phones), and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash, and a full-width strip of the menu
