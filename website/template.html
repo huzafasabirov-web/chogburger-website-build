@@ -78,10 +78,9 @@ img,svg{display:block;max-width:100%}
 /* the header's own links appear once the centered row at the top of the page has scrolled away */
 .top .nav{transition:opacity .3s,visibility .3s}
 /* tagline: beside the logo on wide screens, a small centered line above the section buttons elsewhere */
-.tagline{display:none;margin:0;max-width:230px;padding-left:14px;border-left:3px solid var(--cheese);font-weight:600;font-size:15.5px;line-height:1.22;letter-spacing:-.005em;color:#fff;text-wrap:balance}
-@media (min-width:1360px){.top .tagline{display:block;margin-right:auto}.top .brand{margin-right:0}}
-.topnav .tg{flex:0 0 100%;display:block;margin:2px 0 8px;text-align:center;font-weight:600;font-size:clamp(15px,4.2vw,17px);line-height:1.25;letter-spacing:-.005em;color:#fff;text-wrap:balance}
-.topnav .tg .ic{display:inline-block;width:17px;height:17px;margin-right:7px;vertical-align:-2px;color:var(--cheese)}
+.tagline{display:none;margin:0 0 0 10px;max-width:230px;padding-left:14px;border-left:3px solid var(--cheese);font-weight:600;font-size:15.5px;line-height:1.22;letter-spacing:-.005em;color:var(--cheese);text-wrap:balance}
+@media (min-width:1360px){.top .tagline{display:block;margin-right:auto}.top .brand{margin-right:0;flex-shrink:0}}
+.topnav .tg{flex:0 0 100%;display:block;margin:2px 0 8px;text-align:center;font-weight:600;font-size:clamp(15px,4.2vw,17px);line-height:1.25;letter-spacing:-.005em;color:var(--cheese);text-wrap:balance}
 @media (min-width:1360px){.topnav .tg{display:none}}
 .top:not(.navon) .nav{opacity:0;visibility:hidden}
 /* centered section buttons at the top of the page */
@@ -660,7 +659,7 @@ footer a:hover{color:var(--cheese)}
 </header>
 
 <main id="top">
-<nav class="topnav" id="topnav"><p class="tg"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span data-t="tagline"></span></p><a href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span data-t="navMenu"></span></a><a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-t="navHow"></span></a><a href="#branches"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="navBr"></span></a></nav>
+<nav class="topnav" id="topnav"><p class="tg"><span data-t="tagline"></span></p><a href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span data-t="navMenu"></span></a><a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-t="navHow"></span></a><a href="#branches"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="navBr"></span></a></nav>
 <section class="intro" id="intro" aria-labelledby="heroT">
   <div class="wall" aria-hidden="true"><div class="lamp"><i></i><b></b></div><div class="lamp"><i></i><b></b></div><div class="lamp"><i></i><b></b></div></div>
   <div class="heat" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
