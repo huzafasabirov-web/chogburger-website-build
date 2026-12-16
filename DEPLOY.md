@@ -52,8 +52,9 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   two buttons (all left-aligned at every width; full-width buttons on phones), and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash, and a full-width strip of the menu
   category names that runs slowly. It is decoration only: it does not pause, has no links and cannot be selected
   (it stands still for "reduce motion").
-- Menu: sections stacked down the page; each section is one row that scrolls sideways (arrow buttons on desktop,
-  swipe on phones). No dish pictures.
+- Menu: one row per category, like a menu board: on desktop the category name, dish count, starting price and arrows
+  sit in a column on the left and the dishes scroll sideways on the right (swipe on phones). No dish pictures. The
+  yellow highlight in the category bar slides to the section in view; on wide cards the + opens into "Qo‘shish" on hover.
 - Trademark: "Patentlangan brend" in the facts row, and in the footer "CHO‘G‘ savdo belgisi ... Guvohnoma № MGU 55979"
   (from `"trademark"` in `restaurant.json`; leave it empty to hide both). The certificate is a trademark registration
   (class 43), so the site says "patented brand", not "franchise".
