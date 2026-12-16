@@ -46,10 +46,10 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 ## Redesign (2026-12-16, not live yet)
 `website/template.html`, plus `slogan` and `pitch` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
 - Logo: the owner's outline burger (white lines, yellow cheese, no background) next to the red "Cho‘g‘ Burger" wordmark
-  with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Slogan: Unbounded, plain (no glow).
-  Everything else, including the owner's line, is Rubik. All three cover Latin and Cyrillic.
+  with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Everything else is one
+  family, Rubik (both cover Latin and Cyrillic).
 - Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", the owner's line "4 yildan beri Andijonni to‘ydirib
-  kelyapmiz…" (`pitch`, one list of sentences per language; the first sentence on its own line, the rest on a second line in the same white type), open/closed status,
+  kelyapmiz…" (`pitch`, one list of sentences per language; the first sentence on its own line, the rest on the next, both in the same type), open/closed status,
   two buttons (all left-aligned at every width; full-width buttons on phones), and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash, and a full-width strip of the menu
   category names that runs slowly. It is decoration only: it does not pause, has no links and cannot be selected
   (it stands still for "reduce motion").
@@ -76,7 +76,7 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   cart it becomes "Savatdan olib tashlash" and removes it.
 - After a Telegram login the page waits for the account data before showing the stamps (no brief "0 stamps").
 - Below the top section (the shop at night): the menu, the ordering steps and the branches are dark now, so the page
-  reads as one place: outside wall, counter, street. Section titles are set in Unbounded (the slogan's face) with no
+  reads as one place: outside wall, counter, street. Section titles are set in Rubik 800 (the slogan's weight) with no
   small red label above and no yellow bar under. Menu: dark dish cards whose edges catch a warm light that follows the
   mouse along a row; prices in yellow; the category bar is clear at the top of the menu and turns into a frosted strip
   once it sticks under the header. Ordering steps: three coals joined by a fuse that burns from 1 to 3 once when the
@@ -97,6 +97,13 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Section buttons: a centered row under the header at the top of the page (Menyu, Qanday buyurtma berish, Filiallar,
   each with a small yellow icon; the loyalty link was taken out of the row and the header links). It scrolls away with the page; on desktop the
   header's own links fade in once the row is out of view, so the links never show twice.
-- Hero lines (the slogan "Xaqiqiy cho‘g‘ taftini xis qil" and the 4-year pitch) are set in Vollkorn 600, a sturdy
-  warm serif with Cyrillic, so the ru version matches; lining figures. Loaded from Google Fonts with the others.
+- Type (franchise polish): one family across the page. The slogan is Rubik 800 in two lines under the logo; the owner's
+  line is Rubik 500, both sentences alike and wrapped evenly; section titles Rubik 800; branch names and step numbers
+  Rubik 700; the menu strip is upright Rubik 800 in alternating light and warm grey (no hollow outline letters); the
+  footer slogan is upright. Only Lilita One (logo) and Rubik 400–800 are loaded from Google Fonts.
+- Quieter details: at the top of the page the header and the centered section buttons form one dark block (the header's
+  hairline and see-through glass come back once it sticks over the page); the section buttons have no ring; the gold
+  card has no halo, only its shadow; the ordering-step coals cast a short shadow instead of a halo; the "open now"
+  dots pulse a thin ring; secondary text is a warm grey that matches the cream tones; selected text is yellow and
+  keyboard focus is yellow on dark surfaces.
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.

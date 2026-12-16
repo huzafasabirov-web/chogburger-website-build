@@ -14,18 +14,18 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315171B'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 28a22 18 0 0 1 44 0z'/%3E%3Crect x='10' y='43' width='44' height='6' rx='3'/%3E%3Crect x='10' y='52' width='44' height='6' rx='3'/%3E%3C/g%3E%3Cpath d='M9 31h46v4l-5.75 5-5.75-5-5.75 5-5.75-5-5.75 5-5.75-5-5.75 5L9 35z' fill='%23F2C94C' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Unbounded:wght@500&family=Vollkorn:wght@600&family=Rubik:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;600;700;800&display=swap">
 <script type="application/ld+json">__LDJSON__</script>
 <style>
 /* Brand: the Cho‘g‘ Burger logo. Red wordmark with a white outline (Lilita One), white outline burger with yellow cheese.
    Everything else is set in Rubik (Latin and Cyrillic). Colours: charcoal, off-white, brand red, cheese yellow. */
 :root{
-  --dark:#15171B; --dark-2:#1E2126; --dark-3:#2A2E35; --on-dark:#F5F3EF; --on-dark-2:#B7BAC0; --rule-d:rgba(245,243,239,.12); --rule-d2:rgba(245,243,239,.24);
+  --dark:#15171B; --dark-2:#1E2126; --dark-3:#2A2E35; --on-dark:#F5F3EF; --on-dark-2:#C2B9AD; --rule-d:rgba(245,243,239,.12); --rule-d2:rgba(245,243,239,.24);
   --bg:#F5F3EF; --bg-2:#ECE8E1; --card:#FFFFFF; --line:#E2DED6; --line-2:#CFCAC0;
   --ink:#191B1F; --ink-2:#585C63; --ink-3:#6A6E75;
   --night:#16171B; --night-2:#1D1F24; --night-3:#26282E; --bone:#F4EADB; --smoke:#A8A29A; --hair:rgba(255,236,210,.09); --hair-2:rgba(255,236,210,.17);
   --red:#D42A25; --red-d:#B5211D; --logo-red:#E5372E; --cheese:#F2C94C; --cheese-d:#8A6A0E; --ok:#2E8B4E;
-  --font:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --logo:"Lilita One","Rubik",system-ui,sans-serif; --head:"Unbounded","Rubik",system-ui,sans-serif; --hero:"Vollkorn",Georgia,"Times New Roman",serif;
+  --font:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --logo:"Lilita One","Rubik",system-ui,sans-serif;
   --r-lg:22px; --r-md:16px; --top:70px;
   --shadow:0 1px 2px rgba(25,27,31,.06),0 12px 28px -16px rgba(25,27,31,.28);
   --ease:cubic-bezier(.2,.8,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
@@ -40,6 +40,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 img,svg{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:10px}
+::selection{background:var(--cheese);color:#191B1F}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 @media (max-width:640px){.wrap{padding:0 20px}}
 @media (max-width:400px){.wrap{padding:0 16px}}
@@ -54,16 +55,16 @@ img,svg{display:block;max-width:100%}
 .wm b+b{margin-left:.16em}
 .wm i{font-style:normal;margin:0 -.04em}
 
-/* ---------- labels ---------- */
-.kicker{display:block;font-weight:600;font-size:14px;color:var(--red);margin:0}
-.h2{font:500 clamp(1.9rem,4.2vw,3rem)/1.06 var(--head);letter-spacing:-.035em;margin:0;text-wrap:balance}
+/* ---------- headings ---------- */
+.h2{font:800 clamp(2rem,4.2vw,3.1rem)/1.04 var(--font);letter-spacing:-.03em;margin:0;text-wrap:balance}
 
 .lead{color:var(--smoke);max-width:36em;margin:14px 0 0;font-size:16.5px}
 .s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .s-head>div{min-width:0}
 
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:30;height:var(--top);background:rgba(21,23,27,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--on-dark);border-bottom:1px solid var(--rule-d)}
+.top{position:sticky;top:0;z-index:30;height:var(--top);background:rgba(21,23,27,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--on-dark);border-bottom:1px solid var(--rule-d);transition:background .3s,border-color .3s}
+.top:not(.navon){background:var(--dark);border-bottom-color:transparent}
 .top .wrap{display:flex;align-items:center;gap:12px;height:100%}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;min-width:0}
 .brand .burger{width:38px;height:38px}
@@ -84,13 +85,13 @@ img,svg{display:block;max-width:100%}
 @media (min-width:1360px){.topnav .tg{display:none}}
 .top:not(.navon) .nav{opacity:0;visibility:hidden}
 /* centered section buttons at the top of the page */
-.topnav{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 20px;background:#1B1D22;border-bottom:1px solid var(--rule-d);color:var(--on-dark)}
-.topnav a{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--on-dark);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);white-space:nowrap;transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
+.topnav{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:4px 20px 16px;background:var(--dark);border-bottom:1px solid var(--rule-d);color:var(--on-dark)}
+.topnav a{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--on-dark);background:rgba(255,255,255,.06);white-space:nowrap;transition:background .2s,transform .2s var(--ease)}
 .topnav a .ic{width:17px;height:17px;flex:0 0 auto;color:var(--cheese);transition:transform .35s var(--ease-out)}
-@media (hover:hover){.topnav a:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(242,201,76,.55);transform:translateY(-1px)}.topnav a:hover .ic{transform:scale(1.15) rotate(-8deg)}}
+@media (hover:hover){.topnav a:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}.topnav a:hover .ic{transform:scale(1.15) rotate(-8deg)}}
 .topnav a:active{transform:scale(.96)}
 .topnav a[hidden]{display:none}
-@media (max-width:560px){.topnav{gap:6px;padding:12px 12px}.topnav a{padding:0 12px;gap:7px;font-size:14px}.topnav a .ic{width:15px;height:15px}}
+@media (max-width:560px){.topnav{gap:6px;padding:4px 12px 14px}.topnav a{padding:0 12px;gap:7px;font-size:14px}.topnav a .ic{width:15px;height:15px}}
 @media (max-width:380px){.topnav a{padding:0 10px;font-size:13.5px}}
 /* uz: the long "how to order" label takes its own row under the two short buttons on phones */
 @media (max-width:560px){html[lang=uz] .topnav a[href="#how"]{order:3}}
@@ -155,18 +156,18 @@ img,svg{display:block;max-width:100%}
 .lockup{display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,2.4vw,26px);margin:0}
 .lockup .burger{width:clamp(84px,13vw,132px);height:auto}
 .lockup .wm{font-size:clamp(2.9rem,8vw,5.2rem);text-align:left;-webkit-text-stroke:6px #fff;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
-/* hero lines: one sturdy, warm serif (Vollkorn) for the slogan and the pitch, no glow */
-.slogan{font:600 clamp(1.55rem,2.9vw,2.2rem)/1.15 var(--hero);letter-spacing:-.01em;margin:22px 0 0;max-width:22em;text-wrap:balance;color:#F4EADB}
+/* hero lines: the brand family (Rubik). The slogan is a heavy headline under the logo; the pitch is a calm lead, both of its lines set alike */
+.slogan{font:800 clamp(2.1rem,3.7vw,3.05rem)/1.04 var(--font);letter-spacing:-.03em;margin:30px 0 0;max-width:12em;text-wrap:balance;color:#F4EADB}
 .slogan[hidden]{display:none}
-.pitch{margin:22px 0 0;max-width:34em;font-size:clamp(1rem,1.35vw,1.08rem);line-height:1.62;color:var(--on-dark-2);text-wrap:pretty}
-.pitch b{display:block;max-width:24em;margin:0;font-family:var(--hero);font-size:clamp(1.25rem,1.9vw,1.5rem);font-variant-numeric:lining-nums;line-height:1.3;font-weight:600;letter-spacing:0;color:#fff;text-wrap:balance}
-.pitch b+b{margin-top:10px}
+.pitch{margin:18px 0 0;max-width:36em;font-size:clamp(1rem,1.35vw,1.08rem);line-height:1.62;color:var(--on-dark-2);text-wrap:pretty}
+.pitch b{display:block;max-width:30em;margin:0;font-size:clamp(1.06rem,1.35vw,1.19rem);line-height:1.5;font-weight:500;color:#F4EADB;text-wrap:balance}
+.pitch b+b{margin-top:6px}
 .pitch[hidden]{display:none}
 .status{display:inline-flex;align-items:center;gap:10px;margin:24px 0 0;padding:8px 15px 8px 13px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:500;font-size:14.5px;color:var(--on-dark-2)}
-.coal{width:11px;height:11px;border-radius:50%;background:#7D8088;flex:0 0 auto}
+.coal{width:10px;height:10px;border-radius:50%;background:#80786F;flex:0 0 auto}
 .status.open{color:var(--on-dark)}
-.status.open .coal{background:radial-gradient(circle at 40% 35%,#FFE2A0,#FF8A3D 45%,#E5372E);box-shadow:0 0 0 4px rgba(255,107,61,.16),0 0 12px 3px rgba(255,107,61,.55);animation:glow 3.4s ease-in-out infinite}
-@keyframes glow{0%,100%{box-shadow:0 0 0 4px rgba(255,107,61,.16),0 0 12px 3px rgba(255,107,61,.55)}50%{box-shadow:0 0 0 6px rgba(255,107,61,.08),0 0 20px 6px rgba(255,138,61,.75)}}
+.status.open .coal{background:radial-gradient(circle at 40% 35%,#FFE2A0,#FF8A3D 45%,#E5372E);box-shadow:0 0 0 3px rgba(255,107,61,.2);animation:glow 3.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,107,61,.05)}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;min-height:52px;padding:0 26px;font-weight:600;font-size:16px;text-decoration:none;border:0;transition:transform .2s var(--ease),background .2s,box-shadow .2s;text-align:center}
 .btn:hover{transform:translateY(-1px)}
@@ -208,8 +209,8 @@ img,svg{display:block;max-width:100%}
 .marq{border-top:1px solid var(--rule-d);overflow:hidden;contain:paint;pointer-events:none;user-select:none;-webkit-user-select:none;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .marq .track{display:flex;width:max-content;animation:marq var(--dur,40s) linear infinite}
-.marq span{display:flex;align-items:center;padding:20px 0;font:italic 700 clamp(1.25rem,2.6vw,1.9rem)/1 var(--font);letter-spacing:-.01em;white-space:nowrap;color:var(--on-dark)}
-.marq span:nth-child(even){color:transparent;-webkit-text-stroke:1px rgba(245,243,239,.5)}
+.marq span{display:flex;align-items:center;padding:20px 0;font:800 clamp(1.2rem,2.4vw,1.75rem)/1 var(--font);letter-spacing:-.02em;white-space:nowrap;color:var(--on-dark)}
+.marq span:nth-child(even){color:var(--on-dark-2)}
 .marq span::after{content:"";width:8px;height:8px;background:var(--cheese);transform:rotate(45deg);margin:0 32px;flex:0 0 auto}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media (max-width:700px){.marq span{padding:16px 0}.marq span::after{margin:0 22px}}
@@ -221,7 +222,8 @@ img,svg{display:block;max-width:100%}
 /* ---------- menu ---------- */
 #menu{position:relative;isolation:isolate;padding:80px 0 40px;color:var(--bone);
   background:linear-gradient(rgba(122,38,24,.42),rgba(122,38,24,.12) 90px,transparent 220px),radial-gradient(1000px 460px at 12% 0,rgba(255,190,120,.075),transparent 70%),radial-gradient(800px 400px at 100% 100%,rgba(214,42,37,.06),transparent 70%),var(--night)}
-#menu :focus-visible,.how :focus-visible,.branches :focus-visible{outline-color:var(--cheese)}
+.top :focus-visible,.topnav :focus-visible,.intro :focus-visible,#menu :focus-visible,.how :focus-visible,.branches :focus-visible,footer :focus-visible{outline-color:var(--cheese)}
+:root:not([data-theme=day]) .loy :focus-visible{outline-color:#24180A}
 .search{position:relative;flex:0 1 340px;min-width:0;width:100%}
 .search input{width:100%;height:50px;border-radius:999px;border:1px solid var(--hair-2);background:rgba(255,255,255,.035);color:var(--bone);color-scheme:dark;padding:0 46px 0 48px;font-size:16px;transition:border-color .2s,box-shadow .2s,background .2s}
 .search input::placeholder{color:var(--smoke)}
@@ -334,7 +336,7 @@ img,svg{display:block;max-width:100%}
 /* night: the loyalty card is lamplit gold with dark lettering (day keeps the dark card) */
 :root:not([data-theme=day]) .loy{--on-dark:#24180A;--on-dark-2:#45310F;--rule-d:rgba(36,24,10,.22);--rule-d2:rgba(36,24,10,.42);color:#24180A;
   background:linear-gradient(125deg,#F2D992 0%,#D8AC50 22%,#B88731 45%,#E3C477 62%,#A8782A 82%,#D3AB56 100%);
-  box-shadow:0 30px 60px -26px rgba(0,0,0,.85),0 0 60px -20px rgba(216,172,80,.35),inset 0 1px 0 rgba(255,246,214,.65),inset 0 0 0 1px rgba(110,74,18,.45)}
+  box-shadow:0 30px 60px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,246,214,.65),inset 0 0 0 1px rgba(110,74,18,.45)}
 :root:not([data-theme=day]) .loy::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 60%)}
 :root:not([data-theme=day]) .loy::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,250,230,.4),transparent 55%)}
@@ -384,11 +386,11 @@ img,svg{display:block;max-width:100%}
 .steps{list-style:none;margin:60px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding-right:16px}
 .steps li::before{content:counter(s);position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin-bottom:28px;
-  font:500 18px/1 var(--head);color:var(--smoke);background:var(--night-3);box-shadow:inset 0 0 0 1px var(--hair-2);
+  font:700 18px/1 var(--font);color:var(--smoke);background:var(--night-3);box-shadow:inset 0 0 0 1px var(--hair-2);
   transition:background .6s,color .6s,box-shadow .6s,transform .35s var(--ease)}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:60px;top:23px;width:calc(100% + 28px - 72px);height:2px;border-radius:2px;
   background:linear-gradient(90deg,var(--cheese),#FF8A3D 55%,var(--red)) no-repeat 0 0/0 100%,var(--hair-2);transition:background-size .8s var(--ease-out)}
-.steps.lit li::before{background:radial-gradient(circle at 35% 30%,#FFC07A,#F0602E 55%,#C4271F);color:#fff;box-shadow:0 0 0 1px rgba(255,190,120,.5),0 0 30px rgba(255,118,48,.5)}
+.steps.lit li::before{background:radial-gradient(circle at 35% 30%,#FFC07A,#F0602E 55%,#C4271F);color:#fff;box-shadow:0 0 0 1px rgba(255,190,120,.45),0 10px 22px -10px rgba(240,96,46,.8)}
 .steps.lit li::after{background-size:100% 100%,auto}
 .steps li:nth-child(1)::before{transition-delay:.15s}
 .steps li:nth-child(1)::after{transition-delay:.55s}
@@ -421,11 +423,11 @@ img,svg{display:block;max-width:100%}
 .b{background:rgba(21,23,27,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:var(--r-lg);padding:28px;box-shadow:inset 0 0 0 1px var(--hair-2);display:flex;flex-direction:column;gap:18px;min-width:0;transition:transform .35s var(--ease-out),box-shadow .35s}
 @media (hover:hover){.b:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(255,236,210,.3),0 30px 60px -30px rgba(0,0,0,.95)}}
 .b-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.b h3{font:500 1.55rem/1.1 var(--head);letter-spacing:-.03em;margin:0}
+.b h3{font:700 1.55rem/1.1 var(--font);letter-spacing:-.02em;margin:0}
 .chip{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--smoke);white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%;background:#6E6A64}
-.chip.on{background:rgba(76,208,122,.12);color:#9BE5B2}.chip.on i{background:#4CD07A;box-shadow:0 0 0 3px rgba(76,208,122,.16),0 0 12px #4CD07A;animation:glowDot 2.8s ease-in-out infinite}
-@keyframes glowDot{50%{box-shadow:0 0 0 3px rgba(76,208,122,.06),0 0 4px rgba(76,208,122,.5)}}
+.chip.on{background:rgba(76,208,122,.12);color:#9BE5B2}.chip.on i{background:#4CD07A;box-shadow:0 0 0 3px rgba(76,208,122,.2);animation:glowDot 2.8s ease-in-out infinite}
+@keyframes glowDot{50%{box-shadow:0 0 0 5px rgba(76,208,122,.05)}}
 .b .tel{font-weight:600;font-size:1.4rem;line-height:1;color:var(--bone);text-decoration:none;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;transition:color .2s}
 .b .tel:hover{color:var(--cheese)}
 .b dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0;font-size:15px;padding:16px 0;border-block:1px solid var(--hair)}
@@ -454,9 +456,9 @@ img,svg{display:block;max-width:100%}
 /* daylight: light letters keep a thin dark outline (painted under the letter) so they read on the brick */
 [data-theme=day] .intro{--ol:rgba(22,8,5,.82)}
 [data-theme=day] .slogan{-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}
-[data-theme=day] .pitch b{-webkit-text-stroke:2.6px var(--ol);paint-order:stroke fill}
+[data-theme=day] .pitch b{-webkit-text-stroke:2.4px var(--ol);paint-order:stroke fill}
 [data-theme=day] .status,[data-theme=day] .facts li,[data-theme=day] .loy-how summary,[data-theme=day] .loy-rule,[data-theme=day] .intro .btn.ghost{-webkit-text-stroke:2px var(--ol);paint-order:stroke fill}
-[data-theme=day] .marq span:nth-child(odd){-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}
+[data-theme=day] .marq span{-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}
 [data-theme=day] .loy-rule li::before{-webkit-text-stroke:0}
 
 [data-theme=day] #menu{background:linear-gradient(rgba(122,38,24,.1),transparent 180px),radial-gradient(1000px 460px at 12% 0,rgba(255,190,120,.14),transparent 70%),var(--night)}
@@ -498,7 +500,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(
 .f-logo{display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .f-logo .burger{width:56px;height:56px}
 .f-logo .wm{font-size:28px;-webkit-text-stroke:5px #fff}
-.f-slogan{font-style:italic;font-weight:500;color:var(--on-dark);margin:0 0 6px!important}
+.f-slogan{font-weight:600;color:var(--on-dark);margin:0 0 6px!important}
 footer h4{font-weight:600;font-size:14px;color:var(--cheese);margin:8px 0 12px}
 footer p{margin:5px 0}
 footer a{color:var(--on-dark);text-decoration:none;transition:color .2s}
