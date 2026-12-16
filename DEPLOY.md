@@ -75,4 +75,12 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Quantity in the dish window goes down to 0: for a new dish the add button is then off; for a dish being edited from the
   cart it becomes "Savatdan olib tashlash" and removes it.
 - After a Telegram login the page waits for the account data before showing the stamps (no brief "0 stamps").
+- Below the top section (the shop at night): the menu, the ordering steps and the branches are dark now, so the page
+  reads as one place: outside wall, counter, street. Section titles are set in Unbounded (the slogan's face) with no
+  small red label above and no yellow bar under. Menu: dark dish cards whose edges catch a warm light that follows the
+  mouse along a row; prices in yellow; the category bar is clear at the top of the menu and turns into a frosted strip
+  once it sticks under the header. Ordering steps: three coals joined by a fuse that burns from 1 to 3 once when the
+  steps come into view (vertical on phones). Branches: the brick wall and lamps again, one lamp over each branch,
+  switching on when the section comes into view; "open now" is a small green light; the route button is yellow.
+  With reduced motion the fuse and lamps are simply on.
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.
