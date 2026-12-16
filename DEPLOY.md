@@ -58,6 +58,8 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Trademark: "Patentlangan brend" in the facts row, and in the footer "CHO‘G‘ savdo belgisi ... Guvohnoma № MGU 55979"
   (from `"trademark"` in `restaurant.json`; leave it empty to hide both). The certificate is a trademark registration
   (class 43), so the site says "patented brand", not "franchise".
+- Wall: the top section is a dark brick wall like the shopfront banner, with three metal wall lamps (two on phones)
+  washing it with warm light; they switch on in turn once the page loads. Drawn in code (vector bricks), no photos.
 - Fire: slow drifting heat glow along the bottom of the top section and fine embers drawn on a canvas that rise, flicker
   and fade; the mouse pushes embers aside and carries a faint warm light. The animation pauses when the top of the page
   is off screen or the tab is hidden. All motion stops for visitors who turn on "reduce motion".
