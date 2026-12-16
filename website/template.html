@@ -233,8 +233,8 @@ img,svg{display:block;max-width:100%}
 @media (hover:hover){.loy:hover{transform:translateY(-3px)}.loy:hover::after{opacity:1}}
 .loy-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .loy-h span{font-weight:600;font-size:14px;color:var(--on-dark-2)}
-.loy-h b{display:flex;align-items:center;gap:8px;font:400 18px/1 var(--logo);color:var(--logo-red);text-shadow:1.5px 0 #fff,-1.5px 0 #fff,0 1.5px #fff,0 -1.5px #fff}
-.loy-h b i{display:none}
+/* small wordmark: a real stroke painted under the letters (offset shadows look jagged at this size) */
+.loy-h .wm{flex-direction:row;font-size:19px;font-weight:400;color:var(--logo-red);line-height:1.1;text-shadow:none;-webkit-text-stroke:3.5px #fff;paint-order:stroke fill;padding:2px}
 .loy-big{margin:22px 0 2px;font:800 clamp(2.6rem,7.5vw,3.6rem)/1 var(--font);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--cheese)}
 .loy-big small{font-size:.36em;font-weight:600;margin-left:6px;letter-spacing:0}
 .loy-sub{font-size:14.5px;color:var(--on-dark-2);margin:8px 0 20px}
@@ -808,7 +808,7 @@ function renderLoy(){
   else if(st.ready)foot="<p><b>"+t("loyReady")+"</b> "+fill(st.rm?t("loyReadyDm"):t("loyReadyD"),{d:st.d,m:sum(st.rm)})+"</p>";
   else foot="<p>"+fill(t("loyLeft"),{x:st.need-on})+'</p><button type="button" class="btn ink" data-act="acct">'+t("loyMine")+"</button>";
   var el=$("loy");el.className="loy"+(ME&&st.ready?" ready":"");
-  el.innerHTML='<div class="loy-h"><span>'+t("loyT")+"</span><b><i></i>"+esc(SHOP.name)+"</b></div>"+
+  el.innerHTML='<div class="loy-h"><span>'+t("loyT")+'</span><span class="wm" aria-hidden="true">'+wordmark()+"</span></div>"+
     '<div class="loy-big">−'+money(LOYCFG.discount||0)+"<small>"+t("sum")+"</small></div>"+
     '<p class="loy-sub">'+fill(t("loyStamps"),{n:st.need})+(ME?" · "+on+"/"+st.need:"")+"</p>"+
     '<div class="stamps" role="img" aria-label="'+(ME?on:0)+" / "+st.need+'">'+s+"</div>"+
