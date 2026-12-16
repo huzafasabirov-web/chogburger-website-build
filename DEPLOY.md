@@ -50,6 +50,11 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", open/closed status, two buttons, hours/branches/cash.
 - Menu: sections stacked down the page; each section is one row that scrolls sideways (arrow buttons on desktop,
   swipe on phones). No dish pictures.
+- Trademark: "Patentlangan brend" in the facts row, and in the footer "CHO‘G‘ savdo belgisi ... Guvohnoma № MGU 55979"
+  (from `"trademark"` in `restaurant.json`; leave it empty to hide both). The certificate is a trademark registration
+  (class 43), so the site says "patented brand", not "franchise".
+- Ember: the top of the page has a slowly pulsing fire glow and a few rising sparks; the "open now" coal flickers.
+  All motion stops for visitors who turn on "reduce motion".
 - Loyalty card has its own section ("Sodiqlik" in the menu bar).
 - After a Telegram login the page waits for the account data before showing the stamps (no brief "0 stamps").
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.

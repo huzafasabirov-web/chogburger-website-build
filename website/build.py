@@ -43,7 +43,7 @@ cats = [{"key": c.get("key", ""), "names": c["names"], "emoji": c.get("emoji", "
 
 # Ingredient choices and the loyalty discount need bot v9 on the server. Until it runs, keep "bot_v9": false.
 v9 = bool(r.get("bot_v9", True))
-shop = {"name": r["name"], "slogan": r.get("slogan", ""), "bot": r["bot_username"].lstrip("@"), "instagram": r.get("instagram", ""),
+shop = {"name": r["name"], "slogan": r.get("slogan", ""), "trademark": r.get("trademark", ""), "bot": r["bot_username"].lstrip("@"), "instagram": r.get("instagram", ""),
         "tz": r.get("timezone", "Asia/Tashkent"), "langs": r.get("languages", ["uz", "ru", "en"]),
         "loyalty": r.get("loyalty") if v9 else None, "mods": v9 and bool(r.get("remove_ingredients", True)),
         "branches": [{"key": b["key"], "name": b["name"], "phone": b["phone"], "hours": b.get("hours", "10:00-22:00"),
