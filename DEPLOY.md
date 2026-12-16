@@ -58,6 +58,8 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   yellow chip in the category bar marks the section in view (a clicked chip lights at once and stays lit; hovering never
   changes it). When the chips don't fit (phones, narrow windows) they scroll sideways by swipe, mouse drag or the round
   arrows at the bar's edges, with a fade at the hidden side. On wide cards the + opens into "Qo‘shish" on hover.
+- Wordmark outline: every "Cho‘g‘ Burger" wordmark (header, top section, footer, loyalty card) has a real white
+  stroke instead of stacked offset shadows, so the edges stay smooth at any size and screen.
 - Trademark: "Patentlangan brend" in the facts row, and in the footer "CHO‘G‘ savdo belgisi ... Guvohnoma № MGU 55979"
   (from `"trademark"` in `restaurant.json`; leave it empty to hide both). The certificate is a trademark registration
   (class 43), so the site says "patented brand", not "franchise".

@@ -47,7 +47,7 @@ img,svg{display:block;max-width:100%}
 /* ---------- logo ---------- */
 .burger{flex:0 0 auto;overflow:visible}
 .wm{display:flex;flex-direction:column;font:400 1em/.88 var(--logo);color:var(--logo-red);letter-spacing:.01em;white-space:nowrap;
-  text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff,1.5px 1.5px #fff,-1.5px 1.5px #fff,1.5px -1.5px #fff,-1.5px -1.5px #fff}
+  -webkit-text-stroke:4px #fff;paint-order:stroke fill}
 .wm b{font-weight:400;display:block}
 .wm b+b{margin-left:.16em}
 .wm i{font-style:normal;margin:0 -.04em}
@@ -86,7 +86,7 @@ img,svg{display:block;max-width:100%}
 .cartbtn .n{background:var(--cheese);color:var(--ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12.5px;font-weight:700;padding:0 6px;font-variant-numeric:tabular-nums}
 .cartbtn.bump{animation:bump .45s var(--ease)}
 @keyframes bump{40%{transform:scale(1.1)}}
-@media (max-width:640px){.acct .lbl,.cartbtn .lbl{display:none}.pill{padding:0 12px;height:40px}.brand .wm{font-size:16px}.brand .burger{width:32px;height:32px}}
+@media (max-width:640px){.acct .lbl,.cartbtn .lbl{display:none}.pill{padding:0 12px;height:40px}.brand .wm{font-size:16px;-webkit-text-stroke:3.4px #fff}.brand .burger{width:32px;height:32px}}
 @media (max-width:400px){.langs button{min-width:30px;padding:0 6px}.top .wrap{gap:7px}.brand .wm{font-size:14.5px}}
 
 /* ---------- intro ---------- */
@@ -125,7 +125,7 @@ img,svg{display:block;max-width:100%}
 .intro.hot .warm{opacity:1}
 .lockup{display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,2.4vw,26px);margin:0}
 .lockup .burger{width:clamp(84px,13vw,132px);height:auto}
-.lockup .wm{font-size:clamp(2.9rem,8vw,5.2rem);text-align:left;text-shadow:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2.2px 2.2px #fff,-2.2px 2.2px #fff,2.2px -2.2px #fff,-2.2px -2.2px #fff,0 10px 30px rgba(0,0,0,.45)}
+.lockup .wm{font-size:clamp(2.9rem,8vw,5.2rem);text-align:left;-webkit-text-stroke:6px #fff;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
 /* slogan: one face, no glow; quiet weight and tight tracking */
 .slogan{font:500 clamp(1.35rem,2.5vw,1.85rem)/1.2 var(--head);letter-spacing:-.02em;margin:22px 0 0;max-width:22em;text-wrap:balance;color:#F4EADB}
 .slogan[hidden]{display:none}
@@ -297,7 +297,7 @@ img,svg{display:block;max-width:100%}
 .loy-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .loy-h span{font-weight:600;font-size:14px;color:var(--on-dark-2)}
 /* small wordmark: a real stroke painted under the letters (offset shadows look jagged at this size) */
-.loy-h .wm{flex-direction:row;font-size:19px;font-weight:400;color:var(--logo-red);line-height:1.1;text-shadow:none;-webkit-text-stroke:3.5px #fff;paint-order:stroke fill;padding:2px}
+.loy-h .wm{flex-direction:row;font-size:19px;font-weight:400;color:var(--logo-red);line-height:1.1;-webkit-text-stroke:3.5px #fff;padding:2px}
 .loy-big{margin:22px 0 2px;font:800 clamp(2.6rem,7.5vw,3.6rem)/1 var(--font);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--cheese)}
 .loy-big small{font-size:.36em;font-weight:600;margin-left:6px;letter-spacing:0}
 .loy-sub{font-size:14.5px;color:var(--on-dark-2);margin:8px 0 20px}
@@ -365,7 +365,7 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(
 @media (max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 .f-logo{display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .f-logo .burger{width:56px;height:56px}
-.f-logo .wm{font-size:28px}
+.f-logo .wm{font-size:28px;-webkit-text-stroke:5px #fff}
 .f-slogan{font-style:italic;font-weight:500;color:var(--on-dark);margin:0 0 6px!important}
 footer h4{font-weight:600;font-size:14px;color:var(--cheese);margin:8px 0 12px}
 footer p{margin:5px 0}
