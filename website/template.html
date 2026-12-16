@@ -101,8 +101,8 @@ img,svg{display:block;max-width:100%}
 .heat i:nth-child(4){left:34%;width:34%;height:36%;bottom:-16%;background:radial-gradient(closest-side,rgba(255,176,90,.3),transparent);--t:13s;animation-delay:-4s}
 @keyframes drift{0%{transform:translate3d(-5%,5%,0) scale(1);opacity:.62}45%{opacity:.95}100%{transform:translate3d(6%,-2%,0) scale(1.14);opacity:.74}}
 .embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
-.warm{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;
-  background:radial-gradient(closest-side,rgba(255,138,61,.13),rgba(255,138,61,.04) 55%,transparent);transition:opacity .6s}
+.warm{position:absolute;left:0;top:0;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;
+  background:radial-gradient(closest-side,rgba(255,138,61,.045),rgba(255,138,61,.015) 50%,transparent);transition:opacity 1.2s}
 .intro.hot .warm{opacity:1}
 .lockup{display:flex;align-items:center;justify-content:flex-start;gap:clamp(14px,2.4vw,26px);margin:0}
 .lockup .burger{width:clamp(84px,13vw,132px);height:auto}
@@ -1062,14 +1062,14 @@ function embers(){
     for(var i=0;i<P.length;i++){
       var p=P[i];p.life+=dt;if(p.life>p.max||p.y<-24){P[i]=spawn(false);continue}
       var dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;
-      if(d2<16900){var d=Math.sqrt(d2)||1,f=(1-d/130)*160*dt;p.vx+=dx/d*f;p.vy+=dy/d*f*.5}
+      if(d2<8100){var d=Math.sqrt(d2)||1,f=(1-d/90)*55*dt;p.vx+=dx/d*f;p.vy+=dy/d*f*.5}
       p.vx*=1-dt*1.1;p.vy+=(-(16+p.s*6)-p.vy)*dt*.6;
       p.x+=(p.vx+Math.sin(tt*p.fq+p.ph)*p.sw)*dt;p.y+=p.vy*dt;
       var k=p.life/p.max,a=k<.12?k/.12:1-(k-.12)/.88;a*=.62+.38*Math.sin(tt*p.fl+p.ph);a*=Math.min(1,(p.y/H)*1.5+.15);
       if(a<=0)continue;var z=p.s*7;ctx.globalAlpha=a;ctx.drawImage(sp,p.x-z/2,p.y-z/2,z,z);
     }
     ctx.globalAlpha=1;
-    if(fine&&hot){wx+=(mx-wx)*.08;wy+=(my-wy)*.08;warm.style.transform="translate("+wx+"px,"+wy+"px)"}
+    if(fine&&hot){wx+=(mx-wx)*.03;wy+=(my-wy)*.03;warm.style.transform="translate("+wx+"px,"+wy+"px)"}
     if(vis&&!document.hidden)raf=requestAnimationFrame(frame);
   }
   function go(){if(!raf&&vis&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}}
