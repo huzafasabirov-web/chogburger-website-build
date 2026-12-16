@@ -49,7 +49,7 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Slogan: Unbounded, plain (no glow).
   Everything else, including the owner's line, is Rubik. All three cover Latin and Cyrillic.
 - Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", the owner's line "4 yildan beri Andijonni to‘ydirib
-  kelyapmiz…" (`pitch`, one list of sentences per language; the last sentence gets a yellow underline), open/closed status,
+  kelyapmiz…" (`pitch`, one list of sentences per language; the first sentence on its own line, the rest on a second line in the same white type), open/closed status,
   two buttons (all left-aligned at every width; full-width buttons on phones), and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash, and a full-width strip of the menu
   category names that runs slowly. It is decoration only: it does not pause, has no links and cannot be selected
   (it stands still for "reduce motion").

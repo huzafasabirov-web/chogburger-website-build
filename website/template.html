@@ -130,11 +130,8 @@ img,svg{display:block;max-width:100%}
 .slogan{font:500 clamp(1.35rem,2.5vw,1.85rem)/1.2 var(--head);letter-spacing:-.02em;margin:22px 0 0;max-width:22em;text-wrap:balance;color:#F4EADB}
 .slogan[hidden]{display:none}
 .pitch{margin:22px 0 0;max-width:34em;font-size:clamp(1rem,1.35vw,1.08rem);line-height:1.62;color:var(--on-dark-2);text-wrap:pretty}
-.pitch b{display:block;max-width:24em;margin:0 0 8px;font-size:clamp(1.2rem,1.8vw,1.42rem);line-height:1.3;font-weight:600;letter-spacing:-.012em;color:#fff;text-wrap:balance}
-.pitch u{text-decoration:none;color:var(--on-dark);background:linear-gradient(var(--cheese),var(--cheese)) no-repeat 0 100%/0 2px;padding-bottom:2px}
-.js .pitch u{animation:ink 1.1s 1.1s var(--ease-out) forwards}
-.pitch u.done{background-size:100% 2px}
-@keyframes ink{to{background-size:100% 2px}}
+.pitch b{display:block;max-width:24em;margin:0;font-size:clamp(1.2rem,1.8vw,1.42rem);line-height:1.3;font-weight:600;letter-spacing:-.012em;color:#fff;text-wrap:balance}
+.pitch b+b{margin-top:10px}
 .pitch[hidden]{display:none}
 .status{display:inline-flex;align-items:center;gap:10px;margin:24px 0 0;padding:8px 15px 8px 13px;border-radius:999px;background:rgba(255,255,255,.07);font-weight:500;font-size:14.5px;color:var(--on-dark-2)}
 .coal{width:11px;height:11px;border-radius:50%;background:#7D8088;flex:0 0 auto}
@@ -488,7 +485,6 @@ footer a:hover{color:var(--cheese)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rail{scroll-behavior:auto}
-  .pitch u{background-size:100% 2px}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
 }
 </style>
@@ -788,7 +784,6 @@ function wordmark(){var n=String(SHOP.name),i=n.lastIndexOf(" "),w=function(x){r
 function firstOpenTime(){var m=nowMin(),best=null;BR.forEach(function(b){if(!b.open)return;var d=(b.open[0]-m+1440)%1440;if(best===null||d<best.d)best={d:d,s:b.hours.split("-")[0]}});return best?best.s:""}
 function closeTime(){var m=nowMin(),c="";BR.forEach(function(b){if(brOpen(b))c=c||b.hours.split("-")[1]});return c}
 
-var pitchInked=false;
 function renderStatic(){
   document.documentElement.lang=L;
   document.querySelectorAll("[data-t]").forEach(function(el){var v=t(el.getAttribute("data-t"));if(typeof v==="string")el.textContent=fill(v,{bot:SHOP.bot})});
@@ -799,7 +794,7 @@ function renderStatic(){
   var h0=BR[0]||{};$("fHours").textContent=fill(t("fHours"),{t:pretty(h0.hours)});$("fBr").textContent=fill(t("fBr"),{n:BR.length});
   $("footHours").textContent=fill(t("footHours"),{o:pretty(h0.hours),d:pretty(h0.dh)});
   var tm=SHOP.trademark||"";$("fTm").hidden=!tm;$("footTm").hidden=!tm;$("footTmT").textContent=fill(t("tmLong"),{n:tm});
-  var pt=loc(SHOP.pitch||"");if(typeof pt==="string")pt=pt?[pt]:[];$("pitch").innerHTML=pt.map(function(x,i){x=esc(x);return i===0?"<b>"+x+"</b>":i===pt.length-1&&i>0?"<u class=\""+(pitchInked?"done":"")+"\">"+x+"</u>":x}).join(" ");$("pitch").hidden=!pt.length;pitchInked=true;
+  var pt=loc(SHOP.pitch||"");if(typeof pt==="string")pt=pt?[pt]:[];$("pitch").innerHTML=pt.length?"<b>"+esc(pt[0])+"</b>"+(pt.length>1?"<b>"+esc(pt.slice(1).join(" "))+"</b>":""):"";$("pitch").hidden=!pt.length;
   $("slogan").textContent=SHOP.slogan||"";$("slogan").hidden=!SHOP.slogan;$("footSlogan").textContent=SHOP.slogan||"";$("footSlogan").hidden=!SHOP.slogan;
 }
 
