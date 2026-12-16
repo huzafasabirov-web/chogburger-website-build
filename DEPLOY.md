@@ -90,6 +90,8 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   in both. On screens under 375 px the small header wordmark hides (the burger icon stays) to make room for the button.
 - Day mode lettering: the light text in the top section (slogan, owner's line, status, facts, menu strip, the
   "Qanday ishlaydi" rules and the outline button) has a thin dark outline so it reads on the red brick.
+- Tagline "Cho‘g‘da tayyorlangan mazzali fast food" (ru/en translated): beside the logo in the header on screens
+  1180 px and wider; on narrower screens a small centered line at the top, above the section buttons.
 - Night mode loyalty card: lamplit brushed gold with dark lettering (day mode keeps the dark card).
 - Section buttons: a centered row under the header at the top of the page (Menyu, Qanday buyurtma, Filiallar,
   each with a small yellow icon; the loyalty link was taken out of the row and the header links). It scrolls away with the page; on desktop the
