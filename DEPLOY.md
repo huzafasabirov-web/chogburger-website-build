@@ -88,6 +88,8 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   button turns yellow), and the menu and steps sit on off-white cream with cream cards. The choice is remembered on
   the device; until someone picks, the page follows the phone or computer's light/dark setting. The header stays dark
   in both. On screens under 375 px the small header wordmark hides (the burger icon stays) to make room for the button.
+- Day mode lettering: the light text in the top section (slogan, owner's line, status, facts, menu strip, the
+  "Qanday ishlaydi" rules and the outline button) has a thin dark outline so it reads on the red brick.
 - Section buttons: a centered row under the header at the top of the page (Menyu, Sodiqlik, Qanday buyurtma,
   Filiallar, each with a small yellow icon; a 2×2 grid on phones). It scrolls away with the page; on desktop the
   header's own links fade in once the row is out of view, so the links never show twice.

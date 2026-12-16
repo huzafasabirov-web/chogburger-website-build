@@ -430,6 +430,13 @@ img,svg{display:block;max-width:100%}
 [data-theme=day] .intro .btn.ghost:hover{background:rgba(40,12,8,.46)}
 [data-theme=day] .status{background:rgba(40,12,8,.34)}
 [data-theme=day] .lockup .wm{filter:drop-shadow(0 8px 18px rgba(40,10,5,.35))}
+/* daylight: light letters keep a thin dark outline (painted under the letter) so they read on the brick */
+[data-theme=day] .intro{--ol:rgba(22,8,5,.82)}
+[data-theme=day] .slogan{-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}
+[data-theme=day] .pitch b{-webkit-text-stroke:2.6px var(--ol);paint-order:stroke fill}
+[data-theme=day] .status,[data-theme=day] .facts li,[data-theme=day] .loy-how summary,[data-theme=day] .loy-rule,[data-theme=day] .intro .btn.ghost{-webkit-text-stroke:2px var(--ol);paint-order:stroke fill}
+[data-theme=day] .marq span:nth-child(odd){-webkit-text-stroke:3px var(--ol);paint-order:stroke fill}
+[data-theme=day] .loy-rule li::before{-webkit-text-stroke:0}
 
 [data-theme=day] #menu{background:linear-gradient(rgba(122,38,24,.1),transparent 180px),radial-gradient(1000px 460px at 12% 0,rgba(255,190,120,.14),transparent 70%),var(--night)}
 [data-theme=day] #menu :focus-visible,[data-theme=day] .how :focus-visible,[data-theme=day] .branches :focus-visible{outline-color:var(--red)}
