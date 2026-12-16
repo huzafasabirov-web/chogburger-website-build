@@ -75,6 +75,17 @@ img,svg{display:block;max-width:100%}
 .nav a:hover::after{transform:scaleX(1)}
 .nav a[hidden]{display:none}
 @media (max-width:1000px){.nav{display:none}}
+/* the header's own links appear once the centered row at the top of the page has scrolled away */
+.top .nav{transition:opacity .3s,visibility .3s}
+.top:not(.navon) .nav{opacity:0;visibility:hidden}
+/* centered section buttons at the top of the page */
+.topnav{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 20px;background:#1B1D22;border-bottom:1px solid var(--rule-d);color:var(--on-dark)}
+.topnav a{display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--on-dark);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);white-space:nowrap;transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
+.topnav a .ic{width:17px;height:17px;flex:0 0 auto;color:var(--cheese);transition:transform .35s var(--ease-out)}
+@media (hover:hover){.topnav a:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(242,201,76,.55);transform:translateY(-1px)}.topnav a:hover .ic{transform:scale(1.15) rotate(-8deg)}}
+.topnav a:active{transform:scale(.96)}
+.topnav a[hidden]{display:none}
+@media (max-width:560px){.topnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 16px}.topnav a{justify-content:center;padding:0 10px;font-size:14.5px}}
 .langs{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px}
 .langs button{background:none;border:0;padding:0 9px;min-height:32px;font-weight:600;font-size:12.5px;letter-spacing:.03em;border-radius:999px;color:var(--on-dark-2);min-width:36px;transition:background .2s,color .2s}
 .langs button:hover{color:var(--on-dark)}
@@ -598,6 +609,7 @@ footer a:hover{color:var(--cheese)}
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></g></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="17.5" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -618,6 +630,7 @@ footer a:hover{color:var(--cheese)}
 </header>
 
 <main id="top">
+<nav class="topnav" id="topnav"><a href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span data-t="navMenu"></span></a><a href="#club"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span data-t="navClub"></span></a><a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-t="navHow"></span></a><a href="#branches"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="navBr"></span></a></nav>
 <section class="intro" id="intro" aria-labelledby="heroT">
   <div class="wall" aria-hidden="true"><div class="lamp"><i></i><b></b></div><div class="lamp"><i></i><b></b></div><div class="lamp"><i></i><b></b></div></div>
   <div class="heat" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -752,7 +765,7 @@ var TX = {
   order:"Telegram orqali buyurtma berish",orderHint:"Telegram ochiladi va savatingiz botga o‘tadi.",orCall:"Yoki qo‘ng‘iroq qiling",
   closedWarn:"Filiallar hozir yopiq. Bot buyurtmani ish vaqtida qabul qiladi ({t}).",delivWarn:"Hozir yetkazib berish ishlamaydi ({t}). Olib ketish mumkin.",
   tooBig:"Savat havolaga to‘liq sig‘madi. Botda savatni tekshiring.",modsCut:"Ba’zi tarkib o‘zgarishlari havolaga sig‘madi. Ularni botda izohga yozing.",
-  items:"ta",payCash:"To‘lov naqd pulda: yetkazib beruvchiga yoki filialda.",sum:"so‘m",clear:"Savatni tozalash",remove:"O‘chirish",rmCart:"Savatdan olib tashlash",thmDay:"Kunduzgi ko‘rinish",thmNight:"Tungi ko‘rinish",rmDone:"Savatdan olib tashlandi",close:"Yopish",cats:"Menyu bo‘limlari",
+  items:"ta",payCash:"To‘lov naqd pulda: yetkazib beruvchiga yoki filialda.",sum:"so‘m",clear:"Savatni tozalash",remove:"O‘chirish",rmCart:"Savatdan olib tashlash",navTop:"Sahifa bo‘limlari",thmDay:"Kunduzgi ko‘rinish",thmNight:"Tungi ko‘rinish",rmDone:"Savatdan olib tashlandi",close:"Yopish",cats:"Menyu bo‘limlari",
   login:"Kirish",account:"Akkaunt",loginT:"Akkauntga kirish",loginD:"Telefon raqamingiz bilan kiring. Telegram raqamingizni tasdiqlaydi — SMS kerak emas. Akkauntda buyurtmalar tarixi va sodiqlik muhrlari saqlanadi.",
   loginBtn:"Telegram orqali kirish",waitT:"Telegramda «Raqamni yuborish» tugmasini bosing, so‘ng shu sahifaga qayting.",retry:"Boshqa havola olish",expiredT:"Havola muddati o‘tdi. Qaytadan urinib ko‘ring.",netErr:"Sayt bilan aloqa yo‘q. Internetni tekshiring va qayta urinib ko‘ring.",
   myOrders:"Buyurtmalarim",noOrders:"Hali buyurtma yo‘q. Saytdan yoki botdan buyurtma bersangiz, shu yerda ko‘rinadi.",logout:"Chiqish",orderN:"Buyurtma №",disc:"chegirma",
@@ -777,7 +790,7 @@ var TX = {
   order:"Заказать через Telegram",orderHint:"Откроется Telegram, и корзина перейдёт в бота.",orCall:"Или позвоните",
   closedWarn:"Филиалы сейчас закрыты. Бот примет заказ в часы работы ({t}).",delivWarn:"Доставка сейчас не работает ({t}). Можно забрать самому.",
   tooBig:"Корзина не поместилась в ссылку полностью. Проверьте корзину в боте.",modsCut:"Часть изменений состава не поместилась в ссылку. Напишите их в боте в комментарии.",
-  items:"шт.",payCash:"Оплата наличными: курьеру или в филиале.",sum:"сум",clear:"Очистить корзину",remove:"Удалить",rmCart:"Убрать из корзины",thmDay:"Дневной режим",thmNight:"Ночной режим",rmDone:"Убрано из корзины",close:"Закрыть",cats:"Разделы меню",
+  items:"шт.",payCash:"Оплата наличными: курьеру или в филиале.",sum:"сум",clear:"Очистить корзину",remove:"Удалить",rmCart:"Убрать из корзины",navTop:"Разделы страницы",thmDay:"Дневной режим",thmNight:"Ночной режим",rmDone:"Убрано из корзины",close:"Закрыть",cats:"Разделы меню",
   login:"Войти",account:"Аккаунт",loginT:"Вход в аккаунт",loginD:"Войдите по номеру телефона. Telegram подтвердит номер — SMS не нужна. В аккаунте хранятся история заказов и штампы.",
   loginBtn:"Войти через Telegram",waitT:"В Telegram нажмите «Отправить номер», затем вернитесь на эту страницу.",retry:"Получить новую ссылку",expiredT:"Ссылка устарела. Попробуйте ещё раз.",netErr:"Нет связи с сайтом. Проверьте интернет и попробуйте ещё раз.",
   myOrders:"Мои заказы",noOrders:"Заказов пока нет. Когда вы закажете на сайте или в боте, заказ появится здесь.",logout:"Выйти",orderN:"Заказ №",disc:"скидка",
@@ -802,7 +815,7 @@ var TX = {
   order:"Order through Telegram",orderHint:"Telegram opens and your cart moves to the bot.",orCall:"Or give us a call",
   closedWarn:"All branches are closed right now. The bot takes orders during opening hours ({t}).",delivWarn:"Delivery isn’t running right now ({t}). Pickup is available.",
   tooBig:"Your cart didn’t fully fit in the link. Please check it in the bot.",modsCut:"Some ingredient changes didn’t fit in the link. Add them as a note in the bot.",
-  items:"pcs",payCash:"Pay in cash: to the courier or at the branch.",sum:"UZS",clear:"Clear cart",remove:"Remove",rmCart:"Remove from cart",thmDay:"Day mode",thmNight:"Night mode",rmDone:"Removed from cart",close:"Close",cats:"Menu sections",
+  items:"pcs",payCash:"Pay in cash: to the courier or at the branch.",sum:"UZS",clear:"Clear cart",remove:"Remove",rmCart:"Remove from cart",navTop:"Page sections",thmDay:"Day mode",thmNight:"Night mode",rmDone:"Removed from cart",close:"Close",cats:"Menu sections",
   login:"Log in",account:"Account",loginT:"Log in to your account",loginD:"Log in with your phone number. Telegram confirms it, so no SMS is needed. Your account keeps your order history and loyalty stamps.",
   loginBtn:"Log in with Telegram",waitT:"In Telegram, tap “Share number”, then come back to this page.",retry:"Get a new link",expiredT:"The link expired. Please try again.",netErr:"Can’t reach the website. Check your internet and try again.",
   myOrders:"My orders",noOrders:"No orders yet. When you order on the website or in the bot, it shows up here.",logout:"Log out",orderN:"Order #",disc:"discount",
@@ -892,7 +905,7 @@ function renderStatic(){
   document.documentElement.lang=L;drawThm();
   document.querySelectorAll("[data-t]").forEach(function(el){var v=t(el.getAttribute("data-t"));if(typeof v==="string")el.textContent=fill(v,{bot:SHOP.bot})});
   document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===L?"true":"false")});
-  $("catbar").setAttribute("aria-label",t("cats"));$("cbPrev").setAttribute("aria-label",t("prev"));$("cbNext").setAttribute("aria-label",t("next"));$("openCart").setAttribute("aria-label",t("cart"));
+  $("catbar").setAttribute("aria-label",t("cats"));$("topnav").setAttribute("aria-label",t("navTop"));$("cbPrev").setAttribute("aria-label",t("prev"));$("cbNext").setAttribute("aria-label",t("next"));$("openCart").setAttribute("aria-label",t("cart"));
   $("q").placeholder=t("searchPh");
   var o=anyOpen(),stE=$("status");stE.classList.toggle("open",o);stE.classList.toggle("shut",!o);$("statusTxt").textContent=o?fill(t("openUntil"),{t:closeTime()}):fill(t("closedOpens"),{t:firstOpenTime()});
   var h0=BR[0]||{};$("fHours").textContent=fill(t("fHours"),{t:pretty(h0.hours)});$("fBr").textContent=fill(t("fBr"),{n:BR.length});
@@ -966,7 +979,7 @@ function loyState(){
   return {need:need,stamps:Math.min(s,need),ready:!!(LOY&&LOY.ready),d:sum(LOYCFG.discount||0),m:sum(LOYCFG.min_order||0),rm:LOYCFG.redeem_min||0};
 }
 function renderLoy(){
-  var st=loyState();$("club").hidden=!st;$("intro").classList.toggle("no-loy",!st);var nl=document.querySelector('.nav a[href="#club"]');if(nl)nl.hidden=!st;if(!st)return;
+  var st=loyState();$("club").hidden=!st;$("intro").classList.toggle("no-loy",!st);document.querySelectorAll('.nav a[href="#club"],.topnav a[href="#club"]').forEach(function(a){a.hidden=!st});if(!st)return;
   var on=ME?st.stamps:0,s="";
   for(var i=0;i<st.need;i++){var f=i<on;s+='<div class="stamp'+(f?" on":"")+(f&&loyShown!==on?" pop":"")+'" style="--rot:'+((i*37%22)-11)+"deg;--d:"+(i*.09)+'s">'+(f?'<svg aria-hidden="true"><use href="#i-flame"/></svg>':"<span>"+(i+1)+"</span>")+"</div>"}
   loyShown=on;
@@ -1211,6 +1224,10 @@ function cbState(){var c=$("cats");if(!c)return;var m=c.scrollWidth-c.clientWidt
 $("cats").addEventListener("scroll",cbState,{passive:true});addEventListener("resize",cbState);
 function watch(){catLock=0;spyCats();cbState();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(cbState)}
 
+/* header links show once the top row of section buttons is out of view */
+(function(){var tn=$("topnav"),hd=document.querySelector(".top");if(!tn||!hd)return;
+  if(!("IntersectionObserver" in window)){hd.classList.add("navon");return}
+  new IntersectionObserver(function(es){hd.classList.toggle("navon",!es[0].isIntersecting)},{rootMargin:"-"+(hd.offsetHeight+1)+"px 0px 0px 0px"}).observe(tn)})();
 /* ember light on the dish cards: follows a mouse pointer across the row it is over */
 (function(){
   var body=$("menuBody"),cur=null,q=0,ev=null;
