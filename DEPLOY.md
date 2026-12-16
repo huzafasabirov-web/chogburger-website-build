@@ -97,4 +97,6 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Section buttons: a centered row under the header at the top of the page (Menyu, Qanday buyurtma berish, Filiallar,
   each with a small yellow icon; the loyalty link was taken out of the row and the header links). It scrolls away with the page; on desktop the
   header's own links fade in once the row is out of view, so the links never show twice.
+- Hero lines (the slogan "Xaqiqiy cho‘g‘ taftini xis qil" and the 4-year pitch) are set in Vollkorn 600, a sturdy
+  warm serif with Cyrillic, so the ru version matches; lining figures. Loaded from Google Fonts with the others.
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.
