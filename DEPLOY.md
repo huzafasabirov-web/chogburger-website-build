@@ -43,12 +43,13 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Ingredient lists were guessed: please check them in `menu.json`.
 - Prices changed with `/setprice` in the bot still don't update the website: edit `menu.json` and rebuild.
 
-## Premium redesign (2026-12-16, not live yet)
-`website/template.html` only; menu, bot link format, API and tests are unchanged.
-- Look: dark charcoal stage, warm bone-paper menu, one ember accent, gold hairlines, film grain.
-  Fonts: Playfair Display, Inter and JetBrains Mono (all three have Cyrillic).
-- Hero: the dish drawing turns on a stage and cycles through four signature dishes; the card under it opens the dish.
-- Every menu card has its own drawn dish image, rendered once in the browser (no photos needed).
-- The loyalty card has its own section ("Sodiqlik" in the menu bar) as a black-and-gold card.
-- Emoji are gone from the interface (section tabs, cart and account messages).
+## Redesign (2026-12-16, not live yet)
+`website/template.html`, plus a `slogan` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
+- Logo: the owner's outline burger (white lines, yellow cheese, no background) next to the red "Cho‘g‘ Burger" wordmark
+  with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Everything else: Rubik (Latin and Cyrillic).
+- Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", open/closed status, two buttons, hours/branches/cash.
+- Menu: sections stacked down the page; each section is one row that scrolls sideways (arrow buttons on desktop,
+  swipe on phones). No dish pictures.
+- Loyalty card has its own section ("Sodiqlik" in the menu bar).
+- After a Telegram login the page waits for the account data before showing the stamps (no brief "0 stamps").
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.
