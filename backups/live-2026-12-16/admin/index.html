@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cho‘g‘ Burger — admin</title>
+<meta name="theme-color" content="#F5C72C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B1A10'/%3E%3Ccircle cx='32' cy='34' r='13' fill='%23F5C72C'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+:root{--mustard:#F5C72C;--ketchup:#C4271C;--ink:#2B1A10;--ink-2:#6B5544;--paper:#FFFFFF;--line:#EDE4CF;--soft:#FBF4DF;
+  --disp:"Unbounded",system-ui,sans-serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:400 15.5px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ketchup);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.top{background:var(--mustard);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
+.brand{font:800 16px var(--disp);letter-spacing:-.02em;margin-right:auto;text-decoration:none}
+.brand small{font:600 13px var(--body);margin-left:8px;color:var(--ink-2)}
+.langs{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.langs button{background:none;border:0;padding:5px 9px;font-weight:600;font-size:13px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--mustard)}
+.who{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:9px 16px;font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:var(--paper)}
+.btn.red{background:var(--ketchup);border-color:var(--ketchup);color:#fff}
+.btn.sm{padding:6px 12px;font-size:14px}
+.tabs{display:flex;gap:6px;margin:18px 0 14px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--mustard)}
+.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:16px}
+h2{font:800 1.15rem var(--disp);letter-spacing:-.02em;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat .v{font:800 1.7rem/1.1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .l{color:var(--ink-2);font-size:14px;margin-top:4px}
+.stat.hot .v{color:var(--ketchup)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-weight:600;color:var(--ink-2);padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.pill.done{background:#E3F3E8;color:#155F31}.pill.rejected,.pill.failed{background:#FBE3E1;color:#A11E15}
+.pill.new{background:#FFE9B0}
+.muted{color:var(--ink-2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filters select{border:2px solid var(--ink);border-radius:10px;padding:7px 10px;background:var(--paper)}
+.filters .sp{margin-left:auto}
+/* 7-day bars: one series, one hue, values on hover and in the table under it */
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:180px;padding-top:22px;border-bottom:1px solid var(--line)}
+.col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:default}
+.bar{width:min(46px,80%);background:var(--ketchup);border-radius:4px 4px 0 0;min-height:2px}
+.col .tip{position:absolute;bottom:calc(var(--h) + 6px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;padding:4px 8px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.col:hover .tip,.col:focus .tip{opacity:1}
+.col.today .tip{opacity:1;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.col.today:hover .tip{background:var(--ink);color:#fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;text-align:center;font-size:12.5px;color:var(--ink-2);margin-top:6px;font-variant-numeric:tabular-nums}
+.gate{max-width:460px;margin:60px auto;text-align:left}
+.gate h1{font:800 1.6rem/1.15 var(--disp);letter-spacing:-.03em;margin:0 0 10px}
+.wait{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:12px;margin:12px 0}
+.spin{width:18px;height:18px;border-radius:50%;border:3px solid #E6D9B8;border-top-color:var(--ketchup);animation:sp 1s linear infinite;flex:0 0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.col .tip{transition:none}}
+.warn{background:#FFF0D6;border-left:4px solid #FF7A1A;padding:10px 12px;border-radius:8px;margin:12px 0}
+.items{color:var(--ink-2);font-size:13.5px;margin-top:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../">Cho‘g‘ Burger<small id="tAdmin">Admin</small></a>
+  <div class="langs" role="group" aria-label="Til / Язык / Language"><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button><button type="button" data-l="en">EN</button></div>
+  <span class="who" id="who" hidden></span>
+  <button class="btn sm" type="button" id="logout" hidden></button>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+var TX={
+ uz:{admin:"Admin",gateT:"Admin panelga kirish",gateD:"Filial guruhining adminlari va egasi kirishi mumkin. Telegram orqali telefon raqamingizni tasdiqlang.",login:"Telegram orqali kirish",wait:"Telegramda «Raqamni yuborish» tugmasini bosing, so‘ng shu sahifaga qayting.",
+  newLink:"Boshqa havola olish",expired:"Havola muddati o‘tdi. Qaytadan urinib ko‘ring.",net:"Sayt bilan aloqa yo‘q. Qayta urinib ko‘ring.",
+  notAdmin:"Bu sahifa faqat filial guruhlari adminlari uchun. Agar siz admin bo‘lsangiz, Telegram guruhida admin qilib qo‘yishlarini so‘rang va qayta kiring.",
+  logout:"Chiqish",tSum:"Bugun",tOrd:"Buyurtmalar",tCus:"Mijozlar",ordersToday:"Bugungi buyurtmalar",revenue:"Bugungi tushum",open:"Jarayonda",rejected:"Rad etilgan",accounts:"Saytda akkauntlar",
+  byBranch:"Filiallar bo‘yicha (bugun)",branch:"Filial",count:"Buyurtmalar",sum:"so‘m",week:"Oxirgi 7 kun",dayTable:"Kunlar bo‘yicha",date:"Sana",
+  range:{today:"Bugun","7d":"7 kun","30d":"30 kun",all:"Hammasi"},allBranches:"Barcha filiallar",allStatus:"Barcha holatlar",openSt:"Jarayonda",
+  csv:"CSV yuklab olish",no:"№",time:"Vaqt",type:"Turi",customer:"Mijoz",address:"Manzil",total:"Summa",status:"Holat",items:"Taomlar",map:"Xarita",note:"Izoh",
+  pickup:"Olib ketish",delivery:"Yetkazib berish",none:"Hozircha ma’lumot yo‘q.",shown:"ta ko‘rsatildi",ordersN:"Buyurtmalar soni",spent:"Jami",last:"Oxirgi buyurtma",acc:"Akkaunt",
+  phone:"Telefon",name:"Ism",refresh:"Har 30 soniyada yangilanadi. Holatni Telegram guruhida o‘zgartiring.",
+  tSal:"Sotuvlar",salAll:"Jami sotuv (butun davr)",salOrders:"Jami buyurtmalar",avg:"O‘rtacha buyurtma",since:"Hisob boshlangan sana",m12:"Oxirgi 12 oy · tushum",byYear:"Yillar bo‘yicha",byMonth:"Oylar bo‘yicha",year:"Yil",month:"Oy",salNote:"Yalpi sotuv: rad etilgan va yuborilmagan buyurtmalarsiz. Yetkazib berish narxi kiritilmagan.",mon:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],
+  st:{"new":"Yangi",accepted:"Qabul qilindi",delivering:"Yo‘lda",ready:"Tayyor",done:"Yakunlandi",rejected:"Rad etildi",failed:"Yuborilmadi"}},
+ ru:{admin:"Админ",gateT:"Вход в админ-панель",gateD:"Доступ у администраторов групп филиалов и владельца. Подтвердите номер через Telegram.",login:"Войти через Telegram",wait:"В Telegram нажмите «Отправить номер», затем вернитесь на эту страницу.",
+  newLink:"Получить новую ссылку",expired:"Ссылка устарела. Попробуйте ещё раз.",net:"Нет связи с сайтом. Попробуйте ещё раз.",
+  notAdmin:"Эта страница только для администраторов групп филиалов. Если вы администратор, попросите назначить вас админом в Telegram-группе и войдите снова.",
+  logout:"Выйти",tSum:"Сегодня",tOrd:"Заказы",tCus:"Клиенты",ordersToday:"Заказов сегодня",revenue:"Выручка сегодня",open:"В работе",rejected:"Отклонено",accounts:"Аккаунтов на сайте",
+  byBranch:"По филиалам (сегодня)",branch:"Филиал",count:"Заказы",sum:"сум",week:"Последние 7 дней",dayTable:"По дням",date:"Дата",
+  range:{today:"Сегодня","7d":"7 дней","30d":"30 дней",all:"Все"},allBranches:"Все филиалы",allStatus:"Все статусы",openSt:"В работе",
+  csv:"Скачать CSV",no:"№",time:"Время",type:"Тип",customer:"Клиент",address:"Адрес",total:"Сумма",status:"Статус",items:"Блюда",map:"Карта",note:"Комментарий",
+  pickup:"Самовывоз",delivery:"Доставка",none:"Пока нет данных.",shown:"показано",ordersN:"Заказов",spent:"Всего",last:"Последний заказ",acc:"Аккаунт",
+  phone:"Телефон",name:"Имя",refresh:"Обновляется каждые 30 секунд. Статус меняйте в Telegram-группе.",
+  tSal:"Продажи",salAll:"Всего продаж (за всё время)",salOrders:"Всего заказов",avg:"Средний заказ",since:"Учёт ведётся с",m12:"Последние 12 месяцев · выручка",byYear:"По годам",byMonth:"По месяцам",year:"Год",month:"Месяц",salNote:"Валовые продажи: без отклонённых и неотправленных заказов. Стоимость доставки не включена.",mon:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],
+  st:{"new":"Новый",accepted:"Принят",delivering:"В пути",ready:"Готов",done:"Завершён",rejected:"Отклонён",failed:"Не отправлен"}},
+ en:{admin:"Admin",gateT:"Log in to the admin panel",gateD:"Open to admins of the branch staff groups and the owner. Confirm your phone number through Telegram.",login:"Log in with Telegram",wait:"In Telegram, tap “Share number”, then come back to this page.",
+  newLink:"Get a new link",expired:"The link expired. Please try again.",net:"Can’t reach the website. Please try again.",
+  notAdmin:"This page is only for admins of the branch staff groups. If you should have access, ask to be made an admin in the Telegram group, then log in again.",
+  logout:"Log out",tSum:"Today",tOrd:"Orders",tCus:"Customers",ordersToday:"Orders today",revenue:"Revenue today",open:"In progress",rejected:"Rejected",accounts:"Website accounts",
+  byBranch:"By branch (today)",branch:"Branch",count:"Orders",sum:"UZS",week:"Last 7 days",dayTable:"By day",date:"Date",
+  range:{today:"Today","7d":"7 days","30d":"30 days",all:"All"},allBranches:"All branches",allStatus:"All statuses",openSt:"In progress",
+  csv:"Download CSV",no:"#",time:"Time",type:"Type",customer:"Customer",address:"Address",total:"Total",status:"Status",items:"Items",map:"Map",note:"Note",
+  pickup:"Pickup",delivery:"Delivery",none:"No data yet.",shown:"shown",ordersN:"Orders",spent:"Spent",last:"Last order",acc:"Account",
+  phone:"Phone",name:"Name",refresh:"Refreshes every 30 seconds. Change order status in the Telegram group.",
+  tSal:"Sales",salAll:"Gross sales (all time)",salOrders:"Total orders",avg:"Average order",since:"Counting since",m12:"Last 12 months · revenue",byYear:"By year",byMonth:"By month",year:"Year",month:"Month",salNote:"Gross sales: excludes rejected and unsent orders. Delivery fees are not included.",mon:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  st:{"new":"New",accepted:"Accepted",delivering:"On the way",ready:"Ready",done:"Completed",rejected:"Rejected",failed:"Not sent"}}
+};
+var L="uz",ME=null,TAB="sum",F={range:"today",branch:"",status:""},LOGIN=null,pollT=null,refT=null,DATA={};
+function $(i){return document.getElementById(i)}
+function t(k){return TX[L][k]}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(n){return String(n||0).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function api(p,o){o=o||{};o.headers={"X-CG":"1"};o.credentials="same-origin";return fetch("../api/"+p,o).then(function(r){if(r.status===401||r.status===403)return r.json().then(function(j){var e=new Error(j.error||r.status);e.code=r.status;throw e});if(!r.ok)throw new Error(r.status);return r.json()})}
+function when(ts,dateOnly){var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tashkent",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(ts*1000)),v={};p.forEach(function(x){v[x.type]=x.value});return dateOnly?v.day+"."+v.month+"."+v.year:v.day+"."+v.month+" "+v.hour+":"+v.minute}
+function fmtPhone(p){var m=/^\+?998(\d{2})(\d{3})(\d{2})(\d{2})$/.exec(String(p).replace(/\s/g,""));return m?"+998 "+m[1]+" "+m[2]+" "+m[3]+" "+m[4]:p}
+function pill(s){return '<span class="pill '+esc(s)+'">'+esc(t("st")[s]||s)+'</span>'}
+
+function chrome(){
+  document.documentElement.lang=L;$("tAdmin").textContent=t("admin");
+  document.querySelectorAll(".langs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===L?"true":"false")});
+  $("who").hidden=!ME;$("logout").hidden=!ME;if(ME){$("who").textContent=fmtPhone(ME.phone);$("logout").textContent=t("logout")}
+}
+
+// ----- login gate (same Telegram phone login as the website) -----
+function gate(msg){
+  stopRefresh();var st=LOGIN&&LOGIN.state,b='<div class="gate panel"><h1>'+t("gateT")+'</h1><p>'+t("gateD")+'</p>';
+  if(msg)b+='<p class="warn">'+msg+'</p>';
+  if(st==="waiting")b+='<div class="wait"><span class="spin" aria-hidden="true"></span><span>'+t("wait")+'</span></div>';
+  if(st==="expired")b+='<p class="warn">'+t("expired")+'</p>';
+  if(st==="error")b+='<p class="warn">'+t("net")+'</p>';
+  if(st==="ready"||st==="waiting")b+='<p><a class="btn red" id="tgLogin" href="'+esc(LOGIN.url)+'" target="_blank" rel="noopener">'+t("login")+'</a></p>'+(st==="waiting"?'<p><button class="btn sm" type="button" id="newLink">'+t("newLink")+'</button></p>':'');
+  else if(st==="loading")b+='<p><button class="btn red" disabled>'+t("login")+'</button></p>';
+  else b+='<p><button class="btn red" type="button" id="newLink">'+t("newLink")+'</button></p>';
+  $("app").innerHTML=b+'</div>';
+}
+function startLogin(){LOGIN={state:"loading"};gate();api("login_start.php",{method:"POST"}).then(function(r){LOGIN={state:"ready",nonce:r.nonce,url:r.bot_url};gate()}).catch(function(){LOGIN={state:"error"};gate()})}
+function poll(){if(!LOGIN||!LOGIN.nonce)return;api("login_poll.php?n="+LOGIN.nonce).then(function(r){
+  if(r.state==="ok"){stopPoll();LOGIN=null;boot()}else if(r.state==="expired"){stopPoll();LOGIN={state:"expired"};gate()}}).catch(function(){})}
+function startPoll(){stopPoll();var n=0;pollT=setInterval(function(){if(++n>360){stopPoll();LOGIN={state:"expired"};gate();return}poll()},2500)}
+function stopPoll(){if(pollT){clearInterval(pollT);pollT=null}}
+
+// ----- panel -----
+function tabs(){return '<div class="tabs" role="tablist">'+[["sum","tSum"],["sal","tSal"],["ord","tOrd"],["cus","tCus"]].map(function(x){return '<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(TAB===x[0])+'">'+t(x[1])+'</button>'}).join("")+'</div>'}
+function show(){
+  chrome();var h=tabs();
+  if(TAB==="sum")h+=sumHTML();if(TAB==="ord")h+=ordHTML();if(TAB==="cus")h+=cusHTML();if(TAB==="sal")h+=salHTML();
+  $("app").innerHTML=h+'<p class="muted" style="font-size:13.5px">'+t("refresh")+'</p>';
+}
+function sumHTML(){
+  var d=DATA.sum;if(!d)return '<div class="panel muted">…</div>';
+  var td=d.today,h='<div class="panel"><div class="stats">'+
+    '<div class="stat"><div class="v">'+td.orders+'</div><div class="l">'+t("ordersToday")+'</div></div>'+
+    '<div class="stat"><div class="v">'+money(td.revenue)+'</div><div class="l">'+t("revenue")+', '+t("sum")+'</div></div>'+
+    '<div class="stat'+(td.open?' hot':'')+'"><div class="v">'+td.open+'</div><div class="l">'+t("open")+'</div></div>'+
+    '<div class="stat"><div class="v">'+td.rejected+'</div><div class="l">'+t("rejected")+'</div></div>'+
+    '<div class="stat"><div class="v">'+d.accounts+'</div><div class="l">'+t("accounts")+'</div></div></div></div>';
+  var br=Object.keys(td.branches);
+  h+='<div class="panel"><h2>'+t("byBranch")+'</h2>'+(br.length?'<table><tr><th>'+t("branch")+'</th><th class="n">'+t("count")+'</th><th class="n">'+t("revenue")+'</th></tr>'+
+    br.map(function(k){return '<tr><td style="white-space:nowrap">'+esc(k)+'</td><td class="n">'+td.branches[k].orders+'</td><td class="n">'+money(td.branches[k].revenue)+' '+t("sum")+'</td></tr>'}).join("")+'</table>':'<p class="muted">'+t("none")+'</p>')+'</div>';
+  var max=Math.max.apply(null,d.days.map(function(x){return x.orders}).concat([1]));
+  h+='<div class="panel"><h2>'+t("week")+' · '+t("count")+'</h2><div class="chart" role="img" aria-label="'+esc(t("week")+": "+d.days.map(function(x){return x.date+" "+x.orders}).join(", "))+'">'+
+    d.days.map(function(x,i){var pct=Math.round(x.orders/max*100),tip=x.orders+" · "+money(x.revenue)+" "+t("sum");
+      return '<div class="col'+(i===6?' today':'')+'" tabindex="0" style="--h:'+pct+'%"><span class="tip">'+tip+'</span><div class="bar" style="height:'+pct+'%"></div></div>'}).join("")+
+    '</div><div class="days" aria-hidden="true">'+d.days.map(function(x){return x.date.slice(8)+"."+x.date.slice(5,7)}).join("</span><span>").replace(/^/,"<span>")+'</span></div>'+
+    '<details style="margin-top:12px"><summary class="muted">'+t("dayTable")+'</summary><table><tr><th>'+t("date")+'</th><th class="n">'+t("count")+'</th><th class="n">'+t("revenue").split(" ")[0]+'</th></tr>'+
+    d.days.slice().reverse().map(function(x){return '<tr><td>'+x.date.split("-").reverse().join(".")+'</td><td class="n">'+x.orders+'</td><td class="n">'+money(x.revenue)+' '+t("sum")+'</td></tr>'}).join("")+'</table></details></div>';
+  return h;
+}
+function ordHTML(){
+  var d=DATA.ord,rg=t("range"),h='<div class="panel"><div class="filters">'+
+    '<select id="fRange" aria-label="range">'+Object.keys(rg).map(function(k){return '<option value="'+k+'"'+(F.range===k?' selected':'')+'>'+rg[k]+'</option>'}).join("")+'</select>'+
+    '<select id="fBranch" aria-label="'+t("branch")+'"><option value="">'+t("allBranches")+'</option>'+((d&&d.branches)||[]).map(function(b){return '<option'+(F.branch===b?' selected':'')+'>'+esc(b)+'</option>'}).join("")+'</select>'+
+    '<select id="fStatus" aria-label="'+t("status")+'"><option value="">'+t("allStatus")+'</option><option value="open"'+(F.status==="open"?' selected':'')+'>'+t("openSt")+'</option>'+
+      Object.keys(t("st")).map(function(k){return '<option value="'+k+'"'+(F.status===k?' selected':'')+'>'+t("st")[k]+'</option>'}).join("")+'</select>'+
+    '<button class="btn sm sp" type="button" id="csvOrd">'+t("csv")+'</button></div>';
+  if(!d)return h+'<p class="muted">…</p></div>';
+  if(!d.orders.length)return h+'<p class="muted">'+t("none")+'</p></div>';
+  h+='<div class="scroll"><table><tr><th>'+t("no")+'</th><th>'+t("time")+'</th><th>'+t("branch")+'</th><th>'+t("customer")+'</th><th>'+t("items")+'</th><th class="n">'+t("total")+'</th><th>'+t("status")+'</th></tr>'+
+    d.orders.map(function(o){
+      var items=(o.lines||[]).map(function(l){return esc(l[0])+" ×"+l[1]}).join(", ");
+      var addr=o.type==="d"?(esc(o.address)+(o.loc?' <a href="'+esc(o.loc)+'" target="_blank" rel="noopener">'+t("map")+'</a>':'')):"";
+      return '<tr><td>'+o.id+'</td><td class="n" style="text-align:left">'+when(o.created)+'</td><td>'+esc(o.branch)+'<div class="items">'+(o.type==="d"?t("delivery"):t("pickup"))+'</div></td>'+
+        '<td>'+esc(o.name)+(o.phone?'<div><a href="tel:'+esc(o.phone)+'">'+esc(fmtPhone(o.phone))+'</a></div>':'')+(addr?'<div class="items">'+addr+'</div>':'')+(o.note?'<div class="items">'+t("note")+': '+esc(o.note)+'</div>':'')+'</td>'+
+        '<td><div class="items" style="color:inherit">'+items+'</div></td><td class="n">'+money(o.total)+'</td><td>'+pill(o.status)+'</td></tr>'}).join("")+
+    '</table></div><p class="muted" style="font-size:13.5px">'+d.orders.length+' / '+d.count+' '+t("shown")+'</p></div>';
+  return h;
+}
+function ymLabel(k){var p=k.split("-");return t("mon")[+p[1]-1]+" "+p[0]}
+function bucketTable(list,first,label){
+  var bs=DATA.sal.branches;
+  return '<div class="scroll"><table><tr><th>'+first+'</th><th class="n">'+t("count")+'</th><th class="n">'+t("total")+'</th><th class="n">'+t("avg")+'</th>'+bs.map(function(b){return '<th class="n">'+esc(b)+'</th>'}).join("")+'</tr>'+
+    list.map(function(x){return '<tr><td style="white-space:nowrap">'+label(x.key)+'</td><td class="n">'+x.orders+'</td><td class="n">'+money(x.revenue)+'</td><td class="n">'+money(x.orders?Math.round(x.revenue/x.orders):0)+'</td>'+
+      bs.map(function(b){return '<td class="n">'+money(x.branches[b]||0)+'</td>'}).join("")+'</tr>'}).join("")+'</table></div>';
+}
+function salHTML(){
+  var d=DATA.sal;if(!d)return '<div class="panel muted">…</div>';
+  var a=d.all,h='<div class="panel"><div class="stats">'+
+    '<div class="stat"><div class="v">'+money(a.revenue)+'</div><div class="l">'+t("salAll")+', '+t("sum")+'</div></div>'+
+    '<div class="stat"><div class="v">'+a.orders+'</div><div class="l">'+t("salOrders")+'</div></div>'+
+    '<div class="stat"><div class="v">'+money(a.orders?Math.round(a.revenue/a.orders):0)+'</div><div class="l">'+t("avg")+', '+t("sum")+'</div></div>'+
+    '<div class="stat"><div class="v" style="font-size:1.3rem">'+(d.since?when(d.since,true):"—")+'</div><div class="l">'+t("since")+'</div></div></div>'+
+    '<p class="muted" style="font-size:13.5px;margin:12px 0 0">'+t("salNote")+'</p></div>';
+  if(!a.orders)return h+'<div class="panel muted">'+t("none")+'</div>';
+  var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tashkent",year:"numeric",month:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+  var y=+p.year,m=+p.month,by={},keys=[];d.months.forEach(function(x){by[x.key]=x});
+  for(var i=11;i>=0;i--){var mm=m-i,yy=y;while(mm<1){mm+=12;yy--}keys.push(yy+"-"+(mm<10?"0":"")+mm)}
+  var max=Math.max.apply(null,keys.map(function(k){return by[k]?by[k].revenue:0}).concat([1]));
+  h+='<div class="panel"><h2>'+t("m12")+'</h2><div class="chart" style="grid-template-columns:repeat(12,1fr)" role="img" aria-label="'+esc(t("m12"))+'">'+
+    keys.map(function(k,i){var v=by[k]?by[k].revenue:0,n=by[k]?by[k].orders:0,pct=Math.round(v/max*100);
+      return '<div class="col'+(i===11?' today':'')+'" tabindex="0" style="--h:'+pct+'%"><span class="tip">'+ymLabel(k)+': '+money(v)+' '+t("sum")+' · '+n+'</span><div class="bar" style="height:'+pct+'%"></div></div>'}).join("")+
+    '</div><div class="days" style="grid-template-columns:repeat(12,1fr)" aria-hidden="true">'+keys.map(function(k){return '<span>'+t("mon")[+k.slice(5)-1]+'</span>'}).join("")+'</div></div>';
+  h+='<div class="panel"><div class="filters"><h2 style="margin:0">'+t("byYear")+'</h2><button class="btn sm sp" type="button" id="csvSal">'+t("csv")+'</button></div>'+bucketTable(d.years,t("year"),function(k){return k})+'</div>';
+  h+='<div class="panel"><h2>'+t("byMonth")+'</h2>'+bucketTable(d.months,t("month"),ymLabel)+'</div>';
+  return h;
+}
+function cusHTML(){
+  var d=DATA.cus,h='<div class="panel"><div class="filters"><button class="btn sm sp" type="button" id="csvCus">'+t("csv")+'</button></div>';
+  if(!d)return h+'<p class="muted">…</p></div>';
+  if(!d.customers.length)return h+'<p class="muted">'+t("none")+'</p></div>';
+  return h+'<div class="scroll"><table><tr><th>'+t("name")+'</th><th>'+t("phone")+'</th><th class="n">'+t("ordersN")+'</th><th class="n">'+t("spent")+'</th><th>'+t("last")+'</th><th>'+t("acc")+'</th></tr>'+
+    d.customers.map(function(c){return '<tr><td>'+esc(c.name)+'</td><td>'+(c.phone?'<a href="tel:'+esc(c.phone)+'">'+esc(fmtPhone(c.phone))+'</a>':'')+'</td><td class="n">'+c.orders+'</td><td class="n">'+money(c.spent)+'</td><td>'+(c.last?when(c.last,true):'')+'</td><td>'+(c.account?'✓':'')+'</td></tr>'}).join("")+
+    '</table></div><p class="muted" style="font-size:13.5px">'+d.customers.length+' / '+d.count+' '+t("shown")+'</p></div>';
+}
+
+function loadTab(){
+  var q=TAB==="sal"?"view=sales":TAB==="sum"?"view=summary":TAB==="ord"?"view=orders&range="+F.range+"&branch="+encodeURIComponent(F.branch)+"&status="+F.status:"view=customers";
+  return api("admin.php?"+q).then(function(r){DATA[TAB]=r;show()}).catch(function(e){
+    if(e.code===401){ME=null;chrome();startLogin()}else if(e.code===403){ME=ME;chrome();gate(t("notAdmin"))}});
+}
+function startRefresh(){stopRefresh();refT=setInterval(function(){if(!document.hidden&&TAB!=="cus")loadTab()},30000)}
+function stopRefresh(){if(refT){clearInterval(refT);refT=null}}
+
+function csv(rows){return rows.map(function(r){return r.map(function(v){v=String(v==null?"":v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\r\n")}
+function download(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+text],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-l],[data-tab],#tgLogin,#newLink,#logout,#csvOrd,#csvCus,#csvSal");if(!el)return;
+  if(el.dataset.l){L=el.dataset.l;store("cg_lang",L);chrome();if(ME&&DATA[TAB])show();else gate();return}
+  if(el.dataset.tab){TAB=el.dataset.tab;show();loadTab();return}
+  if(el.id==="tgLogin"){LOGIN.state="waiting";setTimeout(gate,50);startPoll();return}
+  if(el.id==="newLink"){stopPoll();startLogin();return}
+  if(el.id==="logout"){api("logout.php",{method:"POST"}).finally(function(){ME=null;DATA={};chrome();startLogin()});return}
+  if(el.id==="csvOrd"&&DATA.ord){download("orders.csv",csv([[t("no"),t("time"),t("branch"),t("type"),t("name"),t("phone"),t("address"),t("items"),t("total"),t("status")]].concat(
+    DATA.ord.orders.map(function(o){return [o.id,when(o.created),o.branch,o.type==="d"?t("delivery"):t("pickup"),o.name,o.phone,o.address,(o.lines||[]).map(function(l){return l[0]+" x"+l[1]}).join("; "),o.total,t("st")[o.status]||o.status]}))));return}
+  if(el.id==="csvSal"&&DATA.sal){var bs=DATA.sal.branches,row=function(kind,label){return function(x){return [kind,label(x.key),x.orders,x.revenue].concat(bs.map(function(b){return x.branches[b]||0}))}};
+    download("sales.csv",csv([[t("year")+"/"+t("month"),"",t("count"),t("total")].concat(bs)].concat(DATA.sal.years.map(row(t("year"),function(k){return k})),DATA.sal.months.map(row(t("month"),ymLabel)),[[t("salAll"),"",DATA.sal.all.orders,DATA.sal.all.revenue].concat(bs.map(function(b){return DATA.sal.all.branches[b]||0}))])));return}
+  if(el.id==="csvCus"&&DATA.cus){download("customers.csv",csv([[t("name"),t("phone"),t("ordersN"),t("spent"),t("last"),t("acc")]].concat(
+    DATA.cus.customers.map(function(c){return [c.name,c.phone,c.orders,c.spent,c.last?when(c.last,true):"",c.account?"1":""]}))));return}
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="fRange")F.range=e.target.value;else if(e.target.id==="fBranch")F.branch=e.target.value;else if(e.target.id==="fStatus")F.status=e.target.value;else return;
+  loadTab();
+});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollT)poll()});
+
+function boot(){
+  api("me.php").then(function(r){
+    ME=r.user;chrome();
+    if(!ME){startLogin();return}
+    if(!ME.admin){gate(t("notAdmin"));return}
+    show();loadTab();startRefresh();
+  }).catch(function(){LOGIN={state:"error"};gate()});
+}
+(function(){var s=load("cg_lang");if(s&&TX[s])L=s;chrome();boot()})();
+</script>
+</body>
+</html>

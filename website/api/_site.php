@@ -23,6 +23,12 @@ function site_tables(): void {
     $done = true;
 }
 
+// JSON for the database, with \u escapes: plain ASCII reads back the same whatever charset the database and
+// connection use (emoji such as 🌭 would otherwise need utf8mb4).
+function db_json($v): string {
+    return json_encode($v, JSON_THROW_ON_ERROR);
+}
+
 function kv_get(string $k): ?array {
     site_tables();
     $st = db()->prepare('SELECT v FROM cg_kv WHERE k = ?');
@@ -33,7 +39,7 @@ function kv_get(string $k): ?array {
 
 function kv_set(string $k, array $v): void {
     site_tables();
-    $j = json_encode($v, JSON_UNESCAPED_UNICODE);
+    $j = db_json($v);
     $up = db()->prepare('UPDATE cg_kv SET v = ? WHERE k = ?');
     $up->execute([$j, $k]);
     if ($up->rowCount() === 0 && kv_get($k) === null) {
@@ -60,7 +66,7 @@ function site_current(): array {
     if ($err) throw new RuntimeException('api/site files: ' . $err);
     try {
         db()->prepare('INSERT INTO cg_site_log (rev, data, created, tg_id, note) VALUES (1, ?, ?, 0, ?)')
-            ->execute([json_encode($data, JSON_UNESCAPED_UNICODE), time(), 'start']);
+            ->execute([db_json($data), time(), 'start']);
     } catch (PDOException $e) { /* another request seeded it first */ }
     $row = db()->query('SELECT rev, data, created, tg_id FROM cg_site_log ORDER BY rev DESC LIMIT 1')->fetch();
     if (!$row) throw new RuntimeException('could not store the first version');
@@ -269,9 +275,10 @@ function site_save(array $data, int $tg, string $note, int $base = 0): int {
     $rev = $cur['rev'] + 1;
     try {
         db()->prepare('INSERT INTO cg_site_log (rev, data, created, tg_id, note) VALUES (?, ?, ?, ?, ?)')
-            ->execute([$rev, json_encode($data, JSON_UNESCAPED_UNICODE), time(), $tg, mb_substr($note, 0, 200)]);
+            ->execute([$rev, db_json($data), time(), $tg, mb_substr($note, 0, 200)]);
     } catch (PDOException $e) {
-        throw new RangeException('conflict');
+        if ((string)$e->getCode() === '23000') throw new RangeException('conflict');   // another save took this number first
+        throw $e;
     }
     db()->prepare('DELETE FROM cg_site_log WHERE rev <= ? AND rev > 1')->execute([$rev - SITE_KEEP_VERSIONS]);
     site_publish($data);
