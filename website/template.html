@@ -85,7 +85,8 @@ img,svg{display:block;max-width:100%}
 @media (hover:hover){.topnav a:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(242,201,76,.55);transform:translateY(-1px)}.topnav a:hover .ic{transform:scale(1.15) rotate(-8deg)}}
 .topnav a:active{transform:scale(.96)}
 .topnav a[hidden]{display:none}
-@media (max-width:560px){.topnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 16px}.topnav a{justify-content:center;padding:0 10px;font-size:14.5px}}
+@media (max-width:560px){.topnav{gap:6px;padding:12px 12px}.topnav a{padding:0 12px;gap:7px;font-size:14px}.topnav a .ic{width:15px;height:15px}}
+@media (max-width:380px){.topnav a{padding:0 10px;font-size:13.5px}}
 .langs{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px}
 .langs button{background:none;border:0;padding:0 9px;min-height:32px;font-weight:600;font-size:12.5px;letter-spacing:.03em;border-radius:999px;color:var(--on-dark-2);min-width:36px;transition:background .2s,color .2s}
 .langs button:hover{color:var(--on-dark)}
@@ -323,6 +324,19 @@ img,svg{display:block;max-width:100%}
 .loy::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s;
   background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,214,140,.15),transparent 55%)}
 @media (hover:hover){.loy:hover{transform:translateY(-3px)}.loy:hover::after{opacity:1}}
+/* night: the loyalty card is lamplit gold with dark lettering (day keeps the dark card) */
+:root:not([data-theme=day]) .loy{--on-dark:#24180A;--on-dark-2:#45310F;--rule-d:rgba(36,24,10,.22);--rule-d2:rgba(36,24,10,.42);color:#24180A;
+  background:linear-gradient(125deg,#F2D992 0%,#D8AC50 22%,#B88731 45%,#E3C477 62%,#A8782A 82%,#D3AB56 100%);
+  box-shadow:0 30px 60px -26px rgba(0,0,0,.85),0 0 60px -20px rgba(216,172,80,.35),inset 0 1px 0 rgba(255,246,214,.65),inset 0 0 0 1px rgba(110,74,18,.45)}
+:root:not([data-theme=day]) .loy::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 1px,rgba(0,0,0,0) 1px 3px),linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.5) 45%,rgba(255,255,255,0) 60%)}
+:root:not([data-theme=day]) .loy::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(255,250,230,.4),transparent 55%)}
+:root:not([data-theme=day]) .loy>*{position:relative;z-index:1}
+:root:not([data-theme=day]) .loy::before,:root:not([data-theme=day]) .loy::after{z-index:0}
+:root:not([data-theme=day]) .loy-big{color:#24180A}
+:root:not([data-theme=day]) .loy-f .btn.ink{background:#24180A;color:#F2D992}
+:root:not([data-theme=day]) .loy-f .btn.ink:hover{background:#000}
+:root:not([data-theme=day]) .loy.ready{box-shadow:0 30px 60px -26px rgba(0,0,0,.85),inset 0 0 0 2px #24180A}
 .loy-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .loy-h span{font-weight:600;font-size:14px;color:var(--on-dark-2)}
 /* small wordmark: a real stroke painted under the letters (offset shadows look jagged at this size) */
@@ -628,7 +642,7 @@ footer a:hover{color:var(--cheese)}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="__NAME__"><svg class="burger" aria-hidden="true"><use href="#logo-burger"/></svg><span class="wm" id="brandTxt" aria-hidden="true"></span></a>
-    <nav class="nav" aria-label="Menu"><a href="#menu" data-t="navMenu"></a><a href="#club" data-t="navClub"></a><a href="#how" data-t="navHow"></a><a href="#branches" data-t="navBr"></a></nav>
+    <nav class="nav" aria-label="Menu"><a href="#menu" data-t="navMenu"></a><a href="#how" data-t="navHow"></a><a href="#branches" data-t="navBr"></a></nav>
     <div class="langs" role="group" aria-label="Til / Язык / Language"></div>
     <button class="pill thm" type="button" id="thmBtn"><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
     <button class="pill acct" type="button" id="acctBtn"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl" id="acctLbl"></span></button>
@@ -637,7 +651,7 @@ footer a:hover{color:var(--cheese)}
 </header>
 
 <main id="top">
-<nav class="topnav" id="topnav"><a href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span data-t="navMenu"></span></a><a href="#club"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span data-t="navClub"></span></a><a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-t="navHow"></span></a><a href="#branches"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="navBr"></span></a></nav>
+<nav class="topnav" id="topnav"><a href="#menu"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><span data-t="navMenu"></span></a><a href="#how"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span data-t="navHow"></span></a><a href="#branches"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="navBr"></span></a></nav>
 <section class="intro" id="intro" aria-labelledby="heroT">
   <div class="wall" aria-hidden="true"><div class="lamp"><i></i><b></b></div><div class="lamp"><i></i><b></b></div><div class="lamp"><i></i><b></b></div></div>
   <div class="heat" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -986,7 +1000,7 @@ function loyState(){
   return {need:need,stamps:Math.min(s,need),ready:!!(LOY&&LOY.ready),d:sum(LOYCFG.discount||0),m:sum(LOYCFG.min_order||0),rm:LOYCFG.redeem_min||0};
 }
 function renderLoy(){
-  var st=loyState();$("club").hidden=!st;$("intro").classList.toggle("no-loy",!st);document.querySelectorAll('.nav a[href="#club"],.topnav a[href="#club"]').forEach(function(a){a.hidden=!st});if(!st)return;
+  var st=loyState();$("club").hidden=!st;$("intro").classList.toggle("no-loy",!st);if(!st)return;
   var on=ME?st.stamps:0,s="";
   for(var i=0;i<st.need;i++){var f=i<on;s+='<div class="stamp'+(f?" on":"")+(f&&loyShown!==on?" pop":"")+'" style="--rot:'+((i*37%22)-11)+"deg;--d:"+(i*.09)+'s">'+(f?'<svg aria-hidden="true"><use href="#i-flame"/></svg>':"<span>"+(i+1)+"</span>")+"</div>"}
   loyShown=on;
