@@ -46,8 +46,8 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 ## Redesign (2026-12-16, not live yet)
 `website/template.html`, plus `slogan` and `pitch` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
 - Logo: the owner's outline burger (white lines, yellow cheese, no background) next to the red "Cho‘g‘ Burger" wordmark
-  with a white outline, redrawn as vector so it stays sharp. Fonts: Lilita One for the wordmark and the section titles,
-  Vollkorn for the slogan and the owner's line, Rubik for everything else.
+  with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Slogan: Unbounded, plain (no glow).
+  Everything else, including the owner's line, is Rubik. All three cover Latin and Cyrillic.
 - Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", the owner's line "4 yildan beri Andijonni to‘ydirib
   kelyapmiz…" (`pitch`, one list of sentences per language; the first sentence on its own line, the rest on a second line in the same white type), open/closed status,
   two buttons (all left-aligned at every width; full-width buttons on phones), and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash, and a full-width strip of the menu
@@ -65,9 +65,9 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   (class 43), so the site says "patented brand", not "franchise".
 - Wall: the top section is a dark brick wall like the shopfront banner, with three metal wall lamps (two on phones)
   washing it with warm light; they switch on in turn once the page loads. Drawn in code (vector bricks), no photos.
-- Fire: a bed of glowing coals under the bestsellers (see below) and a few sparks drawn on a canvas that rise from it,
-  flicker and fade; the mouse pushes sparks aside and carries a faint warm light. The animation pauses when the top of
-  the page is off screen or the tab is hidden. All motion stops for visitors who turn on "reduce motion".
+- Fire: slow drifting heat glow along the bottom of the top section and fine embers drawn on a canvas that rise, flicker
+  and fade; the mouse pushes embers aside and carries a faint warm light. The animation pauses when the top of the page
+  is off screen or the tab is hidden. All motion stops for visitors who turn on "reduce motion".
 - Interaction: buttons lift on hover and press on click, menu-bar links draw a yellow underline, dish cards lift and their
   + turns, added dishes fly to the cart as a small burger token, the count on a card pops, menu rows fade at the edge
   where more dishes are and can be dragged sideways with a mouse, "/" jumps to search, the loyalty card has a light that
@@ -76,15 +76,16 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   cart it becomes "Savatdan olib tashlash" and removes it.
 - After a Telegram login the page waits for the account data before showing the stamps (no brief "0 stamps").
 - Below the top section (the shop at night): the menu, the ordering steps and the branches are dark now, so the page
-  reads as one place: outside wall, counter, street. Section titles are set large in Lilita One (the wordmark's face;
-  it has no Cyrillic, so Russian titles fall back to heavy Rubik) with no small red label above and no yellow bar under. Menu: dark dish cards whose edges catch a warm light that follows the
-  mouse along a row; prices in red, the + in yellow; the category bar is clear at the top of the menu and turns into a frosted strip
+  reads as one place: outside wall, counter, street. Section titles are set in Unbounded (the slogan's face) with no
+  small red label above and no yellow bar under. Menu: dark dish cards whose edges catch a warm light that follows the
+  mouse along a row; prices in yellow; the category bar is clear at the top of the menu and turns into a frosted strip
   once it sticks under the header. Ordering steps: three coals joined by a fuse that burns from 1 to 3 once when the
   steps come into view (vertical on phones). Branches: the brick wall and lamps again, one lamp over each branch,
   switching on when the section comes into view; "open now" is a small green light; the route button is yellow.
   With reduced motion the fuse and lamps are simply on.
 - Day and night mode: a sun/moon button in the header (next to the languages). Night is the dark look above. Day: the
-  top section and the branches show a red brick wall in daylight at full strength (lamps off, sparks softer), and the menu and steps sit on off-white cream with cream cards. The choice is remembered on
+  top section and the branches show a red brick wall in daylight at full strength (lamps off, embers softer, the main
+  button turns yellow), and the menu and steps sit on off-white cream with cream cards. The choice is remembered on
   the device; until someone picks, the page follows the phone or computer's light/dark setting. The header stays dark
   in both. On screens under 375 px the small header wordmark hides (the burger icon stays) to make room for the button.
 - Day mode lettering: the light text in the top section (slogan, owner's line, status, facts, menu strip, the
@@ -98,13 +99,4 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   header's own links fade in once the row is out of view, so the links never show twice.
 - Hero lines (the slogan "Xaqiqiy cho‘g‘ taftini xis qil" and the 4-year pitch) are set in Vollkorn 600, a sturdy
   warm serif with Cyrillic, so the ru version matches; lining figures. Loaded from Google Fonts with the others.
-- Bestsellers in the top section: the dishes named in `"bestsellers"` in `restaurant.json` (exact menu names, up to 4,
-  each with a drawing in the logo's style: `burger`, `big` or `non`; the build stops if a name is not in the menu).
-  A card shows the drawing, name, ingredients, price and a yellow "Qo‘shish" button that turns into a − n + counter
-  (down to 0); tapping the dish opens its window to take out ingredients. Desktop: a row across the bottom of the top
-  section under the text and the loyalty card. Phones: they swipe sideways after the owner's line, followed by the big
-  yellow "Buyurtma berish" button and the loyalty card. The cards sit on the coal bed (drawn in code: the crevices glow
-  and drift, the hot cores pulse in turn; it stands still with "reduce motion"). Swap the drawings for real photos later.
-- Colours: red for prices and the cart, yellow for the order and add buttons in both modes, coal orange only in the
-  coal glow. Unbounded is no longer loaded.
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.

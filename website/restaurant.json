@@ -7,11 +7,6 @@
     "ru": ["Уже 4 года кормим Андижан, и ни одного недовольного желудка!", "Наши конкуренты тоже это знают.", "Может, они и сами тайком у нас заказывают."],
     "en": ["We’ve been feeding Andijan for 4 years without a single unhappy stomach!", "Our competitors know it too.", "Maybe they secretly order from us as well."]
   },
-  "bestsellers": [
-    {"name": "Cho‘g‘ burger big", "art": "big"},
-    {"name": "Cho‘g‘ burger", "art": "burger"},
-    {"name": "Non Burger cho‘g‘", "art": "non"}
-  ],
   "emoji": "🍔",
   "languages": ["uz", "ru", "en"],
   "staff_language": "uz",
