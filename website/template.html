@@ -69,7 +69,7 @@ img,svg{display:block;max-width:100%}
 .brand .burger{width:38px;height:38px}
 .brand .wm{font-size:19px}
 .nav{display:flex;gap:2px;margin-right:8px}
-.nav a{position:relative;text-decoration:none;font-weight:500;font-size:15px;padding:10px 13px;border-radius:999px;color:var(--on-dark-2);transition:color .2s}
+.nav a{position:relative;white-space:nowrap;text-decoration:none;font-weight:500;font-size:15px;padding:10px 13px;border-radius:999px;color:var(--on-dark-2);transition:color .2s}
 .nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;background:var(--cheese);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out)}
 .nav a:hover{color:var(--on-dark)}
 .nav a:hover::after{transform:scaleX(1)}
@@ -79,10 +79,10 @@ img,svg{display:block;max-width:100%}
 .top .nav{transition:opacity .3s,visibility .3s}
 /* tagline: beside the logo on wide screens, a small centered line above the section buttons elsewhere */
 .tagline{display:none;margin:0;max-width:230px;padding-left:14px;border-left:3px solid var(--cheese);font-weight:600;font-size:15.5px;line-height:1.22;letter-spacing:-.005em;color:#fff;text-wrap:balance}
-@media (min-width:1260px){.top .tagline{display:block;margin-right:auto}.top .brand{margin-right:0}}
+@media (min-width:1360px){.top .tagline{display:block;margin-right:auto}.top .brand{margin-right:0}}
 .topnav .tg{flex:0 0 100%;display:block;margin:2px 0 8px;text-align:center;font-weight:600;font-size:clamp(15px,4.2vw,17px);line-height:1.25;letter-spacing:-.005em;color:#fff;text-wrap:balance}
 .topnav .tg .ic{display:inline-block;width:17px;height:17px;margin-right:7px;vertical-align:-2px;color:var(--cheese)}
-@media (min-width:1260px){.topnav .tg{display:none}}
+@media (min-width:1360px){.topnav .tg{display:none}}
 .top:not(.navon) .nav{opacity:0;visibility:hidden}
 /* centered section buttons at the top of the page */
 .topnav{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 20px;background:#1B1D22;border-bottom:1px solid var(--rule-d);color:var(--on-dark)}
@@ -93,6 +93,8 @@ img,svg{display:block;max-width:100%}
 .topnav a[hidden]{display:none}
 @media (max-width:560px){.topnav{gap:6px;padding:12px 12px}.topnav a{padding:0 12px;gap:7px;font-size:14px}.topnav a .ic{width:15px;height:15px}}
 @media (max-width:380px){.topnav a{padding:0 10px;font-size:13.5px}}
+/* uz: the long "how to order" label takes its own row under the two short buttons on phones */
+@media (max-width:560px){html[lang=uz] .topnav a[href="#how"]{order:3}}
 .langs{display:flex;background:rgba(255,255,255,.07);border-radius:999px;padding:3px}
 .langs button{background:none;border:0;padding:0 9px;min-height:32px;font-weight:600;font-size:12.5px;letter-spacing:.03em;border-radius:999px;color:var(--on-dark-2);min-width:36px;transition:background .2s,color .2s}
 .langs button:hover{color:var(--on-dark)}
@@ -773,7 +775,7 @@ var SHOP = __SHOP__;
 
 /* ===== Words ===== */
 var TX = {
- uz:{cart:"Savat",tmShort:"Patentlangan brend",tmLong:"CHO‘G‘ savdo belgisi O‘zbekiston Respublikasi Adliya vazirligida ro‘yxatdan o‘tgan. Guvohnoma № {n}.",prev:"Oldingi",next:"Keyingi",navMenu:"Menyu",navClub:"Sodiqlik",clubT:"Muhr to‘plang — chegirma oling",sigT:"Firma taomi",navHow:"Qanday buyurtma",navBr:"Filiallar",
+ uz:{cart:"Savat",tmShort:"Patentlangan brend",tmLong:"CHO‘G‘ savdo belgisi O‘zbekiston Respublikasi Adliya vazirligida ro‘yxatdan o‘tgan. Guvohnoma № {n}.",prev:"Oldingi",next:"Keyingi",navMenu:"Menyu",navClub:"Sodiqlik",clubT:"Muhr to‘plang — chegirma oling",sigT:"Firma taomi",navHow:"Qanday buyurtma berish",navBr:"Filiallar",
   openUntil:"Hozir ochiq · {t} gacha",closedOpens:"Hozir yopiq · {t} da ochiladi",
   tag:"Issiq. Sersuv. Hozir.",lede:"Burger, hot-dog, lavash va non burger. Taomni tanlang, keraksiz tarkibini olib tashlang — buyurtmani Telegram bot yakunlaydi.",
   seeMenu:"Menyuni ko‘rish",callUs:"Filiallar va telefonlar",fHours:"Har kuni {t}",fBr:"{n} ta filial",fCash:"Naqd to‘lov",

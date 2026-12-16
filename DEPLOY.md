@@ -94,7 +94,7 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   header with a yellow accent bar on screens 1260 px and wider; on narrower screens a centered line with a small yellow
   flame at the top, above the section buttons.
 - Night mode loyalty card: lamplit brushed gold with dark lettering (day mode keeps the dark card).
-- Section buttons: a centered row under the header at the top of the page (Menyu, Qanday buyurtma, Filiallar,
+- Section buttons: a centered row under the header at the top of the page (Menyu, Qanday buyurtma berish, Filiallar,
   each with a small yellow icon; the loyalty link was taken out of the row and the header links). It scrolls away with the page; on desktop the
   header's own links fade in once the row is out of view, so the links never show twice.
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.
