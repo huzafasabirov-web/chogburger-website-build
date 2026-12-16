@@ -90,7 +90,14 @@ function clean_phone(string $p): ?string {
 // Keep these numbers the same as "loyalty" in the bot's restaurant.json (override in config.php).
 function loyalty_cfg(): array {
     $d = ['min_order' => 50000, 'stamps' => 5, 'discount' => 30000, 'redeem_min' => 50000, 'timezone' => 'Asia/Tashkent'];
-    return array_merge($d, (array)(cfg()['loyalty'] ?? []));
+    $site = [];   // the numbers the owner set in the admin panel win
+    try {
+        if (is_file(__DIR__ . '/site/restaurant.json')) {
+            require_once __DIR__ . '/_site.php';
+            $site = (array)(site_current()['data']['restaurant']['loyalty'] ?? []);
+        }
+    } catch (Throwable $e) { error_log('cg loyalty: ' . $e->getMessage()); }
+    return array_merge($d, (array)(cfg()['loyalty'] ?? []), $site);
 }
 
 // Same rule as Shop.loyalty_state() in the bot's logic.py. $rows: status, data (JSON), created.

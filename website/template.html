@@ -326,6 +326,9 @@ img,svg{display:block;max-width:100%}
 .dish:hover .plus{background:var(--red-d)}
 .dish.in .plus{background:var(--bone);color:var(--ink);font-weight:700;font-size:14px;padding:0 12px}
 .nofound{padding:40px 0;color:var(--smoke);font-size:17px}
+.dish.off{cursor:default;opacity:.55}
+.dish.off:hover{transform:none;box-shadow:inset 0 0 0 1px var(--hair)}
+.dish.off .row{min-height:44px}
 
 /* ---------- loyalty card (in the hero) ---------- */
 .loy{position:relative;border-radius:var(--r-lg);padding:26px 26px 22px;color:var(--on-dark);overflow:hidden;background:linear-gradient(150deg,var(--dark-3),var(--dark-2) 65%);
@@ -790,7 +793,7 @@ var TX = {
   brEy:"Bizni toping",brT:"Filiallar",hours:"Ish vaqti",deliv:"Yetkazib berish",route:"Yandex: yo‘l",map:"Xaritada",call:"Qo‘ng‘iroq",
   bOpen:"Hozir ochiq",bClosed:"Hozir yopiq",dOn:"Yetkazib beriladi",dOff:"Yetkazib berish yo‘q",
   footHours:"Har kuni {o}. Yetkazib berish {d}.",fContact:"Telefonlar",fFollow:"Biz bilan",
-  ingT:"Tarkibi",ingHint:"Olib tashlash uchun bosing",ingNone:"Bu taomni o‘zgartirib bo‘lmaydi",fixedT:"olib bo‘lmaydi",qtyT:"Miqdori",addN:"Savatga qo‘shish",addS:"Qo‘shish",dishesN:"{n} ta taom",fromP:"{p}dan",update:"Savatni yangilash",priceBranch:"Narxi filialda",
+  ingT:"Tarkibi",ingHint:"Olib tashlash uchun bosing",ingNone:"Bu taomni o‘zgartirib bo‘lmaydi",fixedT:"olib bo‘lmaydi",qtyT:"Miqdori",addN:"Savatga qo‘shish",addS:"Qo‘shish",dishesN:"{n} ta taom",fromP:"{p}dan",update:"Savatni yangilash",priceBranch:"Narxi filialda",soldOut:"Hozir yo‘q",
   without:"Olib tashlansin",added:"Savatga qo‘shildi",updated:"Savat yangilandi",
   emptyT:"Savat bo‘sh",empty:"Menyudan biror mazali narsa tanlang.",total:"Jami",drinksNote:"Ichimliklar narxi filialda qo‘shiladi.",feeNote:"Yetkazib berish narxi alohida, uni filial aytadi.",
   order:"Telegram orqali buyurtma berish",orderHint:"Telegram ochiladi va savatingiz botga o‘tadi.",orCall:"Yoki qo‘ng‘iroq qiling",
@@ -815,7 +818,7 @@ var TX = {
   brEy:"Где нас найти",brT:"Филиалы",hours:"Часы работы",deliv:"Доставка",route:"Маршрут в Яндекс",map:"На карте",call:"Позвонить",
   bOpen:"Открыто",bClosed:"Закрыто",dOn:"Доставка работает",dOff:"Доставки сейчас нет",
   footHours:"Ежедневно {o}. Доставка {d}.",fContact:"Телефоны",fFollow:"Мы на связи",
-  ingT:"Состав",ingHint:"Нажмите, чтобы убрать",ingNone:"Состав этого блюда не меняется",fixedT:"нельзя убрать",qtyT:"Количество",addN:"В корзину",addS:"Добавить",dishesN:"Блюд: {n}",fromP:"от {p}",update:"Обновить корзину",priceBranch:"Цена в филиале",
+  ingT:"Состав",ingHint:"Нажмите, чтобы убрать",ingNone:"Состав этого блюда не меняется",fixedT:"нельзя убрать",qtyT:"Количество",addN:"В корзину",addS:"Добавить",dishesN:"Блюд: {n}",fromP:"от {p}",update:"Обновить корзину",priceBranch:"Цена в филиале",soldOut:"Нет в наличии",
   without:"Без",added:"Добавлено в корзину",updated:"Корзина обновлена",
   emptyT:"Корзина пуста",empty:"Выберите что-нибудь вкусное в меню.",total:"Итого",drinksNote:"Цена напитков добавится в филиале.",feeNote:"Стоимость доставки отдельно, её сообщит филиал.",
   order:"Заказать через Telegram",orderHint:"Откроется Telegram, и корзина перейдёт в бота.",orCall:"Или позвоните",
@@ -840,7 +843,7 @@ var TX = {
   brEy:"Find us",brT:"Branches",hours:"Opening hours",deliv:"Delivery",route:"Yandex route",map:"On the map",call:"Call",
   bOpen:"Open now",bClosed:"Closed now",dOn:"Delivering now",dOff:"Not delivering now",
   footHours:"Every day {o}. Delivery {d}.",fContact:"Phones",fFollow:"Follow us",
-  ingT:"Ingredients",ingHint:"Tap to remove",ingNone:"This one comes as it is",fixedT:"can’t be removed",qtyT:"Quantity",addN:"Add to cart",addS:"Add",dishesN:"{n} dishes",fromP:"from {p}",update:"Update cart",priceBranch:"Price at the branch",
+  ingT:"Ingredients",ingHint:"Tap to remove",ingNone:"This one comes as it is",fixedT:"can’t be removed",qtyT:"Quantity",addN:"Add to cart",addS:"Add",dishesN:"{n} dishes",fromP:"from {p}",update:"Update cart",priceBranch:"Price at the branch",soldOut:"Sold out",
   without:"Without",added:"Added to cart",updated:"Cart updated",
   emptyT:"Your cart is empty",empty:"Pick something tasty from the menu.",total:"Total",drinksNote:"Drink prices are added at the branch.",feeNote:"The delivery fee is extra; the branch tells you the amount.",
   order:"Order through Telegram",orderHint:"Telegram opens and your cart moves to the bot.",orCall:"Or give us a call",
@@ -882,11 +885,14 @@ var reduceMQ=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{m
 /* ===== Menu model. Cart key: "<cat>-<item>" or "<cat>-<item>.<removed ingredient letters>" ===== */
 function baseOf(k){return String(k).split(".")[0]}
 function itemOf(k){var a=baseOf(k).split("-");var c=MENU[+a[0]];return c&&a.length===2&&/^\d+$/.test(a[0])&&/^\d+$/.test(a[1])?c.items[+a[1]]||null:null}
+function canOrder(it){return !!it&&!it.hidden&&!it.off}
+function shown(it){return !!it&&!it.hidden}
+function catShown(c){return !c.hidden&&c.items.some(shown)}
 function isFixed(key){return !!(ING[key]&&ING[key].fixed)}
 function ingName(key){return ING[key]?loc(ING[key]):key}
 function rmOf(k){var p=String(k).split(".")[1]||"";return p.split("").map(function(c){return AZ.indexOf(c)})}
 function validKey(k){
-  var it=itemOf(k);if(!it)return false;
+  var it=itemOf(k);if(!canOrder(it))return false;
   var p=String(k).split(".");if(p.length>2)return false;if(p.length===1)return true;if(!SHOP.mods)return false;
   if(!/^[a-z]+$/.test(p[1]))return false;
   var prev=-1,ok=true;rmOf(k).forEach(function(i){if(i<=prev||i>=it.ing.length||isFixed(it.ing[i]))ok=false;prev=i});
@@ -897,7 +903,7 @@ function modsText(k){var it=itemOf(k),r=rmOf(k);if(!it||!r.length)return "";retu
 function ingList(it,rm){return (it.ing||[]).filter(function(_,i){return !rm||rm.indexOf(i)<0}).map(ingName).join(", ")}
 
 /* ===== Cart ===== */
-function lines(){return order.filter(function(k){return cart[k]>0&&itemOf(k)}).map(function(k){return [k,itemOf(k),cart[k]]})}
+function lines(){return order.filter(function(k){return cart[k]>0&&canOrder(itemOf(k))}).map(function(k){return [k,itemOf(k),cart[k]]})}
 function totals(){var n=0,s=0,un=false;lines().forEach(function(l){n+=l[2];if(l[1].price)s+=l[1].price*l[2];else un=true});return {n:n,s:s,un:un}}
 function save(){var o={};order.forEach(function(k){if(cart[k]>0)o[k]=cart[k]});store("cg_cart",JSON.stringify(o))}
 function setQty(k,n){n=Math.max(0,Math.min(MAXQ,n|0));if(n){if(!(k in cart))order.push(k);cart[k]=n}else{delete cart[k];order=order.filter(function(x){return x!==k})}save();refresh()}
@@ -949,13 +955,15 @@ function renderStatic(){
 function renderMenu(){
   var cats="",body="";
   MENU.forEach(function(c,ci){
-    var id="c"+ci;
-    cats+='<a href="#'+id+'" data-c="'+id+'">'+esc(loc(c.names))+" <small>"+c.items.length+"</small></a>";
-    body+='<section class="sec" id="'+id+'" aria-labelledby="h'+id+'"><div class="sec-h"><h3 id="h'+id+'">'+esc(loc(c.names))+'</h3><span class="cnt">'+c.items.length+'</span><p class="meta"><span>'+esc(fill(t("dishesN"),{n:c.items.length}))+"</span>"+(function(){var ps=c.items.map(function(x){return x.price}).filter(Boolean);return ps.length?"<span>"+esc(fill(t("fromP"),{p:sum(Math.min.apply(null,ps))}))+"</span>":""})()+"</p>"+
+    if(!catShown(c))return;
+    var id="c"+ci,vis=c.items.filter(shown);
+    cats+='<a href="#'+id+'" data-c="'+id+'">'+esc(loc(c.names))+" <small>"+vis.length+"</small></a>";
+    body+='<section class="sec" id="'+id+'" aria-labelledby="h'+id+'"><div class="sec-h"><h3 id="h'+id+'">'+esc(loc(c.names))+'</h3><span class="cnt">'+vis.length+'</span><p class="meta"><span>'+esc(fill(t("dishesN"),{n:vis.length}))+"</span>"+(function(){var ps=c.items.filter(canOrder).map(function(x){return x.price}).filter(Boolean);return ps.length?"<span>"+esc(fill(t("fromP"),{p:sum(Math.min.apply(null,ps))}))+"</span>":""})()+"</p>"+
       '<div class="arrows"><button type="button" class="prev" data-scroll="r'+ci+'" data-dir="-1" aria-label="'+esc(t("prev"))+'"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" class="next" data-scroll="r'+ci+'" data-dir="1" aria-label="'+esc(t("next"))+'"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>'+
       '<div class="rail" id="r'+ci+'">';
     c.items.forEach(function(it,ii){
-      var k=ci+"-"+ii;
+      var k=ci+"-"+ii;if(!shown(it))return;
+      if(it.off){body+='<div class="dish off" data-off="'+k+'"><span class="nm">'+esc(loc(it.name))+'</span><span class="ing">'+esc(ingList(it))+'</span><span class="row"><span class="price tbd">'+esc(t("soldOut"))+"</span></span></div>";return}
       body+='<button type="button" class="dish" data-k="'+k+'"><span class="nm">'+esc(loc(it.name))+'</span><span class="ing">'+esc(ingList(it))+'</span>'+
         '<span class="row">'+(it.price?'<span class="price">'+money(it.price)+"<small>"+t("sum")+"</small></span>":'<span class="price tbd">'+t("priceBranch")+"</span>")+
         '<span class="plus" aria-hidden="true"></span></span></button>';
@@ -963,7 +971,7 @@ function renderMenu(){
     body+="</div></section>";
   });
   $("cats").innerHTML=cats;$("menuBody").innerHTML=body;applySearch();
-  var one=MENU.map(function(c){return "<span>"+esc(loc(c.names))+"</span>"}).join("");
+  var one=MENU.filter(catShown).map(function(c){return "<span>"+esc(loc(c.names))+"</span>"}).join("");
   var tr=$("marqT");tr.innerHTML=one+one+one+one;
   tr.style.setProperty("--dur",Math.max(24,Math.round(tr.scrollWidth/2/50))+"s");
   document.querySelectorAll(".rail").forEach(function(r){r.addEventListener("scroll",arrows,{passive:true})});arrows();
@@ -988,7 +996,7 @@ function applySearch(){
   MENU.forEach(function(c,ci){
     var vis=0;
     c.items.forEach(function(it,ii){
-      var el=document.querySelector('.dish[data-k="'+ci+"-"+ii+'"]');if(!el)return;
+      var k=ci+"-"+ii,el=document.querySelector('.dish[data-k="'+k+'"],.dish[data-off="'+k+'"]');if(!el)return;
       var hay=(loc(it.name)+" "+ingList(it)+" "+loc(c.names)).toLowerCase(),show=!q||hay.indexOf(q)>=0;
       el.hidden=!show;if(show)vis++;
     });
@@ -1040,7 +1048,7 @@ function refresh(){
   var bar=$("bar");bar.classList.toggle("off",!tt.n||!!open);bar.setAttribute("aria-hidden",tt.n&&!open?"false":"true");bar.tabIndex=tt.n&&!open?0:-1;
   $("barN").textContent=tt.n+" "+t("items");
   $("barT").textContent=tt.s?sum(tt.s):t("cart");
-  document.querySelectorAll(".dish").forEach(function(d){var k=d.dataset.k,n=countBase(k),p=d.querySelector(".plus");d.classList.toggle("in",!!n);p.innerHTML=n?"×"+n:'<svg><use href="#i-plus"/></svg><em>'+esc(t("addS"))+"</em>";if(seenN[k]!=null&&seenN[k]!==n&&n&&!reduceMQ.matches){p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")}seenN[k]=n});
+  document.querySelectorAll(".dish[data-k]").forEach(function(d){var k=d.dataset.k,n=countBase(k),p=d.querySelector(".plus");d.classList.toggle("in",!!n);p.innerHTML=n?"×"+n:'<svg><use href="#i-plus"/></svg><em>'+esc(t("addS"))+"</em>";if(seenN[k]!=null&&seenN[k]!==n&&n&&!reduceMQ.matches){p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")}seenN[k]=n});
   if(!$("cartSheet").hidden)renderCart();
 }
 function renderCart(){
@@ -1075,7 +1083,7 @@ function renderCart(){
 /* ===== Dish sheet ===== */
 var D={base:null,rm:[],q:1,edit:null};
 function openDish(k,editKey){
-  var it=itemOf(k);if(!it)return;
+  var it=itemOf(k);if(!canOrder(it))return;
   D.base=baseOf(k);D.rm=editKey?rmOf(editKey):[];D.q=editKey?cart[editKey]||1:1;D.edit=editKey||null;
   $("dName").textContent=loc(it.name);
   $("dPrice").className="price"+(it.price?"":" tbd");$("dPrice").innerHTML=it.price?money(it.price)+"<small>"+t("sum")+"</small>":esc(t("priceBranch"));

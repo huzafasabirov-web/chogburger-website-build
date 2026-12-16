@@ -13,3 +13,7 @@ website/undefined/
 
 # local preview copies of the built page
 chogburger-preview-*.html
+
+# copies of the page template, menu and settings that the admin panel publishes from (made at deploy)
+website/api/site/template.html
+website/api/site/*.json

@@ -36,9 +36,10 @@ for k in ("name", "bot_username", "branches"):
     if not r.get(k):
         fail(f"restaurant.json needs '{k}'")
 
-cats = [{"key": c.get("key", ""), "names": c["names"], "emoji": c.get("emoji", "🍽"),
+flags = lambda x: {k: True for k in ("hidden", "off") if x.get(k)}   # hidden: never shown; off: sold out
+cats = [{"key": c.get("key", ""), "names": c["names"], "emoji": c.get("emoji", "🍽"), **flags(c),
          "items": [{"name": it["name"], "price": it.get("price", 0), "emoji": it.get("emoji", c.get("emoji", "")),
-                    "ing": it.get("ing", [])} for it in c["items"]]}
+                    "ing": it.get("ing", []), **flags(it)} for it in c["items"]]}
         for c in m["categories"]]
 
 # Ingredient choices and the loyalty discount need bot v9 on the server. Until it runs, keep "bot_v9": false.

@@ -5,38 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Cho‘g‘ Burger — admin</title>
-<meta name="theme-color" content="#F5C72C">
+<meta name="theme-color" content="#191B1F">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B1A10'/%3E%3Ccircle cx='32' cy='34' r='13' fill='%23F5C72C'/%3E%3Ccircle cx='32' cy='34' r='5' fill='%23FF7A1A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Onest:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--mustard:#F5C72C;--ketchup:#C4271C;--ink:#2B1A10;--ink-2:#6B5544;--paper:#FFFFFF;--line:#EDE4CF;--soft:#FBF4DF;
-  --disp:"Unbounded",system-ui,sans-serif;--body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+:root{--mustard:#F2C94C;--ketchup:#D42A25;--ink:#191B1F;--ink-2:#5C5F66;--paper:#FFFFFF;--line:#E7E3D8;--soft:#F5F2EA;
+  --disp:"Rubik",system-ui,sans-serif;--body:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--logo:"Lilita One","Rubik",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--soft);color:var(--ink);font:400 15.5px/1.5 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ketchup);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-.top{background:var(--mustard);border-bottom:2px solid var(--ink);position:sticky;top:0;z-index:5}
+.top{background:var(--ink);color:#fff;border-bottom:3px solid var(--mustard);position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:58px;flex-wrap:wrap}
-.brand{font:800 16px var(--disp);letter-spacing:-.02em;margin-right:auto;text-decoration:none}
-.brand small{font:600 13px var(--body);margin-left:8px;color:var(--ink-2)}
-.langs{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.brand{font:400 21px var(--logo);letter-spacing:.01em;margin-right:auto;text-decoration:none;color:var(--mustard)}
+.brand small{font:600 13px var(--body);margin-left:10px;color:#C9CBD1;letter-spacing:0}
+.langs{display:flex;border:2px solid #4A4D55;border-radius:999px;overflow:hidden}
 .langs button{background:none;border:0;padding:5px 9px;font-weight:600;font-size:13px;cursor:pointer}
-.langs button[aria-pressed=true]{background:var(--ink);color:var(--mustard)}
+.langs button[aria-pressed=true]{background:var(--mustard);color:var(--ink)}
 .who{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:9px 16px;font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:var(--paper)}
 .btn.red{background:var(--ketchup);border-color:var(--ketchup);color:#fff}
 .btn.sm{padding:6px 12px;font-size:14px}
+.top .btn{background:none;border-color:#4A4D55;color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
 .tabs{display:flex;gap:6px;margin:18px 0 14px;flex-wrap:wrap}
 .tabs button{border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--mustard)}
-.panel{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:16px}
-h2{font:800 1.15rem var(--disp);letter-spacing:-.02em;margin:0 0 12px}
+.panel{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 rgba(25,27,31,.04);border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font:700 1.15rem var(--disp);letter-spacing:-.01em;margin:0 0 12px}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat .v{font:800 1.7rem/1.1 var(--disp);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .v{font:700 1.7rem/1.1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat .l{color:var(--ink-2);font-size:14px;margin-top:4px}
 .stat.hot .v{color:var(--ketchup)}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
@@ -61,13 +63,83 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .col.today:hover .tip{background:var(--ink);color:#fff}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;text-align:center;font-size:12.5px;color:var(--ink-2);margin-top:6px;font-variant-numeric:tabular-nums}
 .gate{max-width:460px;margin:60px auto;text-align:left}
-.gate h1{font:800 1.6rem/1.15 var(--disp);letter-spacing:-.03em;margin:0 0 10px}
+.gate h1{font:700 1.6rem/1.15 var(--disp);letter-spacing:-.02em;margin:0 0 10px}
 .wait{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:12px;margin:12px 0}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid #E6D9B8;border-top-color:var(--ketchup);animation:sp 1s linear infinite;flex:0 0 auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.col .tip{transition:none}}
 .warn{background:#FFF0D6;border-left:4px solid #FF7A1A;padding:10px 12px;border-radius:8px;margin:12px 0}
 .items{color:var(--ink-2);font-size:13.5px;margin-top:2px}
+/* ----- content editor ----- */
+.tabs .sep{width:1px;background:var(--line);margin:4px 6px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f>span{font-size:13px;font-weight:600;color:var(--ink-2)}
+.f input,.f textarea,.chips select{font:inherit;color:inherit;border:1.5px solid #D5D1C6;border-radius:10px;padding:9px 11px;background:#fff;width:100%;min-width:0}
+.f textarea{resize:vertical;min-height:132px;line-height:1.45}
+.f input:focus,.f textarea:focus,.chips select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(242,201,76,.55)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+@media (max-width:760px){.grid3,.grid2{grid-template-columns:1fr}}
+.check{display:inline-flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;min-height:36px}
+.check input{width:18px;height:18px;accent-color:var(--ketchup);margin:0}
+.hint{font-size:13.5px;color:var(--ink-2);margin:-4px 0 12px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cchips button{border:1.5px solid #D5D1C6;background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer}
+.cchips button small{color:var(--ink-2);font-weight:500;margin-left:3px}
+.cchips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cchips button[aria-pressed=true] small{color:var(--mustard)}
+.cchips button.hid{border-style:dashed;color:var(--ink-2)}
+.cchips button.add{border-style:dashed;background:none}
+.dhead,.drow{display:grid;grid-template-columns:minmax(0,1fr) 150px 176px 104px;gap:10px;align-items:center}
+.dhead{font-size:13px;font-weight:600;color:var(--ink-2);padding:0 2px 8px;border-bottom:1px solid var(--line)}
+.dhead small{font-weight:500}
+.dish{border-bottom:1px solid var(--line);padding:12px 0}
+.dish.isoff .drow input{color:var(--ink-2)}
+.pr{position:relative}
+.pr input{padding-right:46px;text-align:right;font-variant-numeric:tabular-nums}
+.pr em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--ink-2);pointer-events:none}
+.seg{display:flex;border:1.5px solid #D5D1C6;border-radius:999px;padding:2px;background:#fff}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:7px 8px;font-weight:600;font-size:14px;cursor:pointer;color:var(--ink-2)}
+.seg button[aria-pressed=true].on{background:#E3F3E8;color:#155F31}
+.seg button[aria-pressed=true].no{background:#FBE3E1;color:#A11E15}
+.lnk{border:0;background:none;padding:6px 4px;font-weight:600;font-size:14px;color:var(--ketchup);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lnk:hover{text-decoration-thickness:2px}
+.dish details{margin-top:8px}
+.dish summary{cursor:pointer;font-size:13.5px;color:var(--ink-2);width:max-content;max-width:100%}
+.dish summary:hover{color:var(--ink)}
+.dish .more{padding:12px 0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:999px;padding:3px 4px 3px 11px;font-size:14px}
+.chip button{border:0;background:none;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:17px;line-height:1;color:var(--ink-2)}
+.chip button:hover{background:#E7E1D0;color:var(--ink)}
+.chips select{width:auto;padding:6px 10px;font-size:14px}
+.addrow{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gone{margin-top:14px}
+.gone summary{cursor:pointer;font-weight:600;color:var(--ink-2)}
+.gone ul{list-style:none;margin:8px 0 0;padding:0}
+.gone li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.irow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+@media (max-width:860px){
+  .dhead{display:none}
+  .drow{grid-template-columns:minmax(0,1fr) 130px;grid-template-areas:"n n" "p s" "d d"}
+  .drow .nmf{grid-area:n}.drow .pr{grid-area:p}.drow .seg{grid-area:s}.drow .lnk{grid-area:d;justify-self:start}
+  .irow{grid-template-columns:1fr 1fr}
+}
+.br{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.br:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.br h3{font:700 1rem var(--disp);margin:0 0 10px}
+.hrs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.hrs input[type=time]{border:1.5px solid #D5D1C6;border-radius:10px;padding:8px 10px;font:inherit;background:#fff;width:auto;flex:0 0 auto}
+@media (max-width:560px){.who{display:none}}
+.hrs input[type=time]:disabled{opacity:.45}
+.edbar{position:sticky;bottom:0;z-index:6;background:var(--ink);color:#fff;border-top:3px solid var(--mustard)}
+.edbar .wrap{display:flex;align-items:center;gap:10px;min-height:62px;flex-wrap:wrap;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.edbar span{margin-right:auto;font-weight:600}
+.edbar span.ok{color:#9BE0B1}.edbar span.err{color:#FFB4AE}
+.edbar .btn{border-color:#4A4D55;background:none;color:#fff}
+.edbar .btn.red{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+.cur{background:var(--mustard);color:var(--ink)}
+.okbox{background:#E8F5EC;border-left:4px solid #2E8B4F;padding:10px 12px;border-radius:8px;margin:0 0 16px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -80,10 +152,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </div></header>
 
 <main class="wrap" id="app"></main>
+<div class="edbar" id="edbar" hidden></div>
 
 <script>
 var TX={
- uz:{admin:"Admin",gateT:"Admin panelga kirish",gateD:"Filial guruhining adminlari va egasi kirishi mumkin. Telegram orqali telefon raqamingizni tasdiqlang.",login:"Telegram orqali kirish",wait:"Telegramda «Raqamni yuborish» tugmasini bosing, so‘ng shu sahifaga qayting.",
+ uz:{tMenu:"Menyu tahriri",tSite:"Sayt sozlamalari",tHist:"Versiyalar",catName:"Bo‘lim nomi",newCat:"+ Yangi bo‘lim",hideCat:"Bo‘limni saytda ko‘rsatmaslik",price:"Narx, so‘m",priceHint:"0 = narxi filialda",avail:"Bor",sold:"Tugadi",more:"Tarjima va tarkib",dele:"O‘chirish",restore:"Qaytarish",deleted:"O‘chirilgan taomlar",addDish:"+ Taom qo‘shish",nUz:"Nomi (o‘zbekcha)",nRu:"Nomi (ruscha)",nEn:"Nomi (inglizcha)",ings:"Tarkibi",addIng:"Tarkib qo‘shish…",ingT:"Masalliqlar",ingD:"Mijoz saytda taomdan olib tashlay oladigan masalliqlar. Qulflangan masalliqni (masalan, bulka) olib tashlab bo‘lmaydi.",fixed:"Qulflangan",newIng:"+ Yangi masalliq",unsaved:"Saqlanmagan o‘zgarishlar bor",cancel:"Bekor qilish",save:"Saqlash va saytga chiqarish",saving:"Saqlanmoqda…",saved:"Saytga chiqdi · versiya {n}",conflict:"Boshqa admin hozirgina o‘zgartirdi. Sahifani yangilang va o‘zgarishni qaytadan kiriting.",saveErr:"Saqlab bo‘lmadi: {e}",needName:"Har bir taom, bo‘lim, masalliq va filialning nomi bo‘lishi kerak.",badHours:"Ish vaqtini to‘liq kiriting (boshlanishi va tugashi).",botNo:"Bot hali saytga ulanmagan: bu yerda o‘zgartirilgan menyu, narx va ish vaqti botga yetib bormaydi. Dasturchi botni yangilashi kerak (DEPLOY.md).",botOk:"Bot oxirgi marta {t} da menyuni oldi (versiya {n}).",botWait:"Bot yangi versiyani bir daqiqa ichida oladi.",texts:"Bosh sahifa matnlari",slogan:"Shior",pitch:"Logotip ostidagi matn",pitchHint:"Har bir gap yangi qatorda. Birinchi qator alohida ko‘rinadi.",seoT:"Google uchun sarlavha",seoD:"Google uchun tavsif",insta:"Instagram (@ belgisisiz)",brT:"Filiallar",phoneL:"Telefon",hoursL:"Ish vaqti",delivL:"Yetkazib berish vaqti",h24:"24 soat",noDeliv:"Yetkazib berish yo‘q",loyT:"Sodiqlik kartasi",loyDisc:"Chegirma, so‘m",loyStamps:"Nechta muhrdan keyin",loyMin:"Muhr uchun eng kam buyurtma, so‘m",loyRedeem:"Chegirma uchun eng kam buyurtma, so‘m (0 = cheklovsiz)",histT:"Saqlangan versiyalar",histD:"Har bir saqlash yangi versiya bo‘ladi. Xato bo‘lsa, oldingi versiyaga qaytaring: sayt darhol o‘sha holatga qaytadi.",ver:"Versiya",by:"Kim",current:"Hozirgi",restoreV:"Shu versiyaga qaytarish",restoreQ:"{n}-versiyaga qaytarilsinmi? Sayt darhol o‘zgaradi.",first:"Boshlang‘ich",fromBot:"Botdan",soldN:"tugagan",lang_uz:"o‘zbekcha",lang_ru:"ruscha",lang_en:"inglizcha",newDish:"Yangi taom",newCatN:"Yangi bo‘lim",hidden:"yashirilgan",badPhone:"Telefon raqamini to‘liq kiriting, masalan +998 94 850 06 60.",badStamps:"Muhrlar soni 1 dan 10 gacha bo‘lishi kerak.",ingDelQ:"Bu masalliq {n} ta taomdan ham olib tashlanadi. Davom etilsinmi?",remove:"Olib tashlash",soldShort:"Tugagan",colName:"Nomi",colState:"Holati",
+  admin:"Admin",gateT:"Admin panelga kirish",gateD:"Filial guruhining adminlari va egasi kirishi mumkin. Telegram orqali telefon raqamingizni tasdiqlang.",login:"Telegram orqali kirish",wait:"Telegramda «Raqamni yuborish» tugmasini bosing, so‘ng shu sahifaga qayting.",
   newLink:"Boshqa havola olish",expired:"Havola muddati o‘tdi. Qaytadan urinib ko‘ring.",net:"Sayt bilan aloqa yo‘q. Qayta urinib ko‘ring.",
   notAdmin:"Bu sahifa faqat filial guruhlari adminlari uchun. Agar siz admin bo‘lsangiz, Telegram guruhida admin qilib qo‘yishlarini so‘rang va qayta kiring.",
   logout:"Chiqish",tSum:"Bugun",tOrd:"Buyurtmalar",tCus:"Mijozlar",ordersToday:"Bugungi buyurtmalar",revenue:"Bugungi tushum",open:"Jarayonda",rejected:"Rad etilgan",accounts:"Saytda akkauntlar",
@@ -94,7 +168,8 @@ var TX={
   phone:"Telefon",name:"Ism",refresh:"Har 30 soniyada yangilanadi. Holatni Telegram guruhida o‘zgartiring.",
   tSal:"Sotuvlar",salAll:"Jami sotuv (butun davr)",salOrders:"Jami buyurtmalar",avg:"O‘rtacha buyurtma",since:"Hisob boshlangan sana",m12:"Oxirgi 12 oy · tushum",byYear:"Yillar bo‘yicha",byMonth:"Oylar bo‘yicha",year:"Yil",month:"Oy",salNote:"Yalpi sotuv: rad etilgan va yuborilmagan buyurtmalarsiz. Yetkazib berish narxi kiritilmagan.",mon:["Yan","Fev","Mar","Apr","May","Iyn","Iyl","Avg","Sen","Okt","Noy","Dek"],
   st:{"new":"Yangi",accepted:"Qabul qilindi",delivering:"Yo‘lda",ready:"Tayyor",done:"Yakunlandi",rejected:"Rad etildi",failed:"Yuborilmadi"}},
- ru:{admin:"Админ",gateT:"Вход в админ-панель",gateD:"Доступ у администраторов групп филиалов и владельца. Подтвердите номер через Telegram.",login:"Войти через Telegram",wait:"В Telegram нажмите «Отправить номер», затем вернитесь на эту страницу.",
+ ru:{tMenu:"Редактор меню",tSite:"Настройки сайта",tHist:"Версии",catName:"Название раздела",newCat:"+ Новый раздел",hideCat:"Не показывать раздел на сайте",price:"Цена, сум",priceHint:"0 = цена в филиале",avail:"Есть",sold:"Нет",more:"Перевод и состав",dele:"Удалить",restore:"Вернуть",deleted:"Удалённые блюда",addDish:"+ Добавить блюдо",nUz:"Название (узб.)",nRu:"Название (рус.)",nEn:"Название (англ.)",ings:"Состав",addIng:"Добавить ингредиент…",ingT:"Ингредиенты",ingD:"Ингредиенты, которые клиент может убрать из блюда на сайте. Закреплённый ингредиент (например, булочку) убрать нельзя.",fixed:"Закреплён",newIng:"+ Новый ингредиент",unsaved:"Есть несохранённые изменения",cancel:"Отменить",save:"Сохранить и опубликовать",saving:"Сохраняем…",saved:"Опубликовано · версия {n}",conflict:"Другой админ только что внёс изменения. Обновите страницу и повторите своё изменение.",saveErr:"Не удалось сохранить: {e}",needName:"У каждого блюда, раздела, ингредиента и филиала должно быть название.",badHours:"Укажите часы работы полностью (начало и конец).",botNo:"Бот ещё не подключён к сайту: изменения меню, цен и часов здесь не дойдут до бота. Разработчик должен обновить бота (DEPLOY.md).",botOk:"Бот последний раз получил меню в {t} (версия {n}).",botWait:"Бот получит новую версию в течение минуты.",texts:"Тексты главной страницы",slogan:"Слоган",pitch:"Текст под логотипом",pitchHint:"Каждое предложение с новой строки. Первая строка выводится отдельно.",seoT:"Заголовок для Google",seoD:"Описание для Google",insta:"Instagram (без @)",brT:"Филиалы",phoneL:"Телефон",hoursL:"Часы работы",delivL:"Часы доставки",h24:"Круглосуточно",noDeliv:"Без доставки",loyT:"Карта лояльности",loyDisc:"Скидка, сум",loyStamps:"Штампов до скидки",loyMin:"Мин. заказ для штампа, сум",loyRedeem:"Мин. заказ для скидки, сум (0 = без минимума)",histT:"Сохранённые версии",histD:"Каждое сохранение — новая версия. Если что-то пошло не так, верните предыдущую: сайт сразу станет прежним.",ver:"Версия",by:"Кто",current:"Текущая",restoreV:"Вернуть эту версию",restoreQ:"Вернуть версию {n}? Сайт изменится сразу.",first:"Исходная",fromBot:"Из бота",soldN:"нет в наличии",lang_uz:"узбекский",lang_ru:"русский",lang_en:"английский",newDish:"Новое блюдо",newCatN:"Новый раздел",hidden:"скрыт",badPhone:"Укажите номер полностью, например +998 94 850 06 60.",badStamps:"Количество штампов — от 1 до 10.",ingDelQ:"Этот ингредиент также уберётся из блюд: {n}. Продолжить?",remove:"Убрать",soldShort:"Нет",colName:"Название",colState:"Статус",
+  admin:"Админ",gateT:"Вход в админ-панель",gateD:"Доступ у администраторов групп филиалов и владельца. Подтвердите номер через Telegram.",login:"Войти через Telegram",wait:"В Telegram нажмите «Отправить номер», затем вернитесь на эту страницу.",
   newLink:"Получить новую ссылку",expired:"Ссылка устарела. Попробуйте ещё раз.",net:"Нет связи с сайтом. Попробуйте ещё раз.",
   notAdmin:"Эта страница только для администраторов групп филиалов. Если вы администратор, попросите назначить вас админом в Telegram-группе и войдите снова.",
   logout:"Выйти",tSum:"Сегодня",tOrd:"Заказы",tCus:"Клиенты",ordersToday:"Заказов сегодня",revenue:"Выручка сегодня",open:"В работе",rejected:"Отклонено",accounts:"Аккаунтов на сайте",
@@ -105,7 +180,8 @@ var TX={
   phone:"Телефон",name:"Имя",refresh:"Обновляется каждые 30 секунд. Статус меняйте в Telegram-группе.",
   tSal:"Продажи",salAll:"Всего продаж (за всё время)",salOrders:"Всего заказов",avg:"Средний заказ",since:"Учёт ведётся с",m12:"Последние 12 месяцев · выручка",byYear:"По годам",byMonth:"По месяцам",year:"Год",month:"Месяц",salNote:"Валовые продажи: без отклонённых и неотправленных заказов. Стоимость доставки не включена.",mon:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],
   st:{"new":"Новый",accepted:"Принят",delivering:"В пути",ready:"Готов",done:"Завершён",rejected:"Отклонён",failed:"Не отправлен"}},
- en:{admin:"Admin",gateT:"Log in to the admin panel",gateD:"Open to admins of the branch staff groups and the owner. Confirm your phone number through Telegram.",login:"Log in with Telegram",wait:"In Telegram, tap “Share number”, then come back to this page.",
+ en:{tMenu:"Menu editor",tSite:"Site settings",tHist:"Versions",catName:"Section name",newCat:"+ New section",hideCat:"Don’t show this section on the site",price:"Price, UZS",priceHint:"0 = price at the branch",avail:"Available",sold:"Sold out",more:"Translations and ingredients",dele:"Delete",restore:"Restore",deleted:"Deleted dishes",addDish:"+ Add a dish",nUz:"Name (Uzbek)",nRu:"Name (Russian)",nEn:"Name (English)",ings:"Ingredients",addIng:"Add an ingredient…",ingT:"Ingredients",ingD:"Ingredients customers can take out of a dish on the site. A locked one (the bun, for example) can’t be taken out.",fixed:"Locked",newIng:"+ New ingredient",unsaved:"You have unsaved changes",cancel:"Discard",save:"Save and publish",saving:"Saving…",saved:"Published · version {n}",conflict:"Another admin just made changes. Reload the page and make your change again.",saveErr:"Couldn’t save: {e}",needName:"Every dish, section, ingredient and branch needs a name.",badHours:"Enter the full opening hours (start and end).",botNo:"The bot isn’t connected to the site yet: menu, price and hours changes made here won’t reach the bot. Your developer needs to update the bot (DEPLOY.md).",botOk:"The bot last fetched the menu at {t} (version {n}).",botWait:"The bot picks up the new version within a minute.",texts:"Home page texts",slogan:"Slogan",pitch:"Text under the logo",pitchHint:"One sentence per line. The first line is shown on its own.",seoT:"Title for Google",seoD:"Description for Google",insta:"Instagram (without @)",brT:"Branches",phoneL:"Phone",hoursL:"Opening hours",delivL:"Delivery hours",h24:"24 hours",noDeliv:"No delivery",loyT:"Loyalty card",loyDisc:"Discount, UZS",loyStamps:"Stamps needed",loyMin:"Minimum order for a stamp, UZS",loyRedeem:"Minimum order for the discount, UZS (0 = none)",histT:"Saved versions",histD:"Every save is a new version. If something went wrong, go back to an earlier one: the site changes back right away.",ver:"Version",by:"Who",current:"Current",restoreV:"Go back to this version",restoreQ:"Go back to version {n}? The site changes right away.",first:"Initial",fromBot:"From the bot",soldN:"sold out",lang_uz:"Uzbek",lang_ru:"Russian",lang_en:"English",newDish:"New dish",newCatN:"New section",hidden:"hidden",badPhone:"Enter the full phone number, for example +998 94 850 06 60.",badStamps:"Stamps must be between 1 and 10.",ingDelQ:"This ingredient will also be taken out of {n} dishes. Continue?",remove:"Remove",soldShort:"Sold out",colName:"Name",colState:"Status",
+  admin:"Admin",gateT:"Log in to the admin panel",gateD:"Open to admins of the branch staff groups and the owner. Confirm your phone number through Telegram.",login:"Log in with Telegram",wait:"In Telegram, tap “Share number”, then come back to this page.",
   newLink:"Get a new link",expired:"The link expired. Please try again.",net:"Can’t reach the website. Please try again.",
   notAdmin:"This page is only for admins of the branch staff groups. If you should have access, ask to be made an admin in the Telegram group, then log in again.",
   logout:"Log out",tSum:"Today",tOrd:"Orders",tCus:"Customers",ordersToday:"Orders today",revenue:"Revenue today",open:"In progress",rejected:"Rejected",accounts:"Website accounts",
@@ -154,9 +230,13 @@ function startPoll(){stopPoll();var n=0;pollT=setInterval(function(){if(++n>360)
 function stopPoll(){if(pollT){clearInterval(pollT);pollT=null}}
 
 // ----- panel -----
-function tabs(){return '<div class="tabs" role="tablist">'+[["sum","tSum"],["sal","tSal"],["ord","tOrd"],["cus","tCus"]].map(function(x){return '<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(TAB===x[0])+'">'+t(x[1])+'</button>'}).join("")+'</div>'}
+function tabs(){var b=function(x){return '<button type="button" role="tab" data-tab="'+x[0]+'" aria-selected="'+(TAB===x[0])+'">'+t(x[1])+'</button>'};
+  return '<div class="tabs" role="tablist">'+[["sum","tSum"],["sal","tSal"],["ord","tOrd"],["cus","tCus"]].map(b).join("")+'<span class="sep" aria-hidden="true"></span>'+[["menu","tMenu"],["site","tSite"],["hist","tHist"]].map(b).join("")+'</div>'}
 function show(){
   chrome();var h=tabs();
+  if(EDT[TAB]){var y=window.scrollY;$("app").innerHTML=h+edHTML();window.scrollTo(0,y);bar();
+    if(FOCUS){var f=document.querySelector('[data-p="'+FOCUS+'"]');FOCUS=null;if(f)f.focus()}return}
+  bar();
   if(TAB==="sum")h+=sumHTML();if(TAB==="ord")h+=ordHTML();if(TAB==="cus")h+=cusHTML();if(TAB==="sal")h+=salHTML();
   $("app").innerHTML=h+'<p class="muted" style="font-size:13.5px">'+t("refresh")+'</p>';
 }
@@ -236,24 +316,234 @@ function cusHTML(){
     '</table></div><p class="muted" style="font-size:13.5px">'+d.customers.length+' / '+d.count+' '+t("shown")+'</p></div>';
 }
 
+// ----- content editor: menu, site settings, versions (api/content.php) -----
+// Dishes and sections keep their places for good: the bot and old cart links find dishes by position.
+// So "delete" hides a dish that was already saved, and new dishes and sections go at the end.
+var EDT={menu:1,site:1,hist:1},ED=null,CC=0,OPEN={},SAVING=false,EMSG=null,FOCUS=null,LANGS=["uz","ru","en"];
+var LOY0={min_order:50000,stamps:5,discount:30000,redeem_min:50000};
+function fill(s,o){return String(s).replace(/\{(\w+)\}/g,function(m,k){return o[k]==null?m:o[k]})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function lu(v){return v==null?"":typeof v==="string"?v:(v[L]||v.uz||"")}
+function getP(o,p){p.split(".").forEach(function(k){o=o==null?undefined:o[k]});return o}
+function setP(o,p,v){var ks=p.split("."),last=ks.pop();ks.forEach(function(k){if(o[k]==null)o[k]={};o=o[k]});if(v===undefined)delete o[last];else o[last]=v}
+function locObj(v){return typeof v==="string"?{uz:v}:(v||{uz:""})}
+function prep(d){
+  d=clone(d);var r=d.restaurant;
+  d.menu.categories.forEach(function(c){c.names=locObj(c.names);c.items.forEach(function(it){it.name=locObj(it.name);if(!it.ing)it.ing=[]})});
+  r.branches.forEach(function(b){b.name=locObj(b.name)});
+  if(typeof r.pitch==="string")r.pitch={uz:r.pitch?[r.pitch]:[]};else if(!r.pitch)r.pitch={uz:[]};
+  if(!r.seo)r.seo={};if(!r.loyalty)r.loyalty=clone(LOY0);
+  return d;
+}
+function locClean(v,toStr){var o={};LANGS.forEach(function(l){var s=v&&v[l]!=null?String(v[l]).trim():"";if(s)o[l]=s});if(!o.uz)o.uz="";
+  return toStr&&Object.keys(o).length===1?o.uz:o}
+function clean(d){
+  d=clone(d);var r=d.restaurant,I=d.menu.ingredients;
+  d.menu.categories.forEach(function(c){c.names=locClean(c.names);c.items.forEach(function(it){it.name=locClean(it.name,true)})});
+  Object.keys(I).forEach(function(k){var x=I[k];LANGS.forEach(function(l){if(x[l]!=null){x[l]=String(x[l]).trim();if(!x[l]&&l!=="uz")delete x[l]}})});
+  r.branches.forEach(function(b){b.name=locClean(b.name);b.phone=String(b.phone||"").trim()});
+  Object.keys(r.pitch).forEach(function(l){if(!r.pitch[l].length&&l!=="uz")delete r.pitch[l]});
+  ["title","description"].forEach(function(k){if(r.seo[k]!=null){r.seo[k]=String(r.seo[k]).trim();if(!r.seo[k])delete r.seo[k]}});
+  if(!Object.keys(r.seo).length)delete r.seo;
+  if(r.slogan!=null)r.slogan=String(r.slogan).trim();
+  return d;
+}
+function dirty(){return !!ED&&JSON.stringify(clean(ED.data))!==ED.orig}
+function setED(r){
+  ED={rev:r.rev,data:prep(r.data),history:r.history||[],bot:r.bot||null,created:r.created};
+  ED.orig=JSON.stringify(clean(ED.data));
+  ED.oc=JSON.parse(ED.orig).menu.categories.map(function(c){return c.items.length});   // saved sizes: anything past them is new
+  if(CC>=ED.data.menu.categories.length)CC=0;
+}
+function loadED(){return api("content.php").then(function(r){setED(r);if(EDT[TAB])show()}).catch(edFail)}
+function edFail(e){if(e.code===401){ME=null;ED=null;chrome();startLogin()}else if(e.code===403){gate(t("notAdmin"))}else{EMSG={k:"err",m:t("net")};bar()}}
+function post(body){return fetch("../api/content.php",{method:"POST",credentials:"same-origin",headers:{"X-CG":"1","Content-Type":"application/json"},body:JSON.stringify(body)})
+  .then(function(r){return r.json().catch(function(){return null}).then(function(j){return {status:r.status,json:j}})})}
+
+// ---- form controls; data-p is the path in ED.data that the control edits ----
+function val(p){var v=getP(ED.data,p);return v==null?"":v}
+function txt(p,label,max,o){o=o||{};return '<label class="f'+(o.cls?" "+o.cls:"")+'"><span'+(o.sr?' hidden':'')+'>'+esc(label)+'</span><input data-p="'+p+'" data-ty="'+(o.ty||"text")+'"'+(o.sr?' aria-label="'+esc(label)+'"':'')+' value="'+esc(val(p))+'" maxlength="'+max+'"'+(o.ph?' placeholder="'+esc(o.ph)+'"':'')+(o.attr||"")+'></label>'}
+function num(p,label,o){o=o||{};var v=getP(ED.data,p);return '<label class="f'+(o.cls?" "+o.cls:"")+'"><span'+(o.sr?' hidden':'')+'>'+esc(label)+'</span><input data-p="'+p+'" data-ty="int" inputmode="numeric" autocomplete="off"'+(o.sr?' aria-label="'+esc(label)+'"':'')+' value="'+esc(v==null?"":String(v))+'">'+(o.unit?'<em>'+esc(o.unit)+'</em>':'')+'</label>'}
+function area(p,label,ty,max){var v=getP(ED.data,p);if(ty==="lines")v=(v||[]).join("\n");return '<label class="f"><span>'+esc(label)+'</span><textarea data-p="'+p+'" data-ty="'+ty+'" maxlength="'+max+'">'+esc(v==null?"":v)+'</textarea></label>'}
+function chk(p,label,re){return '<label class="check"><input type="checkbox" data-p="'+p+'" data-ty="bool"'+(re?' data-re="1"':'')+(getP(ED.data,p)?' checked':'')+'> '+esc(label)+'</label>'}
+function hoursCtl(bi,key){
+  var v=ED.data.restaurant.branches[bi][key]||"",deliv=key==="delivery_hours",is24=v==="24h"||v==="24/7",none=deliv&&!v,m=/^(\d\d:\d\d)-(\d\d:\d\d)$/.exec(v)||[],dis=is24||none?' disabled':'';
+  var lab=deliv?t("delivL"):t("hoursL");
+  return '<div class="f"><span>'+esc(lab)+'</span><div class="hrs" data-hr="'+bi+'.'+key+'"><input type="time" data-h="a" aria-label="'+esc(lab)+' 1" value="'+(m[1]||"")+'"'+dis+'> – <input type="time" data-h="b" aria-label="'+esc(lab)+' 2" value="'+(m[2]||"")+'"'+dis+'>'+
+    '<label class="check"><input type="checkbox" data-h="24"'+(is24?' checked':'')+'> '+t("h24")+'</label>'+(deliv?'<label class="check"><input type="checkbox" data-h="no"'+(none?' checked':'')+'> '+t("noDeliv")+'</label>':'')+'</div></div>';
+}
+function botWarn(){
+  var b=ED.bot;if(!b)return '<p class="warn">'+t("botNo")+'</p>';
+  return '<p class="'+(b.rev<ED.rev?'warn':'okbox')+'">'+fill(t("botOk"),{t:when(b.at),n:b.rev})+(b.rev<ED.rev?' '+t("botWait"):'')+'</p>';
+}
+function edHTML(){
+  if(!ED)return '<div class="panel muted">…</div>';
+  return TAB==="menu"?menuHTML():TAB==="site"?siteHTML():histHTML();
+}
+function isNew(ci,ii){return ci>=ED.oc.length||(ii!=null&&ii>=ED.oc[ci])}
+function ingName(k){var x=ED.data.menu.ingredients[k];return x?(x[L]||x.uz||k):k}
+
+function menuHTML(){
+  var cats=ED.data.menu.categories,c=cats[CC],P="menu.categories."+CC,total=0;cats.forEach(function(x){total+=x.items.length});
+  var h=botWarn()+'<div class="panel"><div class="cchips">'+cats.map(function(x,i){
+      return '<button type="button" data-cat="'+i+'" aria-pressed="'+(i===CC)+'"'+(x.hidden?' class="hid"':'')+'>'+esc(lu(x.names)||"…")+' <small>'+(x.hidden?t("hidden"):x.items.filter(function(it){return !it.hidden}).length)+'</small></button>'}).join("")+
+    (cats.length<36?'<button type="button" class="add" id="addCat">'+t("newCat")+'</button>':'')+'</div>'+
+    '<div class="grid3">'+LANGS.map(function(l){return txt(P+".names."+l,t("catName")+" · "+t("lang_"+l),60,{ty:"cat"})}).join("")+'</div>'+
+    (isNew(CC)?'<button type="button" class="lnk" id="delCat">'+t("remove")+'</button>':chk(P+".hidden",t("hideCat"),true))+'</div>';
+  var live=[],gone=[];c.items.forEach(function(it,ii){(it.hidden?gone:live).push(ii)});
+  h+='<div class="panel"><div class="dhead"><span>'+t("colName")+'</span><span>'+t("price")+'<br><small>'+t("priceHint")+'</small></span><span>'+t("colState")+'</span><span></span></div>'+
+    live.map(function(ii){return dishRow(CC,ii,c.items[ii],live.length)}).join("")+
+    '<div class="addrow">'+(c.items.length<36&&total<100?'<button class="btn sm" type="button" id="addDish">'+t("addDish")+'</button>':'')+'</div>';
+  if(gone.length)h+='<details class="gone" data-open="gone'+CC+'"'+(OPEN["gone"+CC]?' open':'')+'><summary>'+t("deleted")+' ('+gone.length+')</summary><ul>'+
+    gone.map(function(ii){return '<li><span>'+esc(lu(c.items[ii].name))+'</span><button type="button" class="lnk" data-dres="'+CC+'.'+ii+'">'+t("restore")+'</button></li>'}).join("")+'</ul></details>';
+  h+='</div>';
+  var I=ED.data.menu.ingredients;
+  h+='<div class="panel"><details data-open="ings"'+(OPEN.ings?' open':'')+'><summary><h2 style="display:inline">'+t("ingT")+'</h2> <span class="muted">('+Object.keys(I).length+')</span></summary><p class="hint" style="margin-top:10px">'+t("ingD")+'</p>'+
+    Object.keys(I).map(function(k){var p="menu.ingredients."+k;
+      return '<div class="irow">'+LANGS.map(function(l){return txt(p+"."+l,t("lang_"+l),60,{ty:"ing"})}).join("")+chk(p+".fixed",t("fixed"))+'<button type="button" class="lnk" data-ingx="'+k+'">'+t("dele")+'</button></div>'}).join("")+
+    '<div class="addrow"><button class="btn sm" type="button" id="addIng">'+t("newIng")+'</button></div></details></div>';
+  return h;
+}
+function dishRow(ci,ii,it,nLive){
+  var P="menu.categories."+ci+".items."+ii,id=ci+"."+ii,ings=it.ing.map(ingName).join(", ");
+  var canDel=!(isNew(ci)&&nLive<=1);
+  return '<div class="dish'+(it.off?' isoff':'')+'"><div class="drow">'+
+    txt(P+".name.uz",t("nUz"),80,{sr:1,cls:"nmf",ph:t("nUz")})+
+    num(P+".price",t("price"),{sr:1,cls:"pr",unit:t("sum")})+
+    '<div class="seg" role="group" aria-label="'+esc(t("colState"))+'"><button type="button" class="on" data-off="'+id+'.0" aria-pressed="'+!it.off+'">'+t("avail")+'</button><button type="button" class="no" data-off="'+id+'.1" aria-pressed="'+!!it.off+'">'+t("soldShort")+'</button></div>'+
+    (canDel?'<button type="button" class="lnk" data-ddel="'+id+'">'+t("dele")+'</button>':'<span></span>')+'</div>'+
+    '<details data-open="d'+id+'"'+(OPEN["d"+id]?' open':'')+'><summary>'+t("more")+(ings?' · '+esc(ings):'')+'</summary><div class="more">'+
+      '<div class="grid2">'+txt(P+".name.ru",t("nRu"),80,{ph:it.name.uz})+txt(P+".name.en",t("nEn"),80,{ph:it.name.uz})+'</div>'+
+      '<div class="f"><span>'+t("ings")+'</span><div class="chips">'+it.ing.map(function(k,j){return '<span class="chip">'+esc(ingName(k))+'<button type="button" data-ingdel="'+id+'.'+j+'" aria-label="'+esc(t("dele")+": "+ingName(k))+'">×</button></span>'}).join("")+
+      (it.ing.length<26?'<select data-ingadd="'+id+'" aria-label="'+esc(t("addIng"))+'"><option value="">'+t("addIng")+'</option>'+Object.keys(ED.data.menu.ingredients).filter(function(k){return it.ing.indexOf(k)<0}).map(function(k){return '<option value="'+k+'">'+esc(ingName(k))+'</option>'}).join("")+'</select>':'')+
+    '</div></div></div></details></div>';
+}
+
+function siteHTML(){
+  var r=ED.data.restaurant,h=botWarn();
+  h+='<div class="panel"><h2>'+t("texts")+'</h2>'+'<div class="grid2">'+txt("restaurant.slogan",t("slogan"),120)+txt("restaurant.instagram",t("insta"),100,{ty:"ig"})+'</div>'+
+    '<div class="grid3">'+LANGS.map(function(l){return area("restaurant.pitch."+l,t("pitch")+" · "+t("lang_"+l),"lines",900)}).join("")+'</div><p class="hint">'+t("pitchHint")+'</p>'+
+    '<div class="grid2">'+txt("restaurant.seo.title",t("seoT"),120)+area("restaurant.seo.description",t("seoD"),"text",300)+'</div></div>';
+  h+='<div class="panel"><h2>'+t("brT")+'</h2>'+r.branches.map(function(b,bi){var P="restaurant.branches."+bi;
+    return '<div class="br"><h3>'+esc(lu(b.name)||"…")+'</h3><div class="grid3">'+LANGS.map(function(l){return txt(P+".name."+l,t("branch")+" · "+t("lang_"+l),60,{ty:"br"})}).join("")+'</div>'+
+      '<div class="grid3">'+txt(P+".phone",t("phoneL"),20,{attr:' inputmode="tel"'})+hoursCtl(bi,"hours")+hoursCtl(bi,"delivery_hours")+'</div></div>'}).join("")+'</div>';
+  var Y="restaurant.loyalty.";
+  h+='<div class="panel"><h2>'+t("loyT")+'</h2><div class="grid2">'+num(Y+"discount",t("loyDisc"))+num(Y+"stamps",t("loyStamps"))+num(Y+"min_order",t("loyMin"))+num(Y+"redeem_min",t("loyRedeem"))+'</div></div>';
+  return h;
+}
+
+function histHTML(){
+  var h='<div class="panel"><h2>'+t("histT")+'</h2><p class="hint" style="margin:0 0 12px">'+t("histD")+'</p>'+botWarn()+
+    '<div class="scroll"><table><tr><th>'+t("ver")+'</th><th>'+t("time")+'</th><th>'+t("by")+'</th><th>'+t("note")+'</th><th></th></tr>'+
+    ED.history.map(function(x){
+      var n=x.note,m=/^restore (\d+)$/.exec(n);
+      n=n==="start"?t("first"):m?"↩ "+t("ver")+" "+m[1]:/^bot:/.test(n)?t("fromBot")+" ("+n.slice(4).trim()+")":n;
+      return '<tr><td class="n" style="text-align:left">'+x.rev+(x.rev===ED.rev?' <span class="pill cur">'+t("current")+'</span>':'')+'</td><td style="white-space:nowrap">'+when(x.created)+'</td><td>'+esc(x.by||"—")+'</td><td>'+esc(n)+'</td>'+
+        '<td>'+(x.rev!==ED.rev?'<button type="button" class="lnk" data-restore="'+x.rev+'">'+t("restoreV")+'</button>':'')+'</td></tr>'}).join("")+'</table></div></div>';
+  return h;
+}
+
+// ---- save bar ----
+function bar(){
+  var b=$("edbar"),d=dirty(),on=!!(EDT[TAB]&&ME&&ED&&(d||EMSG||SAVING));b.hidden=!on;if(!on)return;
+  b.innerHTML='<div class="wrap"><span role="status" class="'+(EMSG&&!SAVING?EMSG.k:"")+'">'+esc(SAVING?t("saving"):EMSG?EMSG.m:t("unsaved"))+'</span>'+
+    (d?'<button class="btn sm" type="button" id="edCancel"'+(SAVING?' disabled':'')+'>'+t("cancel")+'</button><button class="btn red" type="button" id="edSave"'+(SAVING?' disabled':'')+'>'+t("save")+'</button>':'')+'</div>';
+}
+function check(){
+  var d=ED.data,bad=false,hrs=false,ph=false;
+  d.menu.categories.forEach(function(c){if(!String(c.names.uz||"").trim())bad=true;c.items.forEach(function(it){if(!String(it.name.uz||"").trim())bad=true})});
+  Object.keys(d.menu.ingredients).forEach(function(k){if(!String(d.menu.ingredients[k].uz||"").trim())bad=true});
+  d.restaurant.branches.forEach(function(b){if(!String(b.name.uz||"").trim())bad=true;if(!/^\+?[\d ()-]{9,20}$/.test(String(b.phone||"").trim()))ph=true;
+    [b.hours,b.delivery_hours].forEach(function(v,i){if(v==="?"||(!v&&i===0))hrs=true})});
+  var s=d.restaurant.loyalty.stamps;
+  return bad?t("needName"):ph?t("badPhone"):hrs?t("badHours"):(s<1||s>10)?t("badStamps"):"";
+}
+function answer(r,okMsg){
+  SAVING=false;
+  if(r.status===200){EMSG={k:"ok",m:fill(t("saved"),{n:r.json.rev})};var m=EMSG;setTimeout(function(){if(EMSG===m){EMSG=null;bar()}},8000);return loadED()}
+  if(r.status===401){edFail({code:401});return}
+  EMSG={k:"err",m:r.status===409?t("conflict"):fill(t("saveErr"),{e:(r.json&&(r.json.detail||r.json.error))||r.status})};bar();
+}
+function save(){
+  var err=check();if(err){EMSG={k:"err",m:err};bar();return}
+  SAVING=true;EMSG=null;bar();
+  post({action:"save",base:ED.rev,data:clean(ED.data)}).then(answer).catch(function(){SAVING=false;EMSG={k:"err",m:t("net")};bar()});
+}
+
+// ---- events ----
+document.addEventListener("input",function(e){
+  var el=e.target;if(!ED||!el.closest)return;
+  var box=el.closest("[data-hr]");
+  if(box){
+    var q=function(h){return box.querySelector('[data-h="'+h+'"]')},a=q("a"),b=q("b"),h24=q("24"),no=q("no"),v;
+    if(el===h24&&h24.checked&&no)no.checked=false;if(el===no&&no.checked)h24.checked=false;
+    a.disabled=b.disabled=h24.checked||!!(no&&no.checked);
+    v=no&&no.checked?"":h24.checked?"24h":(a.value&&b.value?a.value+"-"+b.value:"?");
+    var k=box.dataset.hr.split(".");ED.data.restaurant.branches[+k[0]][k[1]]=v;
+  }else{
+    var p=el.dataset&&el.dataset.p;if(!p)return;
+    var ty=el.dataset.ty,s;
+    if(ty==="int"){s=el.value.replace(/\D/g,"");v=s?Math.min(parseInt(s,10),100000000):0}
+    else if(ty==="lines")v=el.value.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+    else if(ty==="bool")v=el.checked?true:undefined;
+    else if(ty==="ig")v=el.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/^@/,"").replace(/[\/?#].*$/,"");
+    else v=el.value;
+    setP(ED.data,p,v);
+    if(el.dataset.re){show();return}
+    if(ty==="cat"&&/\.uz$/.test(p)){var c=document.querySelector('[data-cat="'+CC+'"]');if(c)c.firstChild.nodeValue=(el.value||"…")+" "}
+  }
+  if(EMSG&&EMSG.k==="ok")EMSG=null;
+  bar();
+});
+document.addEventListener("change",function(e){
+  var el=e.target;if(!ED||!el.dataset||!el.dataset.ingadd||!el.value)return;
+  var k=el.dataset.ingadd.split(".");ED.data.menu.categories[+k[0]].items[+k[1]].ing.push(el.value);OPEN["d"+el.dataset.ingadd]=1;show();
+});
+document.addEventListener("toggle",function(e){var d=e.target;if(d.dataset&&d.dataset.open)OPEN[d.dataset.open]=d.open?1:0},true);
+function edClick(e){
+  if(!ED)return false;
+  var el=e.target.closest("[data-cat],#addCat,#delCat,#addDish,[data-ddel],[data-dres],[data-off],[data-ingdel],[data-ingx],#addIng,[data-restore],#edSave,#edCancel");
+  if(!el||!$("app").contains(el)&&!$("edbar").contains(el))return false;
+  var M=ED.data.menu,cats=M.categories,k=function(a){return el.dataset[a].split(".").map(Number)},x;
+  if(el.id==="edSave"){save();return true}
+  if(el.id==="edCancel"){ED.data=prep(JSON.parse(ED.orig));EMSG=null;if(CC>=ED.data.menu.categories.length)CC=0;show();return true}
+  if(el.dataset.restore){var n=+el.dataset.restore;if(!confirm(fill(t("restoreQ"),{n:n})))return true;
+    SAVING=true;bar();post({action:"restore",rev:n}).then(answer).catch(function(){SAVING=false;EMSG={k:"err",m:t("net")};bar()});return true}
+  if(el.dataset.cat!=null){CC=+el.dataset.cat;show();return true}
+  if(el.id==="addCat"){cats.push({key:"c"+Date.now().toString(36),emoji:"🍽",names:{uz:""},items:[{name:{uz:""},price:0,ing:[]}]});CC=cats.length-1;FOCUS="menu.categories."+CC+".names.uz";show();return true}
+  if(el.id==="delCat"){cats.splice(CC,1);CC=Math.max(0,CC-1);show();return true}
+  if(el.id==="addDish"){var c=cats[CC];c.items.push({name:{uz:""},price:0,ing:[]});FOCUS="menu.categories."+CC+".items."+(c.items.length-1)+".name.uz";show();return true}
+  if(el.dataset.ddel){x=k("ddel");if(isNew(x[0],x[1]))cats[x[0]].items.splice(x[1],1);else cats[x[0]].items[x[1]].hidden=true;show();return true}
+  if(el.dataset.dres){x=k("dres");delete cats[x[0]].items[x[1]].hidden;show();return true}
+  if(el.dataset.off){x=k("off");var it=cats[x[0]].items[x[1]];if(x[2])it.off=true;else delete it.off;show();return true}
+  if(el.dataset.ingdel){x=k("ingdel");cats[x[0]].items[x[1]].ing.splice(x[2],1);show();return true}
+  if(el.dataset.ingx){var key=el.dataset.ingx,used=0;cats.forEach(function(c){c.items.forEach(function(it){if(it.ing.indexOf(key)>=0)used++})});
+    if(used&&!confirm(fill(t("ingDelQ"),{n:used})))return true;
+    cats.forEach(function(c){c.items.forEach(function(it){it.ing=it.ing.filter(function(z){return z!==key})})});delete M.ingredients[key];show();return true}
+  if(el.id==="addIng"){var nk="i"+Date.now().toString(36);M.ingredients[nk]={uz:""};OPEN.ings=1;FOCUS="menu.ingredients."+nk+".uz";show();return true}
+  return false;
+}
+
 function loadTab(){
+  if(EDT[TAB]){if(ED&&dirty()){show();return Promise.resolve()}return loadED()}
   var q=TAB==="sal"?"view=sales":TAB==="sum"?"view=summary":TAB==="ord"?"view=orders&range="+F.range+"&branch="+encodeURIComponent(F.branch)+"&status="+F.status:"view=customers";
   return api("admin.php?"+q).then(function(r){DATA[TAB]=r;show()}).catch(function(e){
     if(e.code===401){ME=null;chrome();startLogin()}else if(e.code===403){ME=ME;chrome();gate(t("notAdmin"))}});
 }
-function startRefresh(){stopRefresh();refT=setInterval(function(){if(!document.hidden&&TAB!=="cus")loadTab()},30000)}
+function startRefresh(){stopRefresh();refT=setInterval(function(){if(!document.hidden&&TAB!=="cus"&&!EDT[TAB])loadTab()},30000)}
 function stopRefresh(){if(refT){clearInterval(refT);refT=null}}
 
 function csv(rows){return rows.map(function(r){return r.map(function(v){v=String(v==null?"":v);return /[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")}).join("\r\n")}
 function download(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+text],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 
 document.addEventListener("click",function(e){
+  if(edClick(e))return;
   var el=e.target.closest("[data-l],[data-tab],#tgLogin,#newLink,#logout,#csvOrd,#csvCus,#csvSal");if(!el)return;
-  if(el.dataset.l){L=el.dataset.l;store("cg_lang",L);chrome();if(ME&&DATA[TAB])show();else gate();return}
+  if(el.dataset.l){L=el.dataset.l;store("cg_lang",L);chrome();if(ME&&(DATA[TAB]||EDT[TAB]))show();else gate();return}
   if(el.dataset.tab){TAB=el.dataset.tab;show();loadTab();return}
   if(el.id==="tgLogin"){LOGIN.state="waiting";setTimeout(gate,50);startPoll();return}
   if(el.id==="newLink"){stopPoll();startLogin();return}
-  if(el.id==="logout"){api("logout.php",{method:"POST"}).finally(function(){ME=null;DATA={};chrome();startLogin()});return}
+  if(el.id==="logout"){if(dirty()&&!confirm(t("unsaved")+". "+t("logout")+"?"))return;ED=null;api("logout.php",{method:"POST"}).finally(function(){ME=null;DATA={};chrome();startLogin()});return}
   if(el.id==="csvOrd"&&DATA.ord){download("orders.csv",csv([[t("no"),t("time"),t("branch"),t("type"),t("name"),t("phone"),t("address"),t("items"),t("total"),t("status")]].concat(
     DATA.ord.orders.map(function(o){return [o.id,when(o.created),o.branch,o.type==="d"?t("delivery"):t("pickup"),o.name,o.phone,o.address,(o.lines||[]).map(function(l){return l[0]+" x"+l[1]}).join("; "),o.total,t("st")[o.status]||o.status]}))));return}
   if(el.id==="csvSal"&&DATA.sal){var bs=DATA.sal.branches,row=function(kind,label){return function(x){return [kind,label(x.key),x.orders,x.revenue].concat(bs.map(function(b){return x.branches[b]||0}))}};
@@ -265,6 +555,7 @@ document.addEventListener("change",function(e){
   if(e.target.id==="fRange")F.range=e.target.value;else if(e.target.id==="fBranch")F.branch=e.target.value;else if(e.target.id==="fStatus")F.status=e.target.value;else return;
   loadTab();
 });
+window.addEventListener("beforeunload",function(e){if(dirty()){e.preventDefault();e.returnValue=""}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollT)poll()});
 
 function boot(){

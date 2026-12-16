@@ -41,7 +41,8 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - `loyalty.redeem_min` (now 50 000): minimum order for using the 30 000 discount. Set 0 for no minimum.
   If you change any loyalty number, also add `'loyalty' => [...]` with the same numbers to `api/config.php`.
 - Ingredient lists were guessed: please check them in `menu.json`.
-- Prices changed with `/setprice` in the bot still don't update the website: edit `menu.json` and rebuild.
+- Prices changed with `/setprice` in the bot still don't update the website: fixed by the admin panel below,
+  once the bot update from that section is installed.
 
 ## Redesign (2026-12-16, not live yet)
 `website/template.html`, plus `slogan` and `pitch` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
@@ -106,4 +107,58 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   card has no halo, only its shadow; the ordering-step coals cast a short shadow instead of a halo; the "open now"
   dots pulse a thin ring; secondary text is a warm grey that matches the cream tones; selected text is yellow and
   keyboard focus is yellow on dark surfaces.
-- To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.
+- To go live: see "Admin panel" below. The API files changed with the admin panel.
+
+## Admin panel (2026-12-16, not live yet)
+chogburger.com/admin/ now edits the site as well as showing orders and sales. Same Telegram login: the owner
+(`ADMIN_CHAT_ID`) and the admins of the branch staff groups get in. Three new tabs:
+- **Menyu tahriri**: sections (rename in 3 languages, hide), dishes (name, price, "Bor / Tugagan" for sold out,
+  translations, ingredients from the list), add a dish or a section, delete a dish (it moves to "O‘chirilgan taomlar"
+  and can be brought back), and the ingredient list (names, "locked" ones customers can't take out).
+- **Sayt sozlamalari**: slogan, the owner's line under the logo (per language), Google title and description,
+  Instagram, each branch's name, phone, opening hours and delivery hours (or 24 hours / no delivery), and the four
+  loyalty numbers.
+- **Versiyalar**: every save is a numbered version with who saved it (bot changes say "Botdan"); any older version
+  can be restored in one click.
+"Saqlash va saytga chiqarish" checks the data, stores a new version and rebuilds `index.html` on the server at once
+(the PHP builder is a line-for-line copy of `build.py` and gives the same file). Two admins saving at the same time
+can't overwrite each other: the second gets "Boshqa admin hozirgina o‘zgartirdi".
+
+How it fits together:
+- The newest version lives in the website database (`cg_site_log`). Version 1 is made the first time the panel
+  opens, from `api/site/restaurant.json` and `api/site/menu.json`; `api/site/template.html` is the page design.
+  `api/site/` is closed to visitors.
+- Dishes never change places, because website cart links and the bot find a dish by its position. So deleting
+  hides a dish (`"hidden": true`), sold out is `"off": true`, and new dishes and sections go at the end.
+  `build.py` passes both flags to the page: hidden dishes and empty sections don't show; sold-out dishes show
+  greyed with "Hozir yo‘q" and can't be added (an old cart drops them).
+- The loyalty numbers in the panel also drive the stamps on the website (`_lib.php` reads them); no need to
+  copy them into `config.php` any more.
+- Bot: every minute it fetches the newest menu and settings from `api/bot.php` (`kind: sync`) and uses them:
+  prices, sold-out dishes, hidden dishes, hours, loyalty. A copy is kept in `data/site.json` for when the
+  website is down. Staff commands now change the website too: `/soldout`, `/setprice`, `/sethours`,
+  `/setdelivery` and `/additem` save a new version (shown as "Botdan" in Versiyalar), so the site and the bot
+  always agree. The first time the bot reaches the website it copies what staff had already changed in
+  Telegram (added dishes, prices, sold out, hours) to the website, once. If the website doesn't answer, the
+  command says so and nothing is saved.
+- Until the new bot is installed, the panel shows a yellow note at the top: menu, price and hours changes then only
+  reach the website, not Telegram orders.
+
+Deploy (needs the owner's go-ahead; back up `public_html/index.html` and `public_html/admin/index.html` first):
+1. **Website**, Hostinger `public_html` (do not touch `api/config.php`):
+   - upload `api/_lib.php`, `api/_site.php`, `api/content.php`, `api/bot.php`, `api/.htaccess`
+   - create `api/site/` and upload `api/site/.htaccess`, plus `template.html`, `menu.json`, `restaurant.json`
+     (copies of `website/template.html`, `website/menu.json`, `website/restaurant.json`)
+   - upload `admin/index.html`
+   - build and upload `index.html` (`python build.py template.html menu.json index.html`), or open the admin panel,
+     go to Menyu tahriri and save once: the server then writes `index.html` itself.
+   - the server must be able to write `public_html/index.html` (it can on Hostinger).
+2. **Bot**, Hetzner, as `botuser`:
+   - copy `bot/logic.py`, `bot/bot.py`, `bot/texts.py`, `bot/test_logic.py` to `/opt/restaurant-bot/`
+   - `cd /opt/restaurant-bot && SHOP_DIR=restaurants/chogburger python3 -m unittest test_logic.py`
+   - `sudo systemctl restart restaurant-bot@chogburger`
+   - the log should say "Connected to the website's admin panel; copied N staff changes to it." and the panel's
+     yellow note turns into "Bot oxirgi marta … menyuni oldi".
+   - `config.env` needs `SITE_URL` and `SITE_SECRET` (already set for logins).
+3. From then on, change the menu in the admin panel. A new design (`template.html`) is uploaded to `api/site/`;
+   the next save in the panel uses it.

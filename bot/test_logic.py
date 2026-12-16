@@ -84,5 +84,23 @@ class T(unittest.TestCase):
         self.assertIn("−30 000", txt)
 
 
+    def test_admin_panel_flags(self):
+        """Menu from the website's admin panel: hidden dishes and sections drop out, sold-out ones stay listed."""
+        cfg = json.load(open(os.path.join(SHOP_DIR, "restaurant.json"), encoding="utf-8"))
+        menu = json.load(open(os.path.join(SHOP_DIR, "menu.json"), encoding="utf-8"))
+        menu["categories"][0]["items"][1]["hidden"] = True
+        menu["categories"][0]["items"][2]["off"] = True
+        menu["categories"][4]["hidden"] = True
+        s = Shop(SHOP_DIR, cfg, menu)
+        self.assertFalse(s.valid("0-1"))
+        self.assertFalse(s.valid("4-0"))
+        self.assertTrue(s.valid("0-2"))
+        self.assertEqual(s.off_items(), {"0-2"})
+        self.assertNotIn(4, s.menu_cats())
+        self.assertEqual(s.menu_items(0)[:2], [0, 2])
+        self.assertEqual(s.parse_payload("c012002"), {"0-0": 2})
+        self.assertNotIn("0-1", [i for i, _ in s.all_items()])
+
+
 if __name__ == "__main__":
     unittest.main()

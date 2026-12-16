@@ -2,6 +2,8 @@
 // Called only by the Telegram bot, signed with the shared secret from config.php.
 //   login: the customer shared their own phone in the bot for a login code
 //   order: an order was placed or its status changed
+//   sync: the bot fetches the menu and settings from the admin panel
+//   soldout / price / hours / additem: staff changed the menu or hours in Telegram; the website keeps the change
 declare(strict_types=1);
 require __DIR__ . '/_lib.php';
 
@@ -20,6 +22,50 @@ error_log('cg bot.php: accepted ' . preg_replace('/[^a-z]/', '', (string)($m['ki
 
 $pdo = db();
 $now = time();
+$kind = (string)($m['kind'] ?? '');
+
+// The bot fetches the menu and settings the owner edits in the admin panel (every minute and at start).
+if (in_array($kind, ['sync', 'soldout', 'price', 'hours', 'additem'], true)) {
+    require_once __DIR__ . '/_site.php';
+    try {
+        $cur = site_current();
+        $d = $cur['data'];
+        if ($kind === 'hours') {
+            // Staff used /sethours or /setdelivery in Telegram.
+            $f = (string)($m['field'] ?? '');
+            $bi = array_search((string)($m['branch'] ?? ''), array_column($d['restaurant']['branches'], 'key'), true);
+            if ($bi === false || !in_array($f, ['hours', 'delivery_hours'], true) || !is_string($m['value'] ?? null)) out(400, ['error' => 'hours']);
+            $d['restaurant']['branches'][$bi][$f] = $m['value'];
+            site_save($d, (int)($m['tg_id'] ?? 0), $f === 'hours' ? 'bot: /sethours' : 'bot: /setdelivery');
+        } elseif ($kind === 'additem') {
+            // Staff used /additem: the dish goes at the end of its category, like a dish added in the admin panel.
+            $ci = $m['cat'] ?? null;
+            $p = $m['price'] ?? null;
+            if (!is_int($ci) || !isset($d['menu']['categories'][$ci]) || !is_int($p) || $p < 0) out(400, ['error' => 'item']);
+            $it = ['name' => trim((string)($m['name'] ?? '')), 'price' => $p, 'ing' => []];
+            if (trim((string)($m['ing_text'] ?? '')) !== '') $it['ing_text'] = trim((string)$m['ing_text']);
+            $d['menu']['categories'][$ci]['items'][] = $it;
+            site_save($d, (int)($m['tg_id'] ?? 0), 'bot: /additem');
+        } elseif ($kind !== 'sync') {
+            // Staff used /soldout or /setprice in Telegram: change the same dish on the website.
+            if (!preg_match('/^(\d{1,2})-(\d{1,2})$/', (string)($m['item'] ?? ''), $x) || !isset($d['menu']['categories'][(int)$x[1]]['items'][(int)$x[2]])) out(400, ['error' => 'item']);
+            $it = &$d['menu']['categories'][(int)$x[1]]['items'][(int)$x[2]];
+            if ($kind === 'soldout') { if (!empty($m['off'])) $it['off'] = true; else unset($it['off']); }
+            else { $p = $m['price'] ?? null; if (!is_int($p) || $p < 0) out(400, ['error' => 'price']); $it['price'] = $p; }
+            unset($it);
+            site_save($d, (int)($m['tg_id'] ?? 0), $kind === 'soldout' ? 'bot: /soldout' : 'bot: /setprice');
+        }
+        $cur = site_current();
+        kv_set('bot_sync', ['rev' => $cur['rev'], 'at' => $now]);
+        out(200, ['ok' => true, 'rev' => $cur['rev'], 'restaurant' => $cur['data']['restaurant'], 'menu' => $cur['data']['menu']]);
+    } catch (InvalidArgumentException $e) {
+        out(422, ['error' => 'invalid', 'detail' => $e->getMessage()]);
+    } catch (Throwable $e) {
+        error_log('cg bot.php ' . $kind . ': ' . $e->getMessage());
+        out(500, ['error' => 'server']);
+    }
+}
+
 $tg = (int)($m['tg_id'] ?? 0);
 if ($tg <= 0) out(400, ['error' => 'tg_id']);
 

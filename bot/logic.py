@@ -82,12 +82,14 @@ def _read(path):
 MAX_QTY = 99  # most of one dish in a cart
 
 class Shop:
-    """One restaurant = one folder with restaurant.json and menu.json."""
+    """One restaurant = one folder with restaurant.json and menu.json.
+    cfg / menu, when given, come from the website's admin panel instead of those files
+    (cfg is then the file's settings with the website's settings on top)."""
 
-    def __init__(self, folder):
+    def __init__(self, folder, cfg=None, menu=None):
         self.folder = folder
-        self.cfg = cfg = _read(os.path.join(folder, "restaurant.json"))
-        menu = _read(os.path.join(folder, "menu.json"))
+        self.cfg = cfg = cfg if cfg is not None else _read(os.path.join(folder, "restaurant.json"))
+        menu = menu if menu is not None else _read(os.path.join(folder, "menu.json"))
         self.name = cfg["name"]
         self.emoji = cfg.get("emoji", "🍽")
         self.langs = cfg.get("languages", ["uz", "ru", "en"])
@@ -139,6 +141,26 @@ class Shop:
     def base(iid):
         return iid.split(".")[0]
 
+    # Dishes keep their place for good (website cart links use positions), so the admin panel
+    # never deletes one: it sets "hidden" (gone from the menu) or "off" (sold out) on the dish or its category.
+    def shown(self, ci, ii=None):
+        c = self.cats[ci]
+        if c.get("hidden"):
+            return False
+        if ii is None:
+            return any(not it.get("hidden") for it in c["items"])
+        return not c["items"][ii].get("hidden")
+
+    def menu_cats(self):
+        return [ci for ci in range(len(self.cats)) if self.shown(ci)]
+
+    def menu_items(self, ci):
+        return [ii for ii in range(len(self.cats[ci]["items"])) if self.shown(ci, ii)]
+
+    def off_items(self):
+        """Dishes marked sold out in the admin panel."""
+        return {iid for iid, it in self.all_items() if it.get("off")}
+
     def item(self, iid):
         ci, ii = (int(x) for x in self.base(iid).split("-"))
         if ci < 0 or ii < 0:
@@ -154,6 +176,9 @@ class Shop:
         try:
             it = self.item(iid)
         except (ValueError, IndexError, KeyError):
+            return False
+        ci, ii = (int(x) for x in self.base(iid).split("-"))
+        if not self.shown(ci, ii):
             return False
         if "." not in iid:
             return True
@@ -186,7 +211,7 @@ class Shop:
         return ", ".join(loc(self.ing[c], lg) for c in it.get("ing", []) if c in self.ing and c not in gone)
 
     def all_items(self):
-        return [(f"{ci}-{ii}", it) for ci, c in enumerate(self.cats) for ii, it in enumerate(c["items"])]
+        return [(f"{ci}-{ii}", it) for ci, c in enumerate(self.cats) for ii, it in enumerate(c["items"]) if self.shown(ci, ii)]
 
     # ----- carts and totals -----
     def parse_payload(self, p):

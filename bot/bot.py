@@ -139,6 +139,8 @@ def btn(text, data):
 
 
 def sold_out():
+    if site_mode():
+        return SHOP.off_items()
     return {row[0] for row in DB.execute("select item from soldout")}
 
 
@@ -274,8 +276,8 @@ async def noop(cb: CallbackQuery):
 # ---------- menu ----------
 async def show_categories(ev):
     uid, rows, row = ev.from_user.id, [], []
-    for ci, c in enumerate(SHOP.cats):
-        row.append(btn(f"{c.get('emoji', '🍽')} {SHOP.cat_name(ci, lg(uid))}", f"cat:{ci}"))
+    for ci in SHOP.menu_cats():
+        row.append(btn(f"{SHOP.cats[ci].get('emoji', '🍽')} {SHOP.cat_name(ci, lg(uid))}", f"cat:{ci}"))
         if len(row) == 2:
             rows.append(row)
             row = []
@@ -300,8 +302,11 @@ async def menu(cb: CallbackQuery):
 @r.callback_query(F.data.startswith("cat:"))
 async def category(cb: CallbackQuery):
     uid, ci = cb.from_user.id, int(cb.data.split(":")[1])
+    if ci not in SHOP.menu_cats():          # an old button after the menu changed
+        await show_categories(cb)
+        return
     off, rows = sold_out(), []
-    for ii in range(len(SHOP.cats[ci]["items"])):
+    for ii in SHOP.menu_items(ci):
         iid = f"{ci}-{ii}"
         if iid in off:
             continue
@@ -633,6 +638,123 @@ def site_order(o, status):
     task.add_done_callback(lambda t: TASKS.remove(t) if t in TASKS else None)
 
 
+# ---------- menu and settings from the website's admin panel ----------
+# Once the website answers, it holds the menu, prices, sold-out dishes, hours and loyalty settings:
+# the bot fetches them every minute, and staff commands (/soldout, /setprice, /sethours, /setdelivery,
+# /additem) change them on the website. The last copy is kept in data/site.json for when the website is down.
+SITE_FILE = os.path.join(DATA, "site.json")
+SITE = {"rev": 0, "on": False}
+LOCAL_CFG = SHOP.cfg
+DB.execute("create table if not exists meta(k text primary key, v text)")
+
+
+def site_mode():
+    return SITE["on"] and bool(SITE_URL)
+
+
+def apply_site(res, save=True):
+    """Use the website's menu and settings. Keeps the current ones (and returns False) if they don't fit this bot."""
+    global SHOP
+    try:
+        rcfg, menu = res["restaurant"], res["menu"]
+        keys = {b["key"] for b in rcfg["branches"]}
+        if keys != set(STAFF):
+            logging.warning("The website's branches %s differ from this bot's %s; not using the website's menu.", sorted(keys), sorted(STAFF))
+            return False
+        shop = L.Shop(FOLDER, {**LOCAL_CFG, **rcfg}, menu)
+    except Exception as e:
+        logging.warning("The website's menu could not be used: %s", e)
+        return False
+    SHOP = shop
+    SITE.update(rev=int(res.get("rev", 0)), on=True)
+    if save:
+        try:
+            tmp = SITE_FILE + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"rev": SITE["rev"], "restaurant": rcfg, "menu": menu}, f, ensure_ascii=False)
+            os.replace(tmp, SITE_FILE)
+        except OSError as e:
+            logging.warning("Could not save %s: %s", SITE_FILE, e)
+    return True
+
+
+def load_site_copy():
+    if SITE_URL and os.path.exists(SITE_FILE):
+        try:
+            with open(SITE_FILE, encoding="utf-8") as f:
+                if apply_site(json.load(f), save=False):
+                    logging.info("Using the saved copy of the website's menu (version %s).", SITE["rev"])
+        except (OSError, ValueError) as e:
+            logging.warning("Could not read %s: %s", SITE_FILE, e)
+
+
+async def site_change(msg):
+    """Send a staff change to the website and use its answer. False if the website did not take it."""
+    res = await post_site(msg)
+    return bool(res and res.get("ok") and apply_site(res))
+
+
+async def migrate_once():
+    """The first time the website answers, copy what staff changed in Telegram so far (dishes added with
+    /additem, /setprice prices, sold-out dishes, /sethours hours) to it, so nothing is lost. True once done."""
+    if DB.execute("select 1 from meta where k='site_migrated'").fetchone():
+        return True
+    res = await post_site({"kind": "sync"})
+    if not res or not res.get("ok"):
+        return False
+    local, n = SHOP, 0
+    for ci, name, price, ing in DB.execute("select cat, name, price, ing from newitems order by id").fetchall():
+        cats = res["menu"]["categories"]
+        if ci < len(cats) and not any(L.loc(it["name"], "uz").casefold() == name.casefold() for it in cats[ci]["items"]):
+            r2 = await post_site({"kind": "additem", "cat": ci, "name": name, "price": price, "ing_text": ing or "", "tg_id": ADMIN})
+            if not r2 or not r2.get("ok"):
+                return False
+            res, n = r2, n + 1
+
+    def site_item(iid):
+        ci, ii = (int(x) for x in iid.split("-"))
+        try:
+            return res["menu"]["categories"][ci]["items"][ii]
+        except (IndexError, KeyError):
+            return None
+
+    def same(iid):          # the same dish at this place on both sides
+        it = site_item(iid)
+        try:
+            return it is not None and L.loc(it["name"], "uz").casefold() == L.loc(local.item(iid)["name"], "uz").casefold()
+        except (ValueError, IndexError, KeyError):
+            return False
+    msgs = [{"kind": "price", "item": i, "price": p} for i, p in DB.execute("select item, price from prices").fetchall()
+            if same(i) and site_item(i).get("price") != p]
+    msgs += [{"kind": "soldout", "item": i, "off": True} for (i,) in DB.execute("select item from soldout").fetchall()
+             if same(i) and not site_item(i).get("off")]
+    branches = {b["key"]: b for b in res["restaurant"]["branches"]}
+    msgs += [{"kind": "hours", "branch": b, "field": k, "value": v} for b, k, v in DB.execute("select branch, kind, value from hours").fetchall()
+             if b in branches and k in ("hours", "delivery_hours") and (branches[b].get(k) or "") != (v or "")]
+    for msg in msgs:
+        r2 = await post_site({**msg, "tg_id": ADMIN})
+        if not r2 or not r2.get("ok"):
+            return False
+        n += 1
+    DB.execute("insert or replace into meta(k, v) values('site_migrated', ?)", (str(int(time.time())),))
+    DB.commit()
+    logging.info("Connected to the website's admin panel; copied %d staff changes to it.", n)
+    return True
+
+
+async def site_loop():
+    while True:
+        try:
+            if await migrate_once():
+                res = await post_site({"kind": "sync"})
+                if res and res.get("ok") and (int(res["rev"]) != SITE["rev"] or not SITE["on"]):
+                    if apply_site(res):
+                        logging.info("Menu and settings from the website: version %s", SITE["rev"])
+        except Exception:
+            logging.exception("website sync failed")
+        await asyncio.sleep(60)
+
+
 async def site_role(bot, uid):
     """'admin' for the owner (ADMIN_CHAT_ID) and for admins of any branch staff group; everyone else is a customer."""
     if ADMIN and uid == ADMIN:
@@ -766,7 +888,11 @@ async def soldout_toggle(cb: CallbackQuery):
         await cb.answer()
         return
     iid = cb.data.split(":")[1]
-    if iid in sold_out():
+    if site_mode():
+        if not SHOP.valid(iid) or not await site_change({"kind": "soldout", "item": iid, "off": iid not in sold_out(), "tg_id": cb.from_user.id}):
+            await cb.answer(SX["site_fail"], show_alert=True)
+            return
+    elif iid in sold_out():
         DB.execute("delete from soldout where item=?", (iid,))
     else:
         DB.execute("insert into soldout(item) values(?)", (iid,))
@@ -815,9 +941,14 @@ async def setprice_cmd(m: Message, command: CommandObject):
         await m.answer(SX["bad_item"])
         return
     iid, price = items[n - 1][0], new_price
-    DB.execute("insert or replace into prices(item, price) values(?,?)", (iid, price))
-    DB.commit()
-    SHOP.overrides[iid] = price
+    if site_mode():
+        if not await site_change({"kind": "price", "item": iid, "price": price, "tg_id": m.from_user.id}):
+            await m.answer(SX["site_fail"])
+            return
+    else:
+        DB.execute("insert or replace into prices(item, price) values(?,?)", (iid, price))
+        DB.commit()
+        SHOP.overrides[iid] = price
     await m.answer(SX["setprice_ok"].format(item=SHOP.iname(iid, SHOP.staff_lang), price=L.fmt(price)))
 
 
@@ -860,7 +991,20 @@ async def change_hours(m: Message, command: CommandObject, kind: str):
         await m.answer(SX["hours_usage"] + ("\n" + ", ".join(keys) if len(keys) > 1 else ""))
         return
     word = rest.lower()
-    if word in ("reset", "default", "сброс", "asl"):
+    if site_mode():
+        if word in ("reset", "default", "сброс", "asl"):
+            value = HOURS_FILE[key][0 if kind == "hours" else 1] or ""
+        elif kind == "delivery_hours" and word in ("off", "no", "none", "0", "yoq", "yo‘q", "yo'q", "нет", "выкл"):
+            value = ""
+        else:
+            value = L.clean_span(rest)
+        if value is None or (kind == "hours" and not value):
+            await m.answer(SX["hours_bad"])
+            return
+        if not await site_change({"kind": "hours", "branch": key, "field": kind, "value": value, "tg_id": m.from_user.id}):
+            await m.answer(SX["site_fail"])
+            return
+    elif word in ("reset", "default", "сброс", "asl"):
         DB.execute("delete from hours where branch=? and kind=?", (key, kind))
         DB.commit()
         value = HOURS_FILE[key][0 if kind == "hours" else 1]
@@ -924,15 +1068,21 @@ async def additem_cmd(m: Message, command: CommandObject):
         await m.answer(SX["additem_bad"])
         return
     items = SHOP.cats[ci]["items"]
-    if len(items) >= 36 or len(SHOP.all_items()) >= 100:
+    if len(items) >= 36 or sum(len(c["items"]) for c in SHOP.cats) >= 100:
         await m.answer(SX["additem_full"])
         return
     if any(SHOP.iname(f"{ci}-{i}", lang).casefold() == name.casefold() for i in range(len(items))):
         await m.answer(SX["additem_dup"])
         return
-    DB.execute("insert into newitems(cat, name, price, ing) values(?,?,?,?)", (ci, name, price, ing))
-    DB.commit()
-    items.append({"name": name, "price": price, "ing_text": ing})
+    if site_mode():
+        if not await site_change({"kind": "additem", "cat": ci, "name": name, "price": price, "ing_text": ing, "tg_id": m.from_user.id}):
+            await m.answer(SX["site_fail"])
+            return
+        items = SHOP.cats[ci]["items"]
+    else:
+        DB.execute("insert into newitems(cat, name, price, ing) values(?,?,?,?)", (ci, name, price, ing))
+        DB.commit()
+        items.append({"name": name, "price": price, "ing_text": ing})
     iid = f"{ci}-{len(items) - 1}"
     n = [k for k, _ in SHOP.all_items()].index(iid) + 1
     await m.answer(SX["additem_ok"].format(line=f"{SHOP.emoji_of(iid)} {name} — {L.fmt(price)} {SHOP.cur(lang)}",
@@ -1040,6 +1190,9 @@ async def main():
     dp = Dispatcher(storage=MemoryStorage())
     dp.include_router(r)
     TASKS.append(asyncio.create_task(backup_loop()))
+    if SITE_URL and len(SITE_SECRET) >= 32:
+        load_site_copy()
+        TASKS.append(asyncio.create_task(site_loop()))
     await dp.start_polling(BOT)
 
 
