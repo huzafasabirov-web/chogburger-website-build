@@ -49,7 +49,9 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Everything else: Rubik (Latin and Cyrillic).
 - Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", the owner's line "4 yildan beri Andijonni to‘ydirib
   kelyapmiz…" (`pitch`, one list of sentences per language; the last sentence gets a yellow underline), open/closed status,
-  two buttons (all left-aligned at every width; full-width buttons on phones), and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash.
+  two buttons (all left-aligned at every width; full-width buttons on phones), and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash, and a full-width strip of the menu
+  category names that runs slowly, pauses on hover or keyboard focus, and jumps to a section when clicked (still and
+  swipeable for "reduce motion").
 - Menu: sections stacked down the page; each section is one row that scrolls sideways (arrow buttons on desktop,
   swipe on phones). No dish pictures.
 - Trademark: "Patentlangan brend" in the facts row, and in the footer "CHO‘G‘ savdo belgisi ... Guvohnoma № MGU 55979"
