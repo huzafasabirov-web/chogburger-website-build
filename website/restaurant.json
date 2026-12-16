@@ -2,6 +2,11 @@
   "name": "Cho‘g‘ Burger",
   "slogan": "Xaqiqiy cho‘g‘ taftini xis qil",
   "trademark": "MGU 55979",
+  "pitch": {
+    "uz": ["4 yildan beri Andijonni to‘ydirib kelyapmiz, birorta norozi qorin yo‘q!", "Raqobatchilarimiz ham buni bilishadi.", "Balki ular ham yashirib bizdan buyurtma berishayotgandir."],
+    "ru": ["Уже 4 года кормим Андижан, и ни одного недовольного желудка!", "Наши конкуренты тоже это знают.", "Может, они и сами тайком у нас заказывают."],
+    "en": ["We’ve been feeding Andijan for 4 years without a single unhappy stomach!", "Our competitors know it too.", "Maybe they secretly order from us as well."]
+  },
   "emoji": "🍔",
   "languages": ["uz", "ru", "en"],
   "staff_language": "uz",

@@ -44,17 +44,25 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
 - Prices changed with `/setprice` in the bot still don't update the website: edit `menu.json` and rebuild.
 
 ## Redesign (2026-12-16, not live yet)
-`website/template.html`, plus a `slogan` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
+`website/template.html`, plus `slogan` and `pitch` in `restaurant.json` that `build.py` passes to the page. Menu, bot link format and API are unchanged.
 - Logo: the owner's outline burger (white lines, yellow cheese, no background) next to the red "Cho‘g‘ Burger" wordmark
   with a white outline, redrawn as vector so it stays sharp. Wordmark font: Lilita One. Everything else: Rubik (Latin and Cyrillic).
-- Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", open/closed status, two buttons, hours/branches/cash.
+- Top of the page: logo, the slogan "Xaqiqiy cho‘g‘ taftini xis qil", the owner's line "4 yildan beri Andijonni to‘ydirib
+  kelyapmiz…" (`pitch`, one list of sentences per language; the last sentence gets a yellow underline), open/closed status,
+  two buttons, and the loyalty card beside them (below them on phones) with a "Qanday ishlaydi" panel that opens. Then hours/branches/cash.
 - Menu: sections stacked down the page; each section is one row that scrolls sideways (arrow buttons on desktop,
   swipe on phones). No dish pictures.
 - Trademark: "Patentlangan brend" in the facts row, and in the footer "CHO‘G‘ savdo belgisi ... Guvohnoma № MGU 55979"
   (from `"trademark"` in `restaurant.json`; leave it empty to hide both). The certificate is a trademark registration
   (class 43), so the site says "patented brand", not "franchise".
-- Ember: the top of the page has a slowly pulsing fire glow and a few rising sparks; the "open now" coal flickers.
-  All motion stops for visitors who turn on "reduce motion".
-- Loyalty card has its own section ("Sodiqlik" in the menu bar).
+- Fire: slow drifting heat glow along the bottom of the top section and fine embers drawn on a canvas that rise, flicker
+  and fade; the mouse pushes embers aside and carries a faint warm light. The animation pauses when the top of the page
+  is off screen or the tab is hidden. All motion stops for visitors who turn on "reduce motion".
+- Interaction: buttons lift on hover and press on click, menu-bar links draw a yellow underline, dish cards lift and their
+  + turns, added dishes fly to the cart as a small burger token, the count on a card pops, menu rows fade at the edge
+  where more dishes are and can be dragged sideways with a mouse, "/" jumps to search, the loyalty card has a light that
+  follows the pointer. Nothing fades in on scroll.
+- Quantity in the dish window goes down to 0: for a new dish the add button is then off; for a dish being edited from the
+  cart it becomes "Savatdan olib tashlash" and removes it.
 - After a Telegram login the page waits for the account data before showing the stamps (no brief "0 stamps").
 - To go live: build `index.html` and upload only that file to `public_html`. The API files did not change.
