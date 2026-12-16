@@ -10,3 +10,6 @@ __pycache__/
 node_modules/
 *.db
 website/undefined/
+
+# local preview copies of the built page
+chogburger-preview-*.html
