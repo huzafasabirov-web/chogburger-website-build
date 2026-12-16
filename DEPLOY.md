@@ -55,7 +55,9 @@ the loyalty card are on. The files replaced at launch are in `backups/live-2026-
   (it stands still for "reduce motion").
 - Menu: one row per category, like a menu board: on desktop the category name, dish count, starting price and arrows
   sit in a column on the left and the dishes scroll sideways on the right (swipe on phones). No dish pictures. The
-  yellow highlight in the category bar slides to the section in view; on wide cards the + opens into "Qo‘shish" on hover.
+  yellow chip in the category bar marks the section in view (a clicked chip lights at once and stays lit; hovering never
+  changes it). When the chips don't fit (phones, narrow windows) they scroll sideways by swipe, mouse drag or the round
+  arrows at the bar's edges, with a fade at the hidden side. On wide cards the + opens into "Qo‘shish" on hover.
 - Trademark: "Patentlangan brend" in the facts row, and in the footer "CHO‘G‘ savdo belgisi ... Guvohnoma № MGU 55979"
   (from `"trademark"` in `restaurant.json`; leave it empty to hide both). The certificate is a trademark registration
   (class 43), so the site says "patented brand", not "franchise".
